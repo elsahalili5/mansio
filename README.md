@@ -11,11 +11,15 @@ Full-stack app: React + Tailwind frontend, Node (Express) + Prisma backend.
 ## Setup
 
 ```bash
+# database (MySQL 8 in Docker, port 3308)
+docker compose up -d
+
 # backend
 cd backend
-cp .env.example .env   # set DATABASE_URL
+cp .env.example .env   # set JWT secrets
 npm install
 npm run db:migrate
+npm run db:seed        # roles + admin@mansio.com / admin123
 npm run dev            # http://localhost:5000
 
 # frontend
