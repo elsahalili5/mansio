@@ -3,6 +3,8 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 
+import authRoutes from "@modules/auth/auth.routes.ts";
+
 const DEFAULT_PORT = 5000;
 
 const app = express();
@@ -13,6 +15,8 @@ app.use(express.json());
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
+
+app.use("/api/auth", authRoutes);
 
 const PORT = Number(process.env.PORT) || DEFAULT_PORT;
 
