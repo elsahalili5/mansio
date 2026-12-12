@@ -4,6 +4,7 @@ import express from "express";
 import cors from "cors";
 
 import authRoutes from "@modules/auth/auth.routes.ts";
+import amenityRoutes from "@modules/rooms/amenity/amenity.routes.ts";
 
 const DEFAULT_PORT = 5000;
 
@@ -17,6 +18,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/amenities", amenityRoutes);
 
 const PORT = Number(process.env.PORT) || DEFAULT_PORT;
 
