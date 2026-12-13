@@ -15,3 +15,18 @@ export const authUserInclude = {
   guest_profile: true,
   staff_profile: true,
 } satisfies Prisma.UserInclude;
+
+export const roomSelect = {
+  id: true,
+  room_number: true,
+  floor: true,
+  status: true,
+  room_type: {
+    select: {
+      id: true,
+      name: true,
+      base_price: true,
+      max_occupancy: true,
+    },
+  },
+} satisfies Prisma.RoomSelect;
