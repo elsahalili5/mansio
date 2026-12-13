@@ -2,7 +2,6 @@ import { Request, Response } from "express";
 import { RoomTypeService } from "./roomType.service.ts";
 import { CreateRoomTypeInput, UpdateRoomTypeInput, RoomTypeIdParam } from "./roomType.types.ts";
 import { TypedRequest } from "@lib/types.ts";
-import { handleError } from "@lib/http-error.ts";
 
 export const RoomTypeController = {
   getAll: async (_req: Request, res: Response) => {
@@ -10,8 +9,9 @@ export const RoomTypeController = {
       const data = await RoomTypeService.getAll();
       const count = data.length;
       res.status(200).json({ count, data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to fetch room types" });
+    } catch (error: any) {
+      if (error.status) return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to fetch room types" });
     }
   },
 
@@ -20,8 +20,10 @@ export const RoomTypeController = {
       const id = Number(req.params.id);
       const data = await RoomTypeService.getById(id);
       res.status(200).json({ data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to fetch room type" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to fetch room type" });
     }
   },
 
@@ -29,8 +31,10 @@ export const RoomTypeController = {
     try {
       const data = await RoomTypeService.create(req.body);
       res.status(201).json({ message: "Room Type created successfully", data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to create room type" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to create room type" });
     }
   },
 
@@ -42,8 +46,10 @@ export const RoomTypeController = {
       const id = Number(req.params.id);
       const data = await RoomTypeService.update(id, req.body);
       res.status(200).json({ message: "Room Type updated successfully", data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to update room type" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to update room type" });
     }
   },
 
@@ -52,8 +58,10 @@ export const RoomTypeController = {
       const id = Number(req.params.id);
       await RoomTypeService.delete(id);
       res.status(200).json({ message: "Room Type deleted successfully" });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to delete room type" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to delete room type" });
     }
   },
 };

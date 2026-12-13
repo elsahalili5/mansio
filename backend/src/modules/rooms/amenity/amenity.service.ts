@@ -1,12 +1,11 @@
 import { prisma } from "@lib/prisma.ts";
-import { HttpError } from "@lib/http-error.ts";
 import { CreateAmenityInput, UpdateAmenityInput } from "./amenity.types.ts";
 
 const amenitySelect = { id: true, name: true, icon: true };
 
 const AMENITY_ERRORS = {
-  NOT_FOUND: new HttpError({ status: 404, message: "Amenity not found" }),
-  DUPLICATE_NAME: (name: string) => new HttpError({
+  NOT_FOUND: { status: 404, message: "Amenity not found" },
+  DUPLICATE_NAME: (name: string) => ({
     status: 409,
     message: `An amenity with the name '${name}' already exists`,
   }),

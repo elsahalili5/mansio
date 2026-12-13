@@ -1,5 +1,4 @@
 import { prisma } from "@lib/prisma.ts";
-import { HttpError } from "@lib/http-error.ts";
 import { RoomStatus } from "@generated/prisma/enums.ts";
 import {
   CreateRoomInput,
@@ -9,15 +8,15 @@ import {
 import { roomSelect } from "@lib/constants.ts";
 
 const ROOM_ERRORS = {
-  NOT_FOUND: new HttpError({ status: 404, message: "Room not found" }),
-  DUPLICATE_NUMBER: (room_number: string) => new HttpError({
+  NOT_FOUND: { status: 404, message: "Room not found" },
+  DUPLICATE_NUMBER: (room_number: string) => ({
     status: 409,
     message: `Room number '${room_number}' is already taken`,
   }),
-  HAS_RESERVATIONS: new HttpError({
+  HAS_RESERVATIONS: {
     status: 409,
     message: "Cannot delete room. It has active reservations.",
-  }),
+  },
 };
 
 export const RoomService = {

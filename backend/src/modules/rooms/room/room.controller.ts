@@ -7,15 +7,16 @@ import {
   RoomIdParam,
 } from "./room.types.ts";
 import { TypedRequest } from "@lib/types.ts";
-import { handleError } from "@lib/http-error.ts";
 
 export const RoomController = {
   getAll: async (_req: Request, res: Response) => {
     try {
       const data = await RoomService.getAll();
       res.status(200).json({ data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to fetch rooms" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to fetch rooms" });
     }
   },
 
@@ -24,8 +25,10 @@ export const RoomController = {
       const id = Number(req.params.id);
       const data = await RoomService.getById(id);
       res.status(200).json({ data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to fetch room" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to fetch room" });
     }
   },
 
@@ -33,8 +36,10 @@ export const RoomController = {
     try {
       const data = await RoomService.create(req.body);
       res.status(201).json({ message: "Room created successfully", data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to create room" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to create room" });
     }
   },
 
@@ -46,8 +51,10 @@ export const RoomController = {
       const id = Number(req.params.id);
       const data = await RoomService.update(id, req.body);
       res.status(200).json({ message: "Room updated successfully", data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to update room" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to update room" });
     }
   },
 
@@ -61,8 +68,10 @@ export const RoomController = {
       res
         .status(200)
         .json({ message: "Room status updated successfully", data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to update room status" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to update room status" });
     }
   },
 
@@ -71,8 +80,10 @@ export const RoomController = {
       const id = Number(req.params.id);
       await RoomService.delete(id);
       res.status(200).json({ message: "Room deleted successfully" });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to delete room" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to delete room" });
     }
   },
 
@@ -80,8 +91,10 @@ export const RoomController = {
     try {
       const data = await RoomService.getStats();
       res.status(200).json({ data });
-    } catch (error) {
-      return handleError({ res, error, fallbackMessage: "Failed to fetch room stats" });
+    } catch (error: any) {
+      if (error.status)
+        return res.status(error.status).json({ error: error.message });
+      res.status(500).json({ error: "Failed to fetch room stats" });
     }
   },
 };

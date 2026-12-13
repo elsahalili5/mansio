@@ -1,5 +1,4 @@
 import { prisma } from "@lib/prisma.ts";
-import { HttpError } from "@lib/http-error.ts";
 import {
   CreateRoomTypeInput,
   UpdateRoomTypeInput,
@@ -12,16 +11,16 @@ const roomTypeInclude = {
 } as const;
 
 const ROOM_TYPE_ERRORS = {
-  NOT_FOUND: new HttpError({ status: 404, message: "Room Type not found" }),
-  DUPLICATE_NAME: (name: string) => new HttpError({
+  NOT_FOUND: { status: 404, message: "Room Type not found" },
+  DUPLICATE_NAME: (name: string) => ({
     status: 409,
     message: `A Room Type with the name '${name}' already exists`,
   }),
-  INSUFFICIENT_CAPACITY: (bedCap: number, maxOcc: number) => new HttpError({
+  INSUFFICIENT_CAPACITY: (bedCap: number, maxOcc: number) => ({
     status: 400,
     message: `Total bed capacity (${bedCap}) is insufficient for max occupancy (${maxOcc})`,
   }),
-  HAS_ROOMS: (count: number) => new HttpError({
+  HAS_ROOMS: (count: number) => ({
     status: 409,
     message: `Cannot delete Room Type. There are ${count} rooms associated with it. Please delete or reassign the rooms first`,
   }),
