@@ -1,3 +1,5 @@
+import type { Response } from "express";
+
 export class HttpError extends Error {
   readonly status: number;
 
@@ -6,3 +8,20 @@ export class HttpError extends Error {
     this.status = status;
   }
 }
+
+export const handleError = ({
+  res,
+  error,
+  fallbackMessage,
+}: {
+  res: Response;
+  error: unknown;
+  fallbackMessage: string;
+}) => {
+  if (error instanceof HttpError) {
+    return res.status(error.status).json({ error: error.message });
+  }
+
+  console.error(error);
+  return res.status(500).json({ error: fallbackMessage });
+};

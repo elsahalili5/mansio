@@ -7,24 +7,7 @@ import type {
   LogoutInput,
 } from "./auth.types.ts";
 import type { AuthRequest, TypedRequest } from "@lib/types.ts";
-import { HttpError } from "@lib/http-error.ts";
-
-const handleError = ({
-  res,
-  error,
-  fallbackMessage,
-}: {
-  res: Response;
-  error: unknown;
-  fallbackMessage: string;
-}) => {
-  if (error instanceof HttpError) {
-    return res.status(error.status).json({ error: error.message });
-  }
-
-  console.error(error);
-  return res.status(500).json({ error: fallbackMessage });
-};
+import { handleError } from "@lib/http-error.ts";
 
 export const AuthController = {
   registerUser: async (req: TypedRequest<RegisterUserInput>, res: Response) => {
