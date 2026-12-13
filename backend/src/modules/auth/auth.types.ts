@@ -1,13 +1,12 @@
-import type { z } from "zod";
-import type { Prisma } from "@generated/prisma/client.ts";
-import type {
+import { z } from "zod";
+import {
   userLoginSchema,
   userRegisterSchema,
   refreshTokenSchema,
   logoutSchema,
-} from "./auth.schema.ts";
-import type { AuthUser } from "@lib/types.ts";
-import type { safeUserSelect } from "@lib/constants.ts";
+} from "./auth.schema";
+import { AuthUser } from "@lib/types.ts";
+import type { Prisma } from "@generated/prisma/client.ts";
 
 export type RegisterUserInput = z.infer<typeof userRegisterSchema>;
 export type LoginUserInput = z.infer<typeof userLoginSchema>;
@@ -20,9 +19,20 @@ export type LoginUserResponse = {
   refreshToken: string;
 };
 
+// matches the select in AuthService.registerUser (safeUserSelect + guest_profile + created_at)
 export type RegisterUserResponse = {
   user: Prisma.UserGetPayload<{
-    select: typeof safeUserSelect & { guest_profile: true; created_at: true };
+    select: {
+      id: true;
+      first_name: true;
+      last_name: true;
+      email: true;
+      status: true;
+      email_confirmed: true;
+      user_roles: true;
+      guest_profile: true;
+      created_at: true;
+    };
   }>;
 };
 
