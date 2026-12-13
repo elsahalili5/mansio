@@ -2,15 +2,15 @@ import { Request, Response } from "express";
 import { BedService } from "./bed.service.ts";
 import { CreateBedInput, UpdateBedInput, BedIdParam } from "./bed.types.ts";
 import { TypedRequest } from "@lib/types.ts";
+import { handleError } from "@lib/http-error.ts";
 
 export const BedController = {
   getAll: async (_req: Request, res: Response) => {
     try {
       const data = await BedService.getAll();
       res.status(200).json({ data });
-    } catch (error: any) {
-      if (error.status) return res.status(error.status).json({ error: error.message });
-      res.status(500).json({ error: "Failed to fetch beds" });
+    } catch (error) {
+      return handleError({ res, error, fallbackMessage: "Failed to fetch beds" });
     }
   },
 
@@ -19,10 +19,8 @@ export const BedController = {
       const id = Number(req.params.id);
       const data = await BedService.getById(id);
       res.status(200).json({ data });
-    } catch (error: any) {
-      if (error.status)
-        return res.status(error.status).json({ error: error.message });
-      res.status(500).json({ error: "Failed to fetch bed" });
+    } catch (error) {
+      return handleError({ res, error, fallbackMessage: "Failed to fetch bed" });
     }
   },
 
@@ -30,10 +28,8 @@ export const BedController = {
     try {
       const data = await BedService.create(req.body);
       res.status(201).json({ message: "Bed created successfully", data });
-    } catch (error: any) {
-      if (error.status)
-        return res.status(error.status).json({ error: error.message });
-      res.status(500).json({ error: "Failed to create bed" });
+    } catch (error) {
+      return handleError({ res, error, fallbackMessage: "Failed to create bed" });
     }
   },
 
@@ -45,10 +41,8 @@ export const BedController = {
       const id = Number(req.params.id);
       const data = await BedService.update(id, req.body);
       res.status(200).json({ message: "Bed updated successfully", data });
-    } catch (error: any) {
-      if (error.status)
-        return res.status(error.status).json({ error: error.message });
-      res.status(500).json({ error: "Failed to update bed" });
+    } catch (error) {
+      return handleError({ res, error, fallbackMessage: "Failed to update bed" });
     }
   },
 
@@ -57,10 +51,8 @@ export const BedController = {
       const id = Number(req.params.id);
       await BedService.delete(id);
       res.status(200).json({ message: "Bed deleted successfully" });
-    } catch (error: any) {
-      if (error.status)
-        return res.status(error.status).json({ error: error.message });
-      res.status(500).json({ error: "Failed to delete bed" });
+    } catch (error) {
+      return handleError({ res, error, fallbackMessage: "Failed to delete bed" });
     }
   },
 };

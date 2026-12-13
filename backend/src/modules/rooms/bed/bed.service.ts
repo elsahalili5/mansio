@@ -1,11 +1,12 @@
 import { prisma } from "@lib/prisma.ts";
+import { HttpError } from "@lib/http-error.ts";
 import { CreateBedInput, UpdateBedInput } from "./bed.types.ts";
 
 const bedSelect = { id: true, name: true, capacity: true };
 
 const BED_ERRORS = {
-  NOT_FOUND: { status: 404, message: "Bed not found" },
-  DUPLICATE_NAME: (name: string) => ({
+  NOT_FOUND: new HttpError({ status: 404, message: "Bed not found" }),
+  DUPLICATE_NAME: (name: string) => new HttpError({
     status: 409,
     message: `A bed with the name '${name}' already exists`,
   }),
