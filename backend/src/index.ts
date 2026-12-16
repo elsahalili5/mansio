@@ -12,6 +12,7 @@ import amenityRoutes from "@modules/rooms/amenity/amenity.routes.ts";
 import bedRoutes from "@modules/rooms/bed/bed.routes.ts";
 import roomRoutes from "@modules/rooms/room/room.routes.ts";
 import roomTypeRoutes from "@modules/rooms/roomType/roomType.routes.ts";
+import serviceCategoryRoutes from "@modules/extraServices/serviceCategory/serviceCategory.routes.ts";
 
 const DEFAULT_PORT = 5000;
 
@@ -33,6 +34,7 @@ app.use("/api/amenities", amenityRoutes);
 app.use("/api/beds", bedRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/room-types", roomTypeRoutes);
+app.use("/api/service-categories", serviceCategoryRoutes);
 
 const PORT = Number(process.env.PORT) || DEFAULT_PORT;
 
