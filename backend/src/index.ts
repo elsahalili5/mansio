@@ -14,6 +14,7 @@ import bedRoutes from "@modules/rooms/bed/bed.routes.ts";
 import roomRoutes from "@modules/rooms/room/room.routes.ts";
 import roomTypeRoutes from "@modules/rooms/roomType/roomType.routes.ts";
 import serviceCategoryRoutes from "@modules/extraServices/serviceCategory/serviceCategory.routes.ts";
+import cleaningTaskRoutes from "@modules/cleaningTask/cleaningTask.routes.ts";
 
 const DEFAULT_PORT = 5000;
 
@@ -37,6 +38,7 @@ app.use("/api/beds", bedRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/room-types", roomTypeRoutes);
 app.use("/api/service-categories", serviceCategoryRoutes);
+app.use("/api/cleaning-tasks", cleaningTaskRoutes);
 
 const PORT = Number(process.env.PORT) || DEFAULT_PORT;
 
