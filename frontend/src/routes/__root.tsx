@@ -1,8 +1,12 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
+import {
+  Outlet,
+  createRootRouteWithContext,
+} from '@tanstack/react-router'
+import type { RouterContext } from '../router'
 
 import '../styles.css'
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootComponent,
 })
 
