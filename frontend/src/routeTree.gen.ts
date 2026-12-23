@@ -18,6 +18,7 @@ import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
 import { Route as DashboardAmenitiesIndexRouteImport } from './routes/dashboard/amenities/index'
 import { Route as DashboardBedsIndexRouteImport } from './routes/dashboard/beds/index'
+import { Route as DashboardRoomTypesIndexRouteImport } from './routes/dashboard/room-types/index'
 
 const appRouteRoute = appRouteRouteImport.update({
   id: '/(app)',
@@ -61,6 +62,13 @@ const DashboardBedsIndexRoute = DashboardBedsIndexRouteImport.update({
   path: '/beds/',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
+const DashboardRoomTypesIndexRoute = DashboardRoomTypesIndexRouteImport.update({
+  id: '/room-types/',
+  path: '/room-types/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any).lazy(() =>
+  import('./routes/dashboard/room-types/index.lazy').then((d) => d.Route),
+)
 
 export interface FileRoutesByFullPath {
   '/': typeof appIndexRoute
@@ -69,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof authSignupRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
+  '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof appIndexRoute
@@ -77,6 +86,7 @@ export interface FileRoutesByTo {
   '/signup': typeof authSignupRoute
   '/dashboard/amenities': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds': typeof DashboardBedsIndexRoute
+  '/dashboard/room-types': typeof DashboardRoomTypesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +99,7 @@ export interface FileRoutesById {
   '/(app)/': typeof appIndexRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
+  '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,6 +110,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard/amenities/'
     | '/dashboard/beds/'
+    | '/dashboard/room-types/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -107,6 +119,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard/amenities'
     | '/dashboard/beds'
+    | '/dashboard/room-types'
   id:
     | '__root__'
     | '/(app)'
@@ -118,6 +131,7 @@ export interface FileRouteTypes {
     | '/(app)/'
     | '/dashboard/amenities/'
     | '/dashboard/beds/'
+    | '/dashboard/room-types/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -191,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardBedsIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/room-types/': {
+      id: '/dashboard/room-types/'
+      path: '/room-types'
+      fullPath: '/dashboard/room-types/'
+      preLoaderRoute: typeof DashboardRoomTypesIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
   }
 }
 
@@ -225,11 +246,13 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 interface DashboardRouteRouteChildren {
   DashboardAmenitiesIndexRoute: typeof DashboardAmenitiesIndexRoute
   DashboardBedsIndexRoute: typeof DashboardBedsIndexRoute
+  DashboardRoomTypesIndexRoute: typeof DashboardRoomTypesIndexRoute
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardAmenitiesIndexRoute: DashboardAmenitiesIndexRoute,
   DashboardBedsIndexRoute: DashboardBedsIndexRoute,
+  DashboardRoomTypesIndexRoute: DashboardRoomTypesIndexRoute,
 }
 
 const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
