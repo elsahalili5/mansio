@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { numericStringSchema } from "@lib/validations.ts";
+import { numericStringSchema } from "../../../lib/validations.ts";
 
 export const createServiceCategorySchema = z.object({
   name: z.string().trim().min(1, "Name is required"),

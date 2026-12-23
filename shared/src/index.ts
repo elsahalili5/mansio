@@ -1,6 +1,13 @@
-export type ApiResponse<TData> = {
-  data: TData
-}
-
 export * from './types';
 export * from './auth';
+export * from './rooms';
+export * from './cleaningTask';
+export * from './guest';
+export * from './staff';
+export * from './users';
+export * from './extraServices';
+export * from './mealPlan';
+
+export * from './reservation'
+export * from './review';
+export * from './serviceOrder';

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { RoomStatus } from "@generated/prisma/enums.ts";
+import { RoomStatus } from "../../../generated/prisma/enums.ts";
 
 export const roomIdSchema = z.object({
   id: z.string().regex(/^[0-9]+$/, "Must be a numeric string"),

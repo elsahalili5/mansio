@@ -1,4 +1,4 @@
-import { numericStringSchema } from "@lib/validations.ts";
+import { numericStringSchema } from "../../../lib/validations.ts";
 import { z } from "zod";
 
 export const extraServiceIdParamSchema = z.object({

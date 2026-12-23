@@ -6,6 +6,14 @@
   "exports": {
     ".": "./src/index.ts",
     "./auth": "./src/auth.ts",
-    "./types": "./src/types.ts"
+    "./types": "./src/types.ts",
+    "./rooms": "./src/rooms.ts",
+    "./users": "./src/users.ts",
+    "./meal-plan": "./src/mealPlan.ts",
+    "./extra-services": "./src/extraServices.ts",
+    "./cleaning-task": "./src/cleaningTask.ts",
+    "./guest": "./src/guest.ts",
+    "./staff": "./src/staff.ts",
+    "./service-orders": "./src/serviceOrder.ts"
   }
 }
