@@ -1,1 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,700&family=Raleway:wght@300;400;500;600;700;800&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Bodoni Moda', Georgia, serif;
+
+  /* Mansio Palette */
+  --color-mansio-cream: #f7f2ea;
+  --color-mansio-ivory: #ede5d4;
+  --color-mansio-linen: #d4c4a8;
+  --color-mansio-taupe: #9c8d7a;
+  --color-mansio-mocha: #6b5744;
+  --color-mansio-espresso: #3a2718;
+  --color-mansio-ink: #241508;
+  --color-mansio-gold: #c4a882;
+}
+
+
+:root {
+  --text: #241508; /* mansio-ink                  */
+  --text-muted: #6b5744; /* mansio-mocha                */
+  --gold: #c4a882; /* mansio-gold                 */
+  --gold-deep: #9c8d7a; /* mansio-taupe                */
+  --bronze: #9c8d7a; /* mansio-taupe                */
+  --ivory: #ede5d4; /* mansio-ivory                */
+  --cream: #f7f2ea; /* mansio-cream                */
+  --surface: rgba(247, 242, 234, 0.78);
+  --surface-dark: rgba(36, 21, 8, 0.88);
+  --border: rgba(36, 21, 8, 0.1);
+  --glint: rgba(255, 250, 240, 0.9);
+  --kicker: rgba(107, 87, 68, 0.9);
+  --bg: #d4c4a8; /* mansio-linen                */
+  --header-bg: rgba(247, 242, 234, 0.88);
+  --chip-bg: rgba(247, 242, 234, 0.85);
+  --chip-border: rgba(156, 141, 122, 0.25);
+  --hover-bg: rgba(247, 242, 234, 0.95);
+  --hero-a: rgba(196, 168, 130, 0.28);
+  --hero-b: rgba(107, 87, 68, 0.15);
+  --line: rgba(36, 21, 8, 0.12);
+  --chip-line: rgba(36, 21, 8, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+}
