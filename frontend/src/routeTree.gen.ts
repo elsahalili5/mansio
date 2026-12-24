@@ -23,6 +23,7 @@ import { Route as DashboardBedsIndexRouteImport } from './routes/dashboard/beds/
 import { Route as DashboardGuestsIndexRouteImport } from './routes/dashboard/guests/index'
 import { Route as DashboardRoomTypesIndexRouteImport } from './routes/dashboard/room-types/index'
 import { Route as DashboardRoomsIndexRouteImport } from './routes/dashboard/rooms/index'
+import { Route as DashboardServiceCategoriesIndexRouteImport } from './routes/dashboard/service-categories/index'
 import { Route as DashboardStaffIndexRouteImport } from './routes/dashboard/staff/index'
 import { Route as DashboardUsersIndexRouteImport } from './routes/dashboard/users/index'
 
@@ -99,6 +100,12 @@ const DashboardRoomsIndexRoute = DashboardRoomsIndexRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/rooms/index.lazy').then((d) => d.Route),
 )
+const DashboardServiceCategoriesIndexRoute =
+  DashboardServiceCategoriesIndexRouteImport.update({
+    id: '/service-categories/',
+    path: '/service-categories/',
+    getParentRoute: () => DashboardRouteRoute,
+  } as any)
 const DashboardStaffIndexRoute = DashboardStaffIndexRouteImport.update({
   id: '/staff/',
   path: '/staff/',
@@ -126,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/guests/': typeof DashboardGuestsIndexRoute
   '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms/': typeof DashboardRoomsIndexRoute
+  '/dashboard/service-categories/': typeof DashboardServiceCategoriesIndexRoute
   '/dashboard/staff/': typeof DashboardStaffIndexRoute
   '/dashboard/users/': typeof DashboardUsersIndexRoute
 }
@@ -141,6 +149,7 @@ export interface FileRoutesByTo {
   '/dashboard/guests': typeof DashboardGuestsIndexRoute
   '/dashboard/room-types': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms': typeof DashboardRoomsIndexRoute
+  '/dashboard/service-categories': typeof DashboardServiceCategoriesIndexRoute
   '/dashboard/staff': typeof DashboardStaffIndexRoute
   '/dashboard/users': typeof DashboardUsersIndexRoute
 }
@@ -160,6 +169,7 @@ export interface FileRoutesById {
   '/dashboard/guests/': typeof DashboardGuestsIndexRoute
   '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms/': typeof DashboardRoomsIndexRoute
+  '/dashboard/service-categories/': typeof DashboardServiceCategoriesIndexRoute
   '/dashboard/staff/': typeof DashboardStaffIndexRoute
   '/dashboard/users/': typeof DashboardUsersIndexRoute
 }
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/dashboard/guests/'
     | '/dashboard/room-types/'
     | '/dashboard/rooms/'
+    | '/dashboard/service-categories/'
     | '/dashboard/staff/'
     | '/dashboard/users/'
   fileRoutesByTo: FileRoutesByTo
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/dashboard/guests'
     | '/dashboard/room-types'
     | '/dashboard/rooms'
+    | '/dashboard/service-categories'
     | '/dashboard/staff'
     | '/dashboard/users'
   id:
@@ -210,6 +222,7 @@ export interface FileRouteTypes {
     | '/dashboard/guests/'
     | '/dashboard/room-types/'
     | '/dashboard/rooms/'
+    | '/dashboard/service-categories/'
     | '/dashboard/staff/'
     | '/dashboard/users/'
   fileRoutesById: FileRoutesById
@@ -320,6 +333,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRoomsIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/service-categories/': {
+      id: '/dashboard/service-categories/'
+      path: '/service-categories'
+      fullPath: '/dashboard/service-categories/'
+      preLoaderRoute: typeof DashboardServiceCategoriesIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/dashboard/staff/': {
       id: '/dashboard/staff/'
       path: '/staff'
@@ -385,6 +405,7 @@ interface DashboardRouteRouteChildren {
   DashboardGuestsIndexRoute: typeof DashboardGuestsIndexRoute
   DashboardRoomTypesIndexRoute: typeof DashboardRoomTypesIndexRoute
   DashboardRoomsIndexRoute: typeof DashboardRoomsIndexRoute
+  DashboardServiceCategoriesIndexRoute: typeof DashboardServiceCategoriesIndexRoute
   DashboardStaffIndexRoute: typeof DashboardStaffIndexRoute
   DashboardUsersIndexRoute: typeof DashboardUsersIndexRoute
 }
@@ -395,6 +416,7 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardGuestsIndexRoute: DashboardGuestsIndexRoute,
   DashboardRoomTypesIndexRoute: DashboardRoomTypesIndexRoute,
   DashboardRoomsIndexRoute: DashboardRoomsIndexRoute,
+  DashboardServiceCategoriesIndexRoute: DashboardServiceCategoriesIndexRoute,
   DashboardStaffIndexRoute: DashboardStaffIndexRoute,
   DashboardUsersIndexRoute: DashboardUsersIndexRoute,
 }
