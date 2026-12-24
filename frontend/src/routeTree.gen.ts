@@ -18,8 +18,11 @@ import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
 import { Route as DashboardAmenitiesIndexRouteImport } from './routes/dashboard/amenities/index'
 import { Route as DashboardBedsIndexRouteImport } from './routes/dashboard/beds/index'
+import { Route as DashboardGuestsIndexRouteImport } from './routes/dashboard/guests/index'
 import { Route as DashboardRoomTypesIndexRouteImport } from './routes/dashboard/room-types/index'
 import { Route as DashboardRoomsIndexRouteImport } from './routes/dashboard/rooms/index'
+import { Route as DashboardStaffIndexRouteImport } from './routes/dashboard/staff/index'
+import { Route as DashboardUsersIndexRouteImport } from './routes/dashboard/users/index'
 
 const appRouteRoute = appRouteRouteImport.update({
   id: '/(app)',
@@ -63,6 +66,13 @@ const DashboardBedsIndexRoute = DashboardBedsIndexRouteImport.update({
   path: '/beds/',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
+const DashboardGuestsIndexRoute = DashboardGuestsIndexRouteImport.update({
+  id: '/guests/',
+  path: '/guests/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any).lazy(() =>
+  import('./routes/dashboard/guests/index.lazy').then((d) => d.Route),
+)
 const DashboardRoomTypesIndexRoute = DashboardRoomTypesIndexRouteImport.update({
   id: '/room-types/',
   path: '/room-types/',
@@ -77,6 +87,20 @@ const DashboardRoomsIndexRoute = DashboardRoomsIndexRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/rooms/index.lazy').then((d) => d.Route),
 )
+const DashboardStaffIndexRoute = DashboardStaffIndexRouteImport.update({
+  id: '/staff/',
+  path: '/staff/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any).lazy(() =>
+  import('./routes/dashboard/staff/index.lazy').then((d) => d.Route),
+)
+const DashboardUsersIndexRoute = DashboardUsersIndexRouteImport.update({
+  id: '/users/',
+  path: '/users/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any).lazy(() =>
+  import('./routes/dashboard/users/index.lazy').then((d) => d.Route),
+)
 
 export interface FileRoutesByFullPath {
   '/': typeof appIndexRoute
@@ -85,8 +109,11 @@ export interface FileRoutesByFullPath {
   '/signup': typeof authSignupRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
+  '/dashboard/guests/': typeof DashboardGuestsIndexRoute
   '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms/': typeof DashboardRoomsIndexRoute
+  '/dashboard/staff/': typeof DashboardStaffIndexRoute
+  '/dashboard/users/': typeof DashboardUsersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof appIndexRoute
@@ -95,8 +122,11 @@ export interface FileRoutesByTo {
   '/signup': typeof authSignupRoute
   '/dashboard/amenities': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds': typeof DashboardBedsIndexRoute
+  '/dashboard/guests': typeof DashboardGuestsIndexRoute
   '/dashboard/room-types': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms': typeof DashboardRoomsIndexRoute
+  '/dashboard/staff': typeof DashboardStaffIndexRoute
+  '/dashboard/users': typeof DashboardUsersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -109,8 +139,11 @@ export interface FileRoutesById {
   '/(app)/': typeof appIndexRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
+  '/dashboard/guests/': typeof DashboardGuestsIndexRoute
   '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms/': typeof DashboardRoomsIndexRoute
+  '/dashboard/staff/': typeof DashboardStaffIndexRoute
+  '/dashboard/users/': typeof DashboardUsersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,8 +154,11 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard/amenities/'
     | '/dashboard/beds/'
+    | '/dashboard/guests/'
     | '/dashboard/room-types/'
     | '/dashboard/rooms/'
+    | '/dashboard/staff/'
+    | '/dashboard/users/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -131,8 +167,11 @@ export interface FileRouteTypes {
     | '/signup'
     | '/dashboard/amenities'
     | '/dashboard/beds'
+    | '/dashboard/guests'
     | '/dashboard/room-types'
     | '/dashboard/rooms'
+    | '/dashboard/staff'
+    | '/dashboard/users'
   id:
     | '__root__'
     | '/(app)'
@@ -144,8 +183,11 @@ export interface FileRouteTypes {
     | '/(app)/'
     | '/dashboard/amenities/'
     | '/dashboard/beds/'
+    | '/dashboard/guests/'
     | '/dashboard/room-types/'
     | '/dashboard/rooms/'
+    | '/dashboard/staff/'
+    | '/dashboard/users/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -219,6 +261,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardBedsIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/guests/': {
+      id: '/dashboard/guests/'
+      path: '/guests'
+      fullPath: '/dashboard/guests/'
+      preLoaderRoute: typeof DashboardGuestsIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/dashboard/room-types/': {
       id: '/dashboard/room-types/'
       path: '/room-types'
@@ -231,6 +280,20 @@ declare module '@tanstack/react-router' {
       path: '/rooms'
       fullPath: '/dashboard/rooms/'
       preLoaderRoute: typeof DashboardRoomsIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/staff/': {
+      id: '/dashboard/staff/'
+      path: '/staff'
+      fullPath: '/dashboard/staff/'
+      preLoaderRoute: typeof DashboardStaffIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/users/': {
+      id: '/dashboard/users/'
+      path: '/users'
+      fullPath: '/dashboard/users/'
+      preLoaderRoute: typeof DashboardUsersIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
   }
@@ -267,15 +330,21 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 interface DashboardRouteRouteChildren {
   DashboardAmenitiesIndexRoute: typeof DashboardAmenitiesIndexRoute
   DashboardBedsIndexRoute: typeof DashboardBedsIndexRoute
+  DashboardGuestsIndexRoute: typeof DashboardGuestsIndexRoute
   DashboardRoomTypesIndexRoute: typeof DashboardRoomTypesIndexRoute
   DashboardRoomsIndexRoute: typeof DashboardRoomsIndexRoute
+  DashboardStaffIndexRoute: typeof DashboardStaffIndexRoute
+  DashboardUsersIndexRoute: typeof DashboardUsersIndexRoute
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardAmenitiesIndexRoute: DashboardAmenitiesIndexRoute,
   DashboardBedsIndexRoute: DashboardBedsIndexRoute,
+  DashboardGuestsIndexRoute: DashboardGuestsIndexRoute,
   DashboardRoomTypesIndexRoute: DashboardRoomTypesIndexRoute,
   DashboardRoomsIndexRoute: DashboardRoomsIndexRoute,
+  DashboardStaffIndexRoute: DashboardStaffIndexRoute,
+  DashboardUsersIndexRoute: DashboardUsersIndexRoute,
 }
 
 const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
