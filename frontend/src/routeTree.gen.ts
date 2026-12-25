@@ -16,8 +16,10 @@ import { Route as appIndexRouteImport } from './routes/(app)/index'
 import { Route as appprivateRouteRouteImport } from './routes/(app)/(private)/route'
 import { Route as appAboutRouteImport } from './routes/(app)/about'
 import { Route as appContactRouteImport } from './routes/(app)/contact'
+import { Route as appRestaurantRouteImport } from './routes/(app)/restaurant'
 import { Route as appRoomsRouteImport } from './routes/(app)/rooms'
 import { Route as appServicesRouteImport } from './routes/(app)/services'
+import { Route as appSpaRouteImport } from './routes/(app)/spa'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
 import { Route as appprivateBookingsRouteImport } from './routes/(app)/(private)/bookings'
@@ -67,6 +69,11 @@ const appContactRoute = appContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => appRouteRoute,
 } as any)
+const appRestaurantRoute = appRestaurantRouteImport.update({
+  id: '/restaurant',
+  path: '/restaurant',
+  getParentRoute: () => appRouteRoute,
+} as any)
 const appRoomsRoute = appRoomsRouteImport.update({
   id: '/rooms',
   path: '/rooms',
@@ -75,6 +82,11 @@ const appRoomsRoute = appRoomsRouteImport.update({
 const appServicesRoute = appServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appSpaRoute = appSpaRouteImport.update({
+  id: '/spa',
+  path: '/spa',
   getParentRoute: () => appRouteRoute,
 } as any)
 const authLoginRoute = authLoginRouteImport.update({
@@ -179,8 +191,10 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/about': typeof appAboutRoute
   '/contact': typeof appContactRoute
+  '/restaurant': typeof appRestaurantRoute
   '/rooms': typeof appRoomsRouteWithChildren
   '/services': typeof appServicesRoute
+  '/spa': typeof appSpaRoute
   '/login': typeof authLoginRoute
   '/signup': typeof authSignupRoute
   '/bookings': typeof appprivateBookingsRoute
@@ -203,8 +217,10 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/about': typeof appAboutRoute
   '/contact': typeof appContactRoute
+  '/restaurant': typeof appRestaurantRoute
   '/rooms': typeof appRoomsRouteWithChildren
   '/services': typeof appServicesRoute
+  '/spa': typeof appSpaRoute
   '/login': typeof authLoginRoute
   '/signup': typeof authSignupRoute
   '/bookings': typeof appprivateBookingsRoute
@@ -230,8 +246,10 @@ export interface FileRoutesById {
   '/(app)/(private)': typeof appprivateRouteRouteWithChildren
   '/(app)/about': typeof appAboutRoute
   '/(app)/contact': typeof appContactRoute
+  '/(app)/restaurant': typeof appRestaurantRoute
   '/(app)/rooms': typeof appRoomsRouteWithChildren
   '/(app)/services': typeof appServicesRoute
+  '/(app)/spa': typeof appSpaRoute
   '/(auth)/login': typeof authLoginRoute
   '/(auth)/signup': typeof authSignupRoute
   '/(app)/': typeof appIndexRoute
@@ -257,8 +275,10 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/about'
     | '/contact'
+    | '/restaurant'
     | '/rooms'
     | '/services'
+    | '/spa'
     | '/login'
     | '/signup'
     | '/bookings'
@@ -281,8 +301,10 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/about'
     | '/contact'
+    | '/restaurant'
     | '/rooms'
     | '/services'
+    | '/spa'
     | '/login'
     | '/signup'
     | '/bookings'
@@ -307,8 +329,10 @@ export interface FileRouteTypes {
     | '/(app)/(private)'
     | '/(app)/about'
     | '/(app)/contact'
+    | '/(app)/restaurant'
     | '/(app)/rooms'
     | '/(app)/services'
+    | '/(app)/spa'
     | '/(auth)/login'
     | '/(auth)/signup'
     | '/(app)/'
@@ -385,6 +409,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appContactRouteImport
       parentRoute: typeof appRouteRoute
     }
+    '/(app)/restaurant': {
+      id: '/(app)/restaurant'
+      path: '/restaurant'
+      fullPath: '/restaurant'
+      preLoaderRoute: typeof appRestaurantRouteImport
+      parentRoute: typeof appRouteRoute
+    }
     '/(app)/rooms': {
       id: '/(app)/rooms'
       path: '/rooms'
@@ -397,6 +428,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof appServicesRouteImport
+      parentRoute: typeof appRouteRoute
+    }
+    '/(app)/spa': {
+      id: '/(app)/spa'
+      path: '/spa'
+      fullPath: '/spa'
+      preLoaderRoute: typeof appSpaRouteImport
       parentRoute: typeof appRouteRoute
     }
     '/(auth)/login': {
@@ -544,8 +582,10 @@ interface appRouteRouteChildren {
   appprivateRouteRoute: typeof appprivateRouteRouteWithChildren
   appAboutRoute: typeof appAboutRoute
   appContactRoute: typeof appContactRoute
+  appRestaurantRoute: typeof appRestaurantRoute
   appRoomsRoute: typeof appRoomsRouteWithChildren
   appServicesRoute: typeof appServicesRoute
+  appSpaRoute: typeof appSpaRoute
   appIndexRoute: typeof appIndexRoute
 }
 
@@ -553,8 +593,10 @@ const appRouteRouteChildren: appRouteRouteChildren = {
   appprivateRouteRoute: appprivateRouteRouteWithChildren,
   appAboutRoute: appAboutRoute,
   appContactRoute: appContactRoute,
+  appRestaurantRoute: appRestaurantRoute,
   appRoomsRoute: appRoomsRouteWithChildren,
   appServicesRoute: appServicesRoute,
+  appSpaRoute: appSpaRoute,
   appIndexRoute: appIndexRoute,
 }
 
