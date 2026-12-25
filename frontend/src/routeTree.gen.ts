@@ -15,6 +15,7 @@ import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as appIndexRouteImport } from './routes/(app)/index'
 import { Route as appprivateRouteRouteImport } from './routes/(app)/(private)/route'
 import { Route as appAboutRouteImport } from './routes/(app)/about'
+import { Route as appContactRouteImport } from './routes/(app)/contact'
 import { Route as appRoomsRouteImport } from './routes/(app)/rooms'
 import { Route as appServicesRouteImport } from './routes/(app)/services'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
@@ -57,6 +58,11 @@ const appprivateRouteRoute = appprivateRouteRouteImport.update({
 const appAboutRoute = appAboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appContactRoute = appContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => appRouteRoute,
 } as any)
 const appRoomsRoute = appRoomsRouteImport.update({
@@ -160,6 +166,7 @@ export interface FileRoutesByFullPath {
   '/': typeof appIndexRoute
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/about': typeof appAboutRoute
+  '/contact': typeof appContactRoute
   '/rooms': typeof appRoomsRouteWithChildren
   '/services': typeof appServicesRoute
   '/login': typeof authLoginRoute
@@ -181,6 +188,7 @@ export interface FileRoutesByTo {
   '/': typeof appIndexRoute
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/about': typeof appAboutRoute
+  '/contact': typeof appContactRoute
   '/rooms': typeof appRoomsRouteWithChildren
   '/services': typeof appServicesRoute
   '/login': typeof authLoginRoute
@@ -205,6 +213,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/(app)/(private)': typeof appprivateRouteRoute
   '/(app)/about': typeof appAboutRoute
+  '/(app)/contact': typeof appContactRoute
   '/(app)/rooms': typeof appRoomsRouteWithChildren
   '/(app)/services': typeof appServicesRoute
   '/(auth)/login': typeof authLoginRoute
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/about'
+    | '/contact'
     | '/rooms'
     | '/services'
     | '/login'
@@ -250,6 +260,7 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/about'
+    | '/contact'
     | '/rooms'
     | '/services'
     | '/login'
@@ -273,6 +284,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/(app)/(private)'
     | '/(app)/about'
+    | '/(app)/contact'
     | '/(app)/rooms'
     | '/(app)/services'
     | '/(auth)/login'
@@ -340,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof appAboutRouteImport
+      parentRoute: typeof appRouteRoute
+    }
+    '/(app)/contact': {
+      id: '/(app)/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof appContactRouteImport
       parentRoute: typeof appRouteRoute
     }
     '/(app)/rooms': {
@@ -472,6 +491,7 @@ const appRoomsRouteWithChildren = appRoomsRoute._addFileChildren(
 interface appRouteRouteChildren {
   appprivateRouteRoute: typeof appprivateRouteRoute
   appAboutRoute: typeof appAboutRoute
+  appContactRoute: typeof appContactRoute
   appRoomsRoute: typeof appRoomsRouteWithChildren
   appServicesRoute: typeof appServicesRoute
   appIndexRoute: typeof appIndexRoute
@@ -480,6 +500,7 @@ interface appRouteRouteChildren {
 const appRouteRouteChildren: appRouteRouteChildren = {
   appprivateRouteRoute: appprivateRouteRoute,
   appAboutRoute: appAboutRoute,
+  appContactRoute: appContactRoute,
   appRoomsRoute: appRoomsRouteWithChildren,
   appServicesRoute: appServicesRoute,
   appIndexRoute: appIndexRoute,
