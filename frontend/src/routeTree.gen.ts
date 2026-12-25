@@ -20,6 +20,7 @@ import { Route as appRoomsRouteImport } from './routes/(app)/rooms'
 import { Route as appServicesRouteImport } from './routes/(app)/services'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
+import { Route as appprivateBookingsRouteImport } from './routes/(app)/(private)/bookings'
 import { Route as appRoomsRoomTypeIdRouteImport } from './routes/(app)/rooms.$roomTypeId'
 import { Route as DashboardAmenitiesIndexRouteImport } from './routes/dashboard/amenities/index'
 import { Route as DashboardBedsIndexRouteImport } from './routes/dashboard/beds/index'
@@ -84,6 +85,11 @@ const authSignupRoute = authSignupRouteImport.update({
   id: '/signup',
   path: '/signup',
   getParentRoute: () => authRouteRoute,
+} as any)
+const appprivateBookingsRoute = appprivateBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => appprivateRouteRoute,
 } as any)
 const appRoomsRoomTypeIdRoute = appRoomsRoomTypeIdRouteImport.update({
   id: '/$roomTypeId',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof appServicesRoute
   '/login': typeof authLoginRoute
   '/signup': typeof authSignupRoute
+  '/bookings': typeof appprivateBookingsRoute
   '/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
@@ -193,6 +200,7 @@ export interface FileRoutesByTo {
   '/services': typeof appServicesRoute
   '/login': typeof authLoginRoute
   '/signup': typeof authSignupRoute
+  '/bookings': typeof appprivateBookingsRoute
   '/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
   '/dashboard/amenities': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds': typeof DashboardBedsIndexRoute
@@ -211,7 +219,7 @@ export interface FileRoutesById {
   '/(app)': typeof appRouteRouteWithChildren
   '/(auth)': typeof authRouteRouteWithChildren
   '/dashboard': typeof DashboardRouteRouteWithChildren
-  '/(app)/(private)': typeof appprivateRouteRoute
+  '/(app)/(private)': typeof appprivateRouteRouteWithChildren
   '/(app)/about': typeof appAboutRoute
   '/(app)/contact': typeof appContactRoute
   '/(app)/rooms': typeof appRoomsRouteWithChildren
@@ -219,6 +227,7 @@ export interface FileRoutesById {
   '/(auth)/login': typeof authLoginRoute
   '/(auth)/signup': typeof authSignupRoute
   '/(app)/': typeof appIndexRoute
+  '/(app)/(private)/bookings': typeof appprivateBookingsRoute
   '/(app)/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
@@ -243,6 +252,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/login'
     | '/signup'
+    | '/bookings'
     | '/rooms/$roomTypeId'
     | '/dashboard/amenities/'
     | '/dashboard/beds/'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/login'
     | '/signup'
+    | '/bookings'
     | '/rooms/$roomTypeId'
     | '/dashboard/amenities'
     | '/dashboard/beds'
@@ -290,6 +301,7 @@ export interface FileRouteTypes {
     | '/(auth)/login'
     | '/(auth)/signup'
     | '/(app)/'
+    | '/(app)/(private)/bookings'
     | '/(app)/rooms/$roomTypeId'
     | '/dashboard/amenities/'
     | '/dashboard/beds/'
@@ -389,6 +401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authSignupRouteImport
       parentRoute: typeof authRouteRoute
     }
+    '/(app)/(private)/bookings': {
+      id: '/(app)/(private)/bookings'
+      path: '/bookings'
+      fullPath: '/bookings'
+      preLoaderRoute: typeof appprivateBookingsRouteImport
+      parentRoute: typeof appprivateRouteRoute
+    }
     '/(app)/rooms/$roomTypeId': {
       id: '/(app)/rooms/$roomTypeId'
       path: '/$roomTypeId'
@@ -476,6 +495,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface appprivateRouteRouteChildren {
+  appprivateBookingsRoute: typeof appprivateBookingsRoute
+}
+
+const appprivateRouteRouteChildren: appprivateRouteRouteChildren = {
+  appprivateBookingsRoute: appprivateBookingsRoute,
+}
+
+const appprivateRouteRouteWithChildren = appprivateRouteRoute._addFileChildren(
+  appprivateRouteRouteChildren,
+)
+
 interface appRoomsRouteChildren {
   appRoomsRoomTypeIdRoute: typeof appRoomsRoomTypeIdRoute
 }
@@ -489,7 +520,7 @@ const appRoomsRouteWithChildren = appRoomsRoute._addFileChildren(
 )
 
 interface appRouteRouteChildren {
-  appprivateRouteRoute: typeof appprivateRouteRoute
+  appprivateRouteRoute: typeof appprivateRouteRouteWithChildren
   appAboutRoute: typeof appAboutRoute
   appContactRoute: typeof appContactRoute
   appRoomsRoute: typeof appRoomsRouteWithChildren
@@ -498,7 +529,7 @@ interface appRouteRouteChildren {
 }
 
 const appRouteRouteChildren: appRouteRouteChildren = {
-  appprivateRouteRoute: appprivateRouteRoute,
+  appprivateRouteRoute: appprivateRouteRouteWithChildren,
   appAboutRoute: appAboutRoute,
   appContactRoute: appContactRoute,
   appRoomsRoute: appRoomsRouteWithChildren,
