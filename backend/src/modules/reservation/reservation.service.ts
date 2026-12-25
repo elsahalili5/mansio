@@ -17,8 +17,11 @@ import {
   RoomStatus,
 } from "@generated/prisma/enums.ts";
 import { stripe } from "@lib/stripe.ts";
+import { Prisma } from "@generated/prisma/client.ts";
 
 const CHILD_DISCOUNT_RATE = 0.1;
+const CURRENCY = "eur";
+const UNIQUE_CONSTRAINT_ERROR = "P2002";
 
 const ERRORS = {
   ROOM_TYPE_NOT_FOUND: { status: 404, message: "Room type not found" },
@@ -68,6 +71,18 @@ const ERRORS = {
     status: 400,
     message: "Only CONFIRMED reservations can be marked as no-show",
   },
+  PAYMENT_NOT_OWNED: {
+    status: 403,
+    message: "Payment does not belong to this guest",
+  },
+  PAYMENT_AMOUNT_MISMATCH: {
+    status: 400,
+    message: "Payment does not match the reservation total",
+  },
+  PAYMENT_ALREADY_USED: {
+    status: 409,
+    message: "Payment has already been used for a reservation",
+  },
 };
 
 // funksione ndihmese
@@ -80,6 +95,8 @@ const calcChildrenDiscount = (roomCost: number, children: number) => {
   const rate = Math.min(children * CHILD_DISCOUNT_RATE, 0.5);
   return Math.round(roomCost * rate * 100) / 100;
 };
+
+const toCents = (amount: number) => Math.round(amount * 100);
 
 const resolveGuest = async (userId: number, requireComplete = false) => {
   const guest = await prisma.guest.findUnique({ where: { user_id: userId } });
@@ -237,8 +254,8 @@ export const ReservationService = {
     const total = availability.total_price + mealPlanCost - childrenDiscount;
 
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: Math.round(total * 100),
-      currency: "eur",
+      amount: toCents(total),
+      currency: CURRENCY,
       metadata: {
         userId: String(userId),
         guestId: String(guest.id),
@@ -259,6 +276,13 @@ export const ReservationService = {
       throw { status: 402, message: "Payment has not been completed" };
 
     const guest = await resolveGuest(userId, true);
+    if (intent.metadata.guestId !== String(guest.id))
+      throw ERRORS.PAYMENT_NOT_OWNED;
+
+    const usedPayment = await prisma.payment.findUnique({
+      where: { stripe_payment_intent_id: intent.id },
+    });
+    if (usedPayment) throw ERRORS.PAYMENT_ALREADY_USED;
 
     const availability = await ReservationService.checkAvailability(input);
     if (!availability.available || !availability.room_id)
@@ -277,22 +301,37 @@ export const ReservationService = {
 
     const prepaidAmount =
       availability.total_price + mealPlanCost - childrenDiscount;
+    if (
+      intent.currency !== CURRENCY ||
+      intent.amount_received !== toCents(prepaidAmount)
+    )
+      throw ERRORS.PAYMENT_AMOUNT_MISMATCH;
 
-    return runBookingTransaction({
-      guest,
-      availability,
-      children: input.children,
-      mealPlan,
-      mealPlanCost,
-      childrenDiscount,
-      prepaidAmount,
-      paymentMethod: "CARD",
-      stripe_payment_intent_id: input.payment_intent_id,
-      meal_plan_id: input.meal_plan_id,
-      check_in_date: input.check_in_date,
-      check_out_date: input.check_out_date,
-      adults: input.adults,
-    });
+    try {
+      return await runBookingTransaction({
+        guest,
+        availability,
+        children: input.children,
+        mealPlan,
+        mealPlanCost,
+        childrenDiscount,
+        prepaidAmount,
+        paymentMethod: "CARD",
+        stripe_payment_intent_id: input.payment_intent_id,
+        meal_plan_id: input.meal_plan_id,
+        check_in_date: input.check_in_date,
+        check_out_date: input.check_out_date,
+        adults: input.adults,
+      });
+    } catch (error) {
+      // Two requests racing with the same payment: the unique index rejects the second.
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === UNIQUE_CONSTRAINT_ERROR
+      )
+        throw ERRORS.PAYMENT_ALREADY_USED;
+      throw error;
+    }
   },
 
   checkin: async (reservationId: number, staffId: number) => {

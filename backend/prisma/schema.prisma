@@ -406,7 +406,7 @@ model Payment {
   amount                   Decimal       @db.Decimal(10, 2)
   method                   PaymentMethod
   status                   PaymentStatus @default(COMPLETED)
-  stripe_payment_intent_id String?
+  stripe_payment_intent_id String?       @unique
   notes                    String?
   paid_at                  DateTime      @default(now())
 
