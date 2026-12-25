@@ -124,6 +124,30 @@ const resolveMealPlan = async (
   return { cost: Number(mealPlan.price_per_night) * nights, mealPlan };
 };
 
+const findAvailableRoom = async (
+  db: Prisma.TransactionClient,
+  { room_type_id, check_in_date, check_out_date }: AvailabilityQuery,
+) => {
+  const occupied = await db.reservation.findMany({
+    where: {
+      room: { room_type_id },
+      status: {
+        notIn: [ReservationStatus.CANCELLED, ReservationStatus.NO_SHOW],
+      },
+      check_in_date: { lt: check_out_date },
+      check_out_date: { gt: check_in_date },
+    },
+    select: { room_id: true },
+  });
+
+  return db.room.findFirst({
+    where: {
+      room_type_id,
+      id: { notIn: occupied.map((r) => r.room_id) },
+    },
+  });
+};
+
 // The card is only on hold until the booking is saved, so a failed booking gives the money back.
 const releasePayment = async (intentId: string, isCaptured: boolean) => {
   try {
@@ -153,10 +177,20 @@ const runBookingTransaction = async ({
   const { nights, base_price, total_price: roomCost } = availability;
 
   return prisma.$transaction(async (tx) => {
+    // Bookings of one room type go one at a time, so two guests can't get the same room.
+    const { room_type_id } = availability;
+    await tx.$queryRaw`SELECT id FROM RoomType WHERE id = ${room_type_id} FOR UPDATE`;
+    const room = await findAvailableRoom(tx, {
+      room_type_id,
+      check_in_date,
+      check_out_date,
+    });
+    if (!room) throw ERRORS.NO_ROOMS_AVAILABLE;
+
     const reservation = await tx.reservation.create({
       data: {
         guest_id: guest.id,
-        room_id: availability.room_id!,
+        room_id: room.id,
         meal_plan_id: meal_plan_id ?? null,
         status: ReservationStatus.CONFIRMED,
         check_in_date,
@@ -213,23 +247,10 @@ export const ReservationService = {
     });
     if (!roomType) throw ERRORS.ROOM_TYPE_NOT_FOUND;
 
-    const occupied = await prisma.reservation.findMany({
-      where: {
-        room: { room_type_id },
-        status: {
-          notIn: [ReservationStatus.CANCELLED, ReservationStatus.NO_SHOW],
-        },
-        check_in_date: { lt: check_out_date },
-        check_out_date: { gt: check_in_date },
-      },
-      select: { room_id: true },
-    });
-
-    const availableRoom = await prisma.room.findFirst({
-      where: {
-        room_type_id,
-        id: { notIn: occupied.map((r) => r.room_id) },
-      },
+    const availableRoom = await findAvailableRoom(prisma, {
+      room_type_id,
+      check_in_date,
+      check_out_date,
     });
 
     const nights = calcNights(check_in_date, check_out_date);
