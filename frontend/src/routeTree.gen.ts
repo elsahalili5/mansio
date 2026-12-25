@@ -22,6 +22,7 @@ import { Route as appServicesRouteImport } from './routes/(app)/services'
 import { Route as appSpaRouteImport } from './routes/(app)/spa'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authSignupRouteImport } from './routes/(auth)/signup'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as appprivateBookingsRouteImport } from './routes/(app)/(private)/bookings'
 import { Route as appprivateProfileRouteImport } from './routes/(app)/(private)/profile'
 import { Route as appRoomsRoomTypeIdRouteImport } from './routes/(app)/rooms.$roomTypeId'
@@ -98,6 +99,11 @@ const authSignupRoute = authSignupRouteImport.update({
   id: '/signup',
   path: '/signup',
   getParentRoute: () => authRouteRoute,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 const appprivateBookingsRoute = appprivateBookingsRouteImport.update({
   id: '/bookings',
@@ -197,6 +203,7 @@ export interface FileRoutesByFullPath {
   '/spa': typeof appSpaRoute
   '/login': typeof authLoginRoute
   '/signup': typeof authSignupRoute
+  '/dashboard/': typeof DashboardIndexRoute
   '/bookings': typeof appprivateBookingsRoute
   '/profile': typeof appprivateProfileRoute
   '/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
@@ -214,7 +221,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof appIndexRoute
-  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/about': typeof appAboutRoute
   '/contact': typeof appContactRoute
   '/restaurant': typeof appRestaurantRoute
@@ -223,6 +229,7 @@ export interface FileRoutesByTo {
   '/spa': typeof appSpaRoute
   '/login': typeof authLoginRoute
   '/signup': typeof authSignupRoute
+  '/dashboard': typeof DashboardIndexRoute
   '/bookings': typeof appprivateBookingsRoute
   '/profile': typeof appprivateProfileRoute
   '/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
@@ -253,6 +260,7 @@ export interface FileRoutesById {
   '/(auth)/login': typeof authLoginRoute
   '/(auth)/signup': typeof authSignupRoute
   '/(app)/': typeof appIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
   '/(app)/(private)/bookings': typeof appprivateBookingsRoute
   '/(app)/(private)/profile': typeof appprivateProfileRoute
   '/(app)/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
@@ -281,6 +289,7 @@ export interface FileRouteTypes {
     | '/spa'
     | '/login'
     | '/signup'
+    | '/dashboard/'
     | '/bookings'
     | '/profile'
     | '/rooms/$roomTypeId'
@@ -298,7 +307,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/dashboard'
     | '/about'
     | '/contact'
     | '/restaurant'
@@ -307,6 +315,7 @@ export interface FileRouteTypes {
     | '/spa'
     | '/login'
     | '/signup'
+    | '/dashboard'
     | '/bookings'
     | '/profile'
     | '/rooms/$roomTypeId'
@@ -336,6 +345,7 @@ export interface FileRouteTypes {
     | '/(auth)/login'
     | '/(auth)/signup'
     | '/(app)/'
+    | '/dashboard/'
     | '/(app)/(private)/bookings'
     | '/(app)/(private)/profile'
     | '/(app)/rooms/$roomTypeId'
@@ -450,6 +460,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/signup'
       preLoaderRoute: typeof authSignupRouteImport
       parentRoute: typeof authRouteRoute
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/(app)/(private)/bookings': {
       id: '/(app)/(private)/bookings'
@@ -619,6 +636,7 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 )
 
 interface DashboardRouteRouteChildren {
+  DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardAmenitiesIndexRoute: typeof DashboardAmenitiesIndexRoute
   DashboardBedsIndexRoute: typeof DashboardBedsIndexRoute
   DashboardExtraServicesIndexRoute: typeof DashboardExtraServicesIndexRoute
@@ -633,6 +651,7 @@ interface DashboardRouteRouteChildren {
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardIndexRoute: DashboardIndexRoute,
   DashboardAmenitiesIndexRoute: DashboardAmenitiesIndexRoute,
   DashboardBedsIndexRoute: DashboardBedsIndexRoute,
   DashboardExtraServicesIndexRoute: DashboardExtraServicesIndexRoute,
