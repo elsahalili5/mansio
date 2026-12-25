@@ -22,6 +22,7 @@ import { Prisma } from "@generated/prisma/client.ts";
 const CHILD_DISCOUNT_RATE = 0.1;
 const CURRENCY = "eur";
 const UNIQUE_CONSTRAINT_ERROR = "P2002";
+const BOOKING_TX_TIMEOUT_MS = 20_000;
 
 const ERRORS = {
   ROOM_TYPE_NOT_FOUND: { status: 404, message: "Room type not found" },
@@ -123,6 +124,16 @@ const resolveMealPlan = async (
   return { cost: Number(mealPlan.price_per_night) * nights, mealPlan };
 };
 
+// The card is only on hold until the booking is saved, so a failed booking gives the money back.
+const releasePayment = async (intentId: string, isCaptured: boolean) => {
+  try {
+    if (isCaptured) await stripe.refunds.create({ payment_intent: intentId });
+    else await stripe.paymentIntents.cancel(intentId);
+  } catch (error) {
+    console.error(`Failed to release payment ${intentId}`, error);
+  }
+};
+
 const runBookingTransaction = async ({
   guest,
   availability,
@@ -137,6 +148,7 @@ const runBookingTransaction = async ({
   check_in_date,
   check_out_date,
   adults,
+  capturePayment,
 }: BookingTxParams) => {
   const { nights, base_price, total_price: roomCost } = availability;
 
@@ -179,11 +191,15 @@ const runBookingTransaction = async ({
       stripe_payment_intent_id,
     });
 
-    return tx.reservation.findUnique({
+    const savedReservation = await tx.reservation.findUnique({
       where: { id: reservation.id },
       select: reservationSelect,
     });
-  });
+
+    // Last step: if the charge fails, the booking rolls back.
+    await capturePayment();
+    return savedReservation;
+  }, { timeout: BOOKING_TX_TIMEOUT_MS });
 };
 
 export const ReservationService = {
@@ -256,6 +272,7 @@ export const ReservationService = {
     const paymentIntent = await stripe.paymentIntents.create({
       amount: toCents(total),
       currency: CURRENCY,
+      capture_method: "manual",
       metadata: {
         userId: String(userId),
         guestId: String(guest.id),
@@ -272,9 +289,6 @@ export const ReservationService = {
     const intent = await stripe.paymentIntents.retrieve(
       input.payment_intent_id,
     );
-    if (intent.status !== "succeeded")
-      throw { status: 402, message: "Payment has not been completed" };
-
     const guest = await resolveGuest(userId, true);
     if (intent.metadata.guestId !== String(guest.id))
       throw ERRORS.PAYMENT_NOT_OWNED;
@@ -284,30 +298,34 @@ export const ReservationService = {
     });
     if (usedPayment) throw ERRORS.PAYMENT_ALREADY_USED;
 
-    const availability = await ReservationService.checkAvailability(input);
-    if (!availability.available || !availability.room_id)
-      throw ERRORS.NO_ROOMS_AVAILABLE;
-    if (input.adults + input.children > availability.max_occupancy)
-      throw ERRORS.CAPACITY_EXCEEDED;
+    if (intent.status !== "requires_capture")
+      throw { status: 402, message: "Payment has not been completed" };
 
-    const { cost: mealPlanCost, mealPlan } = await resolveMealPlan(
-      input.meal_plan_id,
-      availability.nights,
-    );
-    const childrenDiscount = calcChildrenDiscount(
-      availability.total_price,
-      input.children,
-    );
-
-    const prepaidAmount =
-      availability.total_price + mealPlanCost - childrenDiscount;
-    if (
-      intent.currency !== CURRENCY ||
-      intent.amount_received !== toCents(prepaidAmount)
-    )
-      throw ERRORS.PAYMENT_AMOUNT_MISMATCH;
-
+    let isCaptured = false;
     try {
+      const availability = await ReservationService.checkAvailability(input);
+      if (!availability.available || !availability.room_id)
+        throw ERRORS.NO_ROOMS_AVAILABLE;
+      if (input.adults + input.children > availability.max_occupancy)
+        throw ERRORS.CAPACITY_EXCEEDED;
+
+      const { cost: mealPlanCost, mealPlan } = await resolveMealPlan(
+        input.meal_plan_id,
+        availability.nights,
+      );
+      const childrenDiscount = calcChildrenDiscount(
+        availability.total_price,
+        input.children,
+      );
+
+      const prepaidAmount =
+        availability.total_price + mealPlanCost - childrenDiscount;
+      if (
+        intent.currency !== CURRENCY ||
+        intent.amount !== toCents(prepaidAmount)
+      )
+        throw ERRORS.PAYMENT_AMOUNT_MISMATCH;
+
       return await runBookingTransaction({
         guest,
         availability,
@@ -322,6 +340,10 @@ export const ReservationService = {
         check_in_date: input.check_in_date,
         check_out_date: input.check_out_date,
         adults: input.adults,
+        capturePayment: async () => {
+          await stripe.paymentIntents.capture(intent.id);
+          isCaptured = true;
+        },
       });
     } catch (error) {
       // Two requests racing with the same payment: the unique index rejects the second.
@@ -330,6 +352,8 @@ export const ReservationService = {
         error.code === UNIQUE_CONSTRAINT_ERROR
       )
         throw ERRORS.PAYMENT_ALREADY_USED;
+
+      await releasePayment(intent.id, isCaptured);
       throw error;
     }
   },

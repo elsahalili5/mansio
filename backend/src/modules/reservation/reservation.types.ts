@@ -83,4 +83,5 @@ export type BookingTxParams = {
   check_in_date: Date;
   check_out_date: Date;
   adults: number;
+  capturePayment: () => Promise<void>;
 };

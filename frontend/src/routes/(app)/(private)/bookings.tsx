@@ -90,6 +90,9 @@ export function BookingsPage() {
       setStep('success')
     } catch (err: any) {
       setPayError(err?.response?.data?.error ?? 'Booking failed. Please contact support.')
+      // The payment was released, so a retry needs a new one.
+      setClientSecret(null)
+      setStep(2)
     }
   }
 
