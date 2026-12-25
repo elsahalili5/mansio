@@ -60,7 +60,15 @@ export function CleaningTaskModal({
   return (
     <Modal title={title} onClose={onClose} maxWidth="max-w-md">
       <form
-        onSubmit={handleSubmit(async (values) => await onSubmit(values))}
+        onSubmit={handleSubmit(
+          async (values) =>
+            await onSubmit({
+              ...values,
+              due_date: values.due_date
+                ? new Date(values.due_date).toISOString()
+                : undefined,
+            }),
+        )}
         className="flex flex-col gap-4 mt-2"
       >
         <div>
