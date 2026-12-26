@@ -24,7 +24,7 @@ function ReservationItem({
   onClick: () => void
 }) {
   const [reviewOpen, setReviewOpen] = useState(false)
-  const [reviewed, setReviewed] = useState(false)
+  const reviewed = !!r.review
   const total = r.invoice?.items.reduce((s, i) => s + Number(i.total), 0) ?? 0
 
   return (
@@ -91,7 +91,6 @@ function ReservationItem({
           reservationId={r.id}
           roomNumber={r.room.room_number}
           onClose={() => setReviewOpen(false)}
-          onSuccess={() => setReviewed(true)}
         />
       )}
     </>

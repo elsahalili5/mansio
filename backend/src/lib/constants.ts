@@ -145,6 +145,10 @@ export const reservationSelect = {
   orders: {
     select: serviceOrderSelect,
   },
+
+  review: {
+    select: { id: true },
+  },
 };
 
 export const reviewInclude = {

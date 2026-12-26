@@ -67,6 +67,7 @@ export type ReservationResponse = {
       total: unknown
     } | null
   }[]
+  review: { id: number } | null
 }
 
 export type BookingTxParams = {

@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
-import { reviewApi } from '../api/review-api'
+import { useCreateReview } from '../hooks/use-reviews'
 import { getErrorMessage } from '#/lib/error-message'
 import { X } from 'lucide-react'
 
@@ -8,34 +7,29 @@ interface ReviewModalProps {
   reservationId: number
   roomNumber: string
   onClose: () => void
-  onSuccess: () => void
 }
 
 export function ReviewModal({
   reservationId,
   roomNumber,
   onClose,
-  onSuccess,
 }: ReviewModalProps) {
   const [rating, setRating] = useState(0)
   const [hovered, setHovered] = useState(0)
   const [comment, setComment] = useState('')
 
-  const { mutate, isPending, isError, error } = useMutation({
-    mutationFn: reviewApi.create,
-    onSuccess: () => {
-      onSuccess()
-      onClose()
-    },
-  })
+  const { mutate, isPending, isError, error } = useCreateReview()
 
   const handleSubmit = () => {
     if (rating === 0) return
-    mutate({
-      reservation_id: reservationId,
-      rating,
-      comment: comment || undefined,
-    })
+    mutate(
+      {
+        reservation_id: reservationId,
+        rating,
+        comment: comment || undefined,
+      },
+      { onSuccess: onClose },
+    )
   }
 
   const errorMsg = isError ? getErrorMessage(error) : null
