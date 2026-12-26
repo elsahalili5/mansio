@@ -31,6 +31,7 @@ import { Route as DashboardBedsIndexRouteImport } from './routes/dashboard/beds/
 import { Route as DashboardCleaningTasksIndexRouteImport } from './routes/dashboard/cleaning-tasks/index'
 import { Route as DashboardExtraServicesIndexRouteImport } from './routes/dashboard/extra-services/index'
 import { Route as DashboardGuestsIndexRouteImport } from './routes/dashboard/guests/index'
+import { Route as DashboardMaintenanceIndexRouteImport } from './routes/dashboard/maintenance/index'
 import { Route as DashboardMealPlansIndexRouteImport } from './routes/dashboard/meal-plans/index'
 import { Route as DashboardMyTasksIndexRouteImport } from './routes/dashboard/my-tasks/index'
 import { Route as DashboardReservationsIndexRouteImport } from './routes/dashboard/reservations/index'
@@ -153,6 +154,12 @@ const DashboardGuestsIndexRoute = DashboardGuestsIndexRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/guests/index.lazy').then((d) => d.Route),
 )
+const DashboardMaintenanceIndexRoute =
+  DashboardMaintenanceIndexRouteImport.update({
+    id: '/maintenance/',
+    path: '/maintenance/',
+    getParentRoute: () => DashboardRouteRoute,
+  } as any)
 const DashboardMealPlansIndexRoute = DashboardMealPlansIndexRouteImport.update({
   id: '/meal-plans/',
   path: '/meal-plans/',
@@ -237,6 +244,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/cleaning-tasks/': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services/': typeof DashboardExtraServicesIndexRoute
   '/dashboard/guests/': typeof DashboardGuestsIndexRoute
+  '/dashboard/maintenance/': typeof DashboardMaintenanceIndexRoute
   '/dashboard/meal-plans/': typeof DashboardMealPlansIndexRoute
   '/dashboard/my-tasks/': typeof DashboardMyTasksIndexRoute
   '/dashboard/reservations/': typeof DashboardReservationsIndexRoute
@@ -267,6 +275,7 @@ export interface FileRoutesByTo {
   '/dashboard/cleaning-tasks': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services': typeof DashboardExtraServicesIndexRoute
   '/dashboard/guests': typeof DashboardGuestsIndexRoute
+  '/dashboard/maintenance': typeof DashboardMaintenanceIndexRoute
   '/dashboard/meal-plans': typeof DashboardMealPlansIndexRoute
   '/dashboard/my-tasks': typeof DashboardMyTasksIndexRoute
   '/dashboard/reservations': typeof DashboardReservationsIndexRoute
@@ -302,6 +311,7 @@ export interface FileRoutesById {
   '/dashboard/cleaning-tasks/': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services/': typeof DashboardExtraServicesIndexRoute
   '/dashboard/guests/': typeof DashboardGuestsIndexRoute
+  '/dashboard/maintenance/': typeof DashboardMaintenanceIndexRoute
   '/dashboard/meal-plans/': typeof DashboardMealPlansIndexRoute
   '/dashboard/my-tasks/': typeof DashboardMyTasksIndexRoute
   '/dashboard/reservations/': typeof DashboardReservationsIndexRoute
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
     | '/dashboard/cleaning-tasks/'
     | '/dashboard/extra-services/'
     | '/dashboard/guests/'
+    | '/dashboard/maintenance/'
     | '/dashboard/meal-plans/'
     | '/dashboard/my-tasks/'
     | '/dashboard/reservations/'
@@ -365,6 +376,7 @@ export interface FileRouteTypes {
     | '/dashboard/cleaning-tasks'
     | '/dashboard/extra-services'
     | '/dashboard/guests'
+    | '/dashboard/maintenance'
     | '/dashboard/meal-plans'
     | '/dashboard/my-tasks'
     | '/dashboard/reservations'
@@ -399,6 +411,7 @@ export interface FileRouteTypes {
     | '/dashboard/cleaning-tasks/'
     | '/dashboard/extra-services/'
     | '/dashboard/guests/'
+    | '/dashboard/maintenance/'
     | '/dashboard/meal-plans/'
     | '/dashboard/my-tasks/'
     | '/dashboard/reservations/'
@@ -573,6 +586,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardGuestsIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/maintenance/': {
+      id: '/dashboard/maintenance/'
+      path: '/maintenance'
+      fullPath: '/dashboard/maintenance/'
+      preLoaderRoute: typeof DashboardMaintenanceIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/dashboard/meal-plans/': {
       id: '/dashboard/meal-plans/'
       path: '/meal-plans'
@@ -719,6 +739,7 @@ interface DashboardRouteRouteChildren {
   DashboardCleaningTasksIndexRoute: typeof DashboardCleaningTasksIndexRoute
   DashboardExtraServicesIndexRoute: typeof DashboardExtraServicesIndexRoute
   DashboardGuestsIndexRoute: typeof DashboardGuestsIndexRoute
+  DashboardMaintenanceIndexRoute: typeof DashboardMaintenanceIndexRoute
   DashboardMealPlansIndexRoute: typeof DashboardMealPlansIndexRoute
   DashboardMyTasksIndexRoute: typeof DashboardMyTasksIndexRoute
   DashboardReservationsIndexRoute: typeof DashboardReservationsIndexRoute
@@ -738,6 +759,7 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardCleaningTasksIndexRoute: DashboardCleaningTasksIndexRoute,
   DashboardExtraServicesIndexRoute: DashboardExtraServicesIndexRoute,
   DashboardGuestsIndexRoute: DashboardGuestsIndexRoute,
+  DashboardMaintenanceIndexRoute: DashboardMaintenanceIndexRoute,
   DashboardMealPlansIndexRoute: DashboardMealPlansIndexRoute,
   DashboardMyTasksIndexRoute: DashboardMyTasksIndexRoute,
   DashboardReservationsIndexRoute: DashboardReservationsIndexRoute,

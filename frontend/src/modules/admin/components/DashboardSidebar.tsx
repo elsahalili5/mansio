@@ -18,6 +18,7 @@ import {
   UserCog,
   Users,
   UtensilsCrossed,
+  Wrench,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -64,6 +65,12 @@ const navItems: NavItem[] = [
     icon: SprayCan,
     path: '/dashboard/cleaning-tasks',
     roles: [ROLES.ADMIN, ROLES.MANAGER],
+  },
+  {
+    label: 'Maintenance',
+    icon: Wrench,
+    path: '/dashboard/maintenance',
+    roles: [ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST, ROLES.HOUSEKEEPING],
   },
   {
     label: 'My Tasks',
