@@ -31,6 +31,7 @@ import { Route as DashboardBedsIndexRouteImport } from './routes/dashboard/beds/
 import { Route as DashboardCleaningTasksIndexRouteImport } from './routes/dashboard/cleaning-tasks/index'
 import { Route as DashboardExtraServicesIndexRouteImport } from './routes/dashboard/extra-services/index'
 import { Route as DashboardGuestsIndexRouteImport } from './routes/dashboard/guests/index'
+import { Route as DashboardMyTasksIndexRouteImport } from './routes/dashboard/my-tasks/index'
 import { Route as DashboardReservationsIndexRouteImport } from './routes/dashboard/reservations/index'
 import { Route as DashboardRoomTypesIndexRouteImport } from './routes/dashboard/room-types/index'
 import { Route as DashboardRoomsIndexRouteImport } from './routes/dashboard/rooms/index'
@@ -150,6 +151,11 @@ const DashboardGuestsIndexRoute = DashboardGuestsIndexRouteImport.update({
 } as any).lazy(() =>
   import('./routes/dashboard/guests/index.lazy').then((d) => d.Route),
 )
+const DashboardMyTasksIndexRoute = DashboardMyTasksIndexRouteImport.update({
+  id: '/my-tasks/',
+  path: '/my-tasks/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
 const DashboardReservationsIndexRoute =
   DashboardReservationsIndexRouteImport.update({
     id: '/reservations/',
@@ -219,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/cleaning-tasks/': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services/': typeof DashboardExtraServicesIndexRoute
   '/dashboard/guests/': typeof DashboardGuestsIndexRoute
+  '/dashboard/my-tasks/': typeof DashboardMyTasksIndexRoute
   '/dashboard/reservations/': typeof DashboardReservationsIndexRoute
   '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms/': typeof DashboardRoomsIndexRoute
@@ -246,6 +253,7 @@ export interface FileRoutesByTo {
   '/dashboard/cleaning-tasks': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services': typeof DashboardExtraServicesIndexRoute
   '/dashboard/guests': typeof DashboardGuestsIndexRoute
+  '/dashboard/my-tasks': typeof DashboardMyTasksIndexRoute
   '/dashboard/reservations': typeof DashboardReservationsIndexRoute
   '/dashboard/room-types': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms': typeof DashboardRoomsIndexRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/dashboard/cleaning-tasks/': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services/': typeof DashboardExtraServicesIndexRoute
   '/dashboard/guests/': typeof DashboardGuestsIndexRoute
+  '/dashboard/my-tasks/': typeof DashboardMyTasksIndexRoute
   '/dashboard/reservations/': typeof DashboardReservationsIndexRoute
   '/dashboard/room-types/': typeof DashboardRoomTypesIndexRoute
   '/dashboard/rooms/': typeof DashboardRoomsIndexRoute
@@ -308,6 +317,7 @@ export interface FileRouteTypes {
     | '/dashboard/cleaning-tasks/'
     | '/dashboard/extra-services/'
     | '/dashboard/guests/'
+    | '/dashboard/my-tasks/'
     | '/dashboard/reservations/'
     | '/dashboard/room-types/'
     | '/dashboard/rooms/'
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
     | '/dashboard/cleaning-tasks'
     | '/dashboard/extra-services'
     | '/dashboard/guests'
+    | '/dashboard/my-tasks'
     | '/dashboard/reservations'
     | '/dashboard/room-types'
     | '/dashboard/rooms'
@@ -366,6 +377,7 @@ export interface FileRouteTypes {
     | '/dashboard/cleaning-tasks/'
     | '/dashboard/extra-services/'
     | '/dashboard/guests/'
+    | '/dashboard/my-tasks/'
     | '/dashboard/reservations/'
     | '/dashboard/room-types/'
     | '/dashboard/rooms/'
@@ -537,6 +549,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardGuestsIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/my-tasks/': {
+      id: '/dashboard/my-tasks/'
+      path: '/my-tasks'
+      fullPath: '/dashboard/my-tasks/'
+      preLoaderRoute: typeof DashboardMyTasksIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/dashboard/reservations/': {
       id: '/dashboard/reservations/'
       path: '/reservations'
@@ -662,6 +681,7 @@ interface DashboardRouteRouteChildren {
   DashboardCleaningTasksIndexRoute: typeof DashboardCleaningTasksIndexRoute
   DashboardExtraServicesIndexRoute: typeof DashboardExtraServicesIndexRoute
   DashboardGuestsIndexRoute: typeof DashboardGuestsIndexRoute
+  DashboardMyTasksIndexRoute: typeof DashboardMyTasksIndexRoute
   DashboardReservationsIndexRoute: typeof DashboardReservationsIndexRoute
   DashboardRoomTypesIndexRoute: typeof DashboardRoomTypesIndexRoute
   DashboardRoomsIndexRoute: typeof DashboardRoomsIndexRoute
@@ -678,6 +698,7 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardCleaningTasksIndexRoute: DashboardCleaningTasksIndexRoute,
   DashboardExtraServicesIndexRoute: DashboardExtraServicesIndexRoute,
   DashboardGuestsIndexRoute: DashboardGuestsIndexRoute,
+  DashboardMyTasksIndexRoute: DashboardMyTasksIndexRoute,
   DashboardReservationsIndexRoute: DashboardReservationsIndexRoute,
   DashboardRoomTypesIndexRoute: DashboardRoomTypesIndexRoute,
   DashboardRoomsIndexRoute: DashboardRoomsIndexRoute,
