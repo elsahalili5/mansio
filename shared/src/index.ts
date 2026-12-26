@@ -2,6 +2,7 @@ export * from './types';
 export * from './auth';
 export * from './rooms';
 export * from './cleaningTask';
+export * from './maintenance';
 export * from './guest';
 export * from './staff';
 export * from './users';
