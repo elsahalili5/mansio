@@ -115,7 +115,11 @@ function ReviewsPage() {
       {deleteTarget && (
         <ConfirmModal
           message={`Delete review by ${deleteTarget.guest.user.first_name} ${deleteTarget.guest.user.last_name}?`}
-          onConfirm={() => deleteMutation.mutate(deleteTarget.id)}
+          onConfirm={() =>
+            deleteMutation.mutate(deleteTarget.id, {
+              onSuccess: () => setDeleteTarget(null),
+            })
+          }
           onClose={() => { deleteMutation.reset(); setDeleteTarget(null) }}
           isLoading={deleteMutation.isPending}
           error={
