@@ -13,6 +13,7 @@
     "./extra-services": "./src/extraServices.ts",
     "./cleaning-task": "./src/cleaningTask.ts",
     "./maintenance": "./src/maintenance.ts",
+    "./reports": "./src/reports.ts",
     "./guest": "./src/guest.ts",
     "./staff": "./src/staff.ts",
     "./service-orders": "./src/serviceOrder.ts"

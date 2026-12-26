@@ -10,5 +10,6 @@ export * from './extraServices';
 export * from './mealPlan';
 
 export * from './reservation'
+export * from './reports';
 export * from './review';
 export * from './serviceOrder';

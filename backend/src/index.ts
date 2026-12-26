@@ -19,6 +19,7 @@ import serviceCategoryRoutes from "@modules/extraServices/serviceCategory/servic
 import extraServiceRoutes from "@modules/extraServices/extraService/extraService.routes.ts";
 import cleaningTaskRoutes from "@modules/cleaningTask/cleaningTask.routes.ts";
 import maintenanceRoutes from "@modules/maintenance/maintenance.routes.ts";
+import reportsRoutes from "@modules/reports/reports.routes.ts";
 import reviewRoutes from "@modules/review/review.routes.ts";
 import mealPlanRoutes from "@modules/mealPlan/mealPlan.routes.ts";
 
@@ -49,6 +50,7 @@ app.use("/api/service-categories", serviceCategoryRoutes);
 app.use("/api/extra-services", extraServiceRoutes);
 app.use("/api/cleaning-tasks", cleaningTaskRoutes);
 app.use("/api/maintenance-requests", maintenanceRoutes);
+app.use("/api/reports", reportsRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/meal-plans", mealPlanRoutes);
 
