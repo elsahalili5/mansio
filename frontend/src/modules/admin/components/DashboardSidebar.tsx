@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import {
   ArrowLeft,
+  BarChart3,
   Bed,
   BedDouble,
   BookOpen,
@@ -36,6 +37,12 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard', roles: [ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST] },
+  {
+    label: 'Reports',
+    icon: BarChart3,
+    path: '/dashboard/reports',
+    roles: [ROLES.ADMIN, ROLES.MANAGER],
+  },
   {
     label: 'Rooms',
     icon: BedDouble,
