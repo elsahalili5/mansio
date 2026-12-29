@@ -27,6 +27,7 @@ import { Route as appprivateBookingsRouteImport } from './routes/(app)/(private)
 import { Route as appprivateProfileRouteImport } from './routes/(app)/(private)/profile'
 import { Route as appRoomsRoomTypeIdRouteImport } from './routes/(app)/rooms.$roomTypeId'
 import { Route as DashboardAmenitiesIndexRouteImport } from './routes/dashboard/amenities/index'
+import { Route as DashboardAnalyticsIndexRouteImport } from './routes/dashboard/analytics/index'
 import { Route as DashboardBedsIndexRouteImport } from './routes/dashboard/beds/index'
 import { Route as DashboardCleaningTasksIndexRouteImport } from './routes/dashboard/cleaning-tasks/index'
 import { Route as DashboardExtraServicesIndexRouteImport } from './routes/dashboard/extra-services/index'
@@ -129,6 +130,11 @@ const appRoomsRoomTypeIdRoute = appRoomsRoomTypeIdRouteImport.update({
 const DashboardAmenitiesIndexRoute = DashboardAmenitiesIndexRouteImport.update({
   id: '/amenities/',
   path: '/amenities/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardAnalyticsIndexRoute = DashboardAnalyticsIndexRouteImport.update({
+  id: '/analytics/',
+  path: '/analytics/',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DashboardBedsIndexRoute = DashboardBedsIndexRouteImport.update({
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof appprivateProfileRoute
   '/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
+  '/dashboard/analytics/': typeof DashboardAnalyticsIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
   '/dashboard/cleaning-tasks/': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services/': typeof DashboardExtraServicesIndexRoute
@@ -278,6 +285,7 @@ export interface FileRoutesByTo {
   '/profile': typeof appprivateProfileRoute
   '/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
   '/dashboard/amenities': typeof DashboardAmenitiesIndexRoute
+  '/dashboard/analytics': typeof DashboardAnalyticsIndexRoute
   '/dashboard/beds': typeof DashboardBedsIndexRoute
   '/dashboard/cleaning-tasks': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services': typeof DashboardExtraServicesIndexRoute
@@ -315,6 +323,7 @@ export interface FileRoutesById {
   '/(app)/(private)/profile': typeof appprivateProfileRoute
   '/(app)/rooms/$roomTypeId': typeof appRoomsRoomTypeIdRoute
   '/dashboard/amenities/': typeof DashboardAmenitiesIndexRoute
+  '/dashboard/analytics/': typeof DashboardAnalyticsIndexRoute
   '/dashboard/beds/': typeof DashboardBedsIndexRoute
   '/dashboard/cleaning-tasks/': typeof DashboardCleaningTasksIndexRoute
   '/dashboard/extra-services/': typeof DashboardExtraServicesIndexRoute
@@ -350,6 +359,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rooms/$roomTypeId'
     | '/dashboard/amenities/'
+    | '/dashboard/analytics/'
     | '/dashboard/beds/'
     | '/dashboard/cleaning-tasks/'
     | '/dashboard/extra-services/'
@@ -382,6 +392,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rooms/$roomTypeId'
     | '/dashboard/amenities'
+    | '/dashboard/analytics'
     | '/dashboard/beds'
     | '/dashboard/cleaning-tasks'
     | '/dashboard/extra-services'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/(app)/(private)/profile'
     | '/(app)/rooms/$roomTypeId'
     | '/dashboard/amenities/'
+    | '/dashboard/analytics/'
     | '/dashboard/beds/'
     | '/dashboard/cleaning-tasks/'
     | '/dashboard/extra-services/'
@@ -568,6 +580,13 @@ declare module '@tanstack/react-router' {
       path: '/amenities'
       fullPath: '/dashboard/amenities/'
       preLoaderRoute: typeof DashboardAmenitiesIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/analytics/': {
+      id: '/dashboard/analytics/'
+      path: '/analytics'
+      fullPath: '/dashboard/analytics/'
+      preLoaderRoute: typeof DashboardAnalyticsIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/beds/': {
@@ -754,6 +773,7 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 interface DashboardRouteRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardAmenitiesIndexRoute: typeof DashboardAmenitiesIndexRoute
+  DashboardAnalyticsIndexRoute: typeof DashboardAnalyticsIndexRoute
   DashboardBedsIndexRoute: typeof DashboardBedsIndexRoute
   DashboardCleaningTasksIndexRoute: typeof DashboardCleaningTasksIndexRoute
   DashboardExtraServicesIndexRoute: typeof DashboardExtraServicesIndexRoute
@@ -775,6 +795,7 @@ interface DashboardRouteRouteChildren {
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardAmenitiesIndexRoute: DashboardAmenitiesIndexRoute,
+  DashboardAnalyticsIndexRoute: DashboardAnalyticsIndexRoute,
   DashboardBedsIndexRoute: DashboardBedsIndexRoute,
   DashboardCleaningTasksIndexRoute: DashboardCleaningTasksIndexRoute,
   DashboardExtraServicesIndexRoute: DashboardExtraServicesIndexRoute,

@@ -6,6 +6,7 @@ import {
   BedDouble,
   BookOpen,
   Star,
+  TrendingUp,
   ChevronRight,
   ClipboardList,
   ConciergeBell,
@@ -41,6 +42,12 @@ const navItems: NavItem[] = [
     label: 'Reports',
     icon: BarChart3,
     path: '/dashboard/reports',
+    roles: [ROLES.ADMIN, ROLES.MANAGER],
+  },
+  {
+    label: 'Analytics',
+    icon: TrendingUp,
+    path: '/dashboard/analytics',
     roles: [ROLES.ADMIN, ROLES.MANAGER],
   },
   {
