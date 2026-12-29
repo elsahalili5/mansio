@@ -1,0 +1,613 @@
+booking_ref,guest_name,guest_email,country,room_type,check_in,check_out,guests,price_total,status,booked_on,source
+EXT-000130,Chloe Yilmaz,chloe.yilmaz81@mail.example,Italy,Standard  Room,17/11/2025,2025-11-21,2,580.00,confirmed,2025-09-25,Partner Platform
+EXT-000588,James Kaya,james.kaya94@mail.example,France,Family Haven Suite,2026-08-29,2026-09-05,1,1960.00,confirmed,2026-08-12,Partner Platform
+EXT-000549,Marco Martin,marco.martin25@mail.example,Austria,Family Haven Suite,2026-07-26,2026-07-28,4,560.00,confirmed,2026-07-16,Partner Platform
+EXT-000559,James Schmidt,james.schmidt14@mail.example,Germany,Standard  Room,2025-07-18,2025-07-17,2,580.00,confirmed,2025-04-17,Partner Platform
+EXT-000164,Arben Hoxha,arben.hoxha20@mail.example,United Kingdom,Deluxe Serenity Room,2025-07-05,2025-07-07,1,390.00,confirmed,2025-06-20,Partner Platform
+EXT-000198,Anna Novak,anna.novak64@mail.example,Austria,Mansio Presidential Suite,2026-12-22,2026-12-28,1,3300.00,confirmed,2026-11-02,Partner Platform
+EXT-000394,Besa Hoffmann,besa.hoffmann28@mail.example,Germany,Economy Room,2026-10-29,2026-10-31,2,290.00,cancelled,2026-08-09,Partner Platform
+EXT-000299,Maria Hoxha,maria.hoxha12@mail.example,United Kingdom,Standard  Room,2026-04-16,2026-04-18,2,290.00,cancelled,2026-02-16,Partner Platform
+EXT-000238,Oliver Rossi,oliver.rossi62@mail.example,United Kingdom,Deluxe Serenity Room,2025-06-17,2025-06-21,1,780.00,confirmed,2025-02-02,Partner Platform
+EXT-000007,Mehmet Rossi,mehmet.rossi61@mail.example,Switzerland,Mansio Presidential Suite,2026-12-13,2026-12-16,1,1650.00,confirmed,2026-10-10,Partner Platform
+EXT-000407,Marco Garcia,marco.garcia99@mail.example,Turkey,Standard  Room,2026-12-11,2026-12-15,1,580.00,confirmed,2026-11-25,Partner Platform
+EXT-000223,Laura Berisha,laura.berisha6@mail.example,Austria,Mansio Presidential Suite,2026-10-06,2026-10-08,1,1100.00,confirmed,2026-08-21,Partner Platform
+EXT-000065,Chloe Bianchi,chloe.bianchi75@mail.example,United Kingdom,Mansio Presidential Suite,2025-05-12,2025-05-15,2,1650.00,confirmed,2025-05-09,Partner Platform
+EXT-000554,,sophie.smith43@mail.example,Turkey,Family Haven Suite,2026-05-05,2026-05-07,3,560.00,confirmed,2026-03-22,Partner Platform
+EXT-000400,Thomas Weber,thomas.weber97@mail.example,Italy,Family Haven Suite,2026-12-31,2027-01-01,2,280.00,cancelled,2026-10-10,Partner Platform
+EXT-000029,Mehmet Yilmaz,mehmet.yilmaz63@mail.example,Italy,Deluxe Serenity Room,2025-05-27,2025-05-29,1,390.00,cancelled,2025-04-09,Partner Platform
+EXT-000574,Markus Krasniqi,markus.krasniqi16@mail.example,France,Mansio Presidential Suite,2025-03-14,2025-03-16,1,1100.00,confirmed,2025-01-31,Partner Platform
+EXT-000514,James Garcia,james.garcia61@mail.example,United Kingdom,Deluxe Serenity Room,2025-01-30,2025-02-05,1,1170.00,confirmed,2024-12-22,Partner Platform
+EXT-000553,Emma Brown,emma.brown22@mail.example,Switzerland,Family Haven Suite,2026-04-16,2026-04-18,2,560.00,confirmed,2026-02-10,Partner Platform
+EXT-000200,Ivana Petrovic,ivana.petrovic49@mail.example,Albania,Mansio Presidential Suite,2026-05-27,2026-05-29,1,1100.00,confirmed,2026-04-01,Partner Platform
+EXT-000436,Lukas Yilmaz,lukas.yilmaz95@mail.example,Austria,Deluxe Serenity Room,2025-08-16,2025-08-20,1,0,confirmed,2025-08-01,Partner Platform
+EXT-000378,Maria Taylor,maria.taylor2@mail.example,Turkey,Deluxe Serenity Room,2026-06-16,2026-06-23,2,1365.00,confirmed,2026-06-08,Partner Platform
+EXT-000578,Markus Hoffmann,markus.hoffmann57@mail.example,Switzerland,Mansio Presidential Suite,2025-01-07,2025-01-08,1,550.00,confirmed,2024-11-11,Partner Platform
+EXT-000021,Marco Brown,marco.brown76@mail.example,France,Standard  Room,2026-04-20,2026-04-27,1,1015.00,cancelled,2025-10-28,Partner Platform
+EXT-000366,Daniel Schmidt,daniel.schmidt26@mail.example,Germany,Standard  Room,2025-08-23,2025-08-27,1,580.00,confirmed,2025-08-14,Partner Platform
+EXT-000158,Besa Dubois,besa.dubois2@mail.example,Italy,Mansio Presidential Suite,2025-10-14,2025-10-21,2,3850.00,confirmed,2025-08-04,Partner Platform
+EXT-000037,Ayse Yilmaz,ayse.yilmaz84@mail.example,Austria,Deluxe Serenity Room,2026-06-02,2026-06-04,2,390.00,cancelled,2026-02-27,Partner Platform
+EXT-000162,Oliver Hoffmann,oliver.hoffmann46@mail.example,Switzerland,Standard  Room,2025-09-18,2025-09-19,1,145.00,confirmed,2025-08-22,Partner Platform
+EXT-000194,Nikola Krasniqi,nikola.krasniqi2@mail.example,United States,Mansio Presidential Suite,2025-02-01,2025-02-03,1,1100.00,confirmed,2025-01-16,Partner Platform
+EXT-000126,Emma Brown,emma.brown34@mail.example,Switzerland,Family Haven Suite,2025-09-11,2025-09-15,2,1120.00,confirmed,2025-09-02,Partner Platform
+EXT-000013,Oliver Schmidt,oliver.schmidt57@mail.example,Italy,Standard  Room,2026-02-13,2026-02-16,1,435.00,confirmed,2026-02-06,Partner Platform
+EXT-000267,Anna Weber,anna.weber41@mail.example,Germany,Deluxe Serenity Room,2026-09-05,2026-09-12,2,1365.00,confirmed,2026-06-07,Partner Platform
+EXT-000250,Besa Bianchi,besa.bianchi32@mail.example,Turkey,Mansio Presidential Suite,2025-04-13,2025-04-16,2,1650.00,confirmed,2025-04-12,Partner Platform
+EXT-000486,Thomas Gashi,thomas.gashi66@mail.example,Austria,Standard  Room,2025-10-19,2025-10-22,1,435.00,confirmed,2025-09-02,Partner Platform
+EXT-000220,Marco Yilmaz,marco.yilmaz14@mail.example,Switzerland,Family Haven Suite,2025-11-15,2025-11-19,3,1120.00,confirmed,2025-11-02,Partner Platform
+EXT-000076,Besa Schmidt,besa.schmidt41@mail.example,Turkey,Deluxe Serenity Room,2026-09-13,2026-09-15,2,390.00,confirmed,2026-09-03,Partner Platform
+EXT-000520,Laura Petrovic,laura.petrovic27@mail.example,France,Deluxe Serenity Room,2025-02-21,2025-02-23,2,390.00,confirmed,2024-11-25,Partner Platform
+EXT-000459,Anna Gashi,anna.gashi66@mail.example,Germany,Standard  Room,2025-06-29,2025-07-01,2,290.00,confirmed,2025-05-04,Partner Platform
+EXT-000219,Thomas Gashi,thomas.gashi95@mail.example,Austria,Standard  Room,2026-09-15,2026-09-17,1,290.00,confirmed,2026-09-12,Partner Platform
+EXT-000098,Besa Bianchi,besa.bianchi63@mail.example,Turkey,Deluxe Serenity Room,2025-05-20,2025-05-21,1,195.00,confirmed,2025-05-13,Partner Platform
+EXT-000586,Daniel Petrovic,daniel.petrovic74@mail.example,France,Standard  Room,2025-04-05,2025-04-12,2,1015.00,confirmed,2025-03-20,Partner Platform
+EXT-000547,James Gashi,james.gashi40@mail.example,United States,Deluxe Serenity Room,2026-05-23,2026-05-26,1,585.00,confirmed,2026-03-22,Partner Platform
+EXT-000573,Thomas Brown,,Switzerland,Deluxe Serenity Room,2026-06-25,2026-06-28,2,585.00,cancelled,2026-04-23,Partner Platform
+EXT-000283,Ivana Martin,ivana.martin6@mail.example,France,Deluxe Serenity Room,2025-07-21,2025-07-24,2,585.00,confirmed,2025-07-11,Partner Platform
+EXT-000487,Mehmet Rossi,mehmet.rossi90@mail.example,United Kingdom,family haven suite,2026-11-17,2026-11-19,4,560.00,Confirmed,2026-11-08,Partner Platform
+EXT-000422,Lukas Schmidt,lukas.schmidt18@mail.example,Kosovo,Mansio Presidential Suite,2025-05-29,2025-05-30,1,550.00,confirmed,2025-05-18,Partner Platform
+EXT-000295,Markus Novak,markus.novak33@mail.example,United States,Mansio Presidential Suite,2026-01-20,2026-01-24,1,2200.00,confirmed,2026-01-01,Partner Platform
+EXT-000410,Daniel Weber,daniel.weber12@mail.example,United Kingdom,Family Haven Suite,2025-01-05,2025-01-07,2,560.00,cancelled,2025-01-05,Partner Platform
+EXT-000535,Anna Weber,anna.weber21@mail.example,United Kingdom,Deluxe Serenity Room,2026-12-03,2026-12-09,2,1170.00,confirmed,2026-11-23,Partner Platform
+EXT-000522,Nikola Yilmaz,nikola.yilmaz6@mail.example,United Kingdom,Standard  Room,2025-08-14,2025-08-19,1,725.00,confirmed,2025-08-09,Partner Platform
+EXT-000169,Emma Schmidt,emma.schmidt7@mail.example,Turkey,Family Haven Suite,2025-06-26,2025-06-28,4,560.00,confirmed,2025-04-06,Partner Platform
+EXT-000227,Chloe Hoffmann,chloe.hoffmann95@mail.example,France,Family Haven Suite,2025-10-15,2025-10-18,1,840.00,confirmed,2025-07-14,Partner Platform
+EXT-000086,Laura Schmidt,laura.schmidt27@mail.example,Germany,Mansio Presidential Suite,2025-12-15,2025-12-17,2,1100.00,confirmed,2025-11-13,Partner Platform
+EXT-000232,Elena Schmidt,elena.schmidt26@mail.example,Switzerland,Deluxe Serenity Room,2026-12-08,2026-12-11,2,585.00,confirmed,2026-12-06,Partner Platform
+EXT-000054,Arben Rossi,arben.rossi36@mail.example,Germany,Mansio Presidential Suite,2025-03-08,2025-03-15,2,3850.00,confirmed,2025-02-21,Partner Platform
+EXT-000107,,oliver.brown14@mail.example,Germany,Family Haven Suite,2025-01-01,2025-01-04,2,840.00,cancelled,2024-12-23,Partner Platform
+EXT-000382,Marco Hoffmann,marco.hoffmann59@mail.example,United States,Family Haven Suite,2025-04-13,2025-04-16,3,840.00,confirmed,2024-11-06,Partner Platform
+EXT-000206,Nikola Taylor,nikola.taylor73@mail.example,Albania,Family Haven Suite,2026-06-21,2026-06-24,1,840.00,cancelled,2026-06-03,Partner Platform
+EXT-000009,Elena Petrovic,elena.petrovic51@mail.example,France,Mansio Presidential Suite,2025-06-22,2025-06-25,1,1650.00,confirmed,2025-06-18,Partner Platform
+EXT-000046,Nikola Krasniqi,nikola.krasniqi96@mail.example,France,Standard  Room,2025-09-28,2025-10-03,2,725.00,confirmed,2025-09-25,Partner Platform
+EXT-000235,Anna Weber,anna.weber38@mail.example,United States,Mansio Presidential Suite,2026-10-31,2026-11-02,1,1100.00,confirmed,2026-09-09,Partner Platform
+EXT-000247,Emma Berisha,emma.berisha48@mail.example,Germany,Family Haven Suite,2026-07-31,2026-08-01,1,280.00,confirmed,2026-07-29,Partner Platform
+EXT-000552,Nikola Dubois,nikola.dubois11@mail.example,United Kingdom,Standard  Room,2025-07-12,2025-07-14,1,290.00,confirmed,2025-01-22,Partner Platform
+EXT-000517,Thomas Rossi,thomas.rossi89@mail.example,Kosovo,Standard  Room,2026-07-18,2026-07-23,1,725.00,cancelled,2026-06-15,Partner Platform
+EXT-000444,Markus Brown,markus.brown19@mail.example,United Kingdom,Family Haven Suite,2026-02-24,2026-02-27,3,840.00,confirmed,2026-01-20,Partner Platform
+EXT-000326,Markus Schmidt,,Albania,Standard  Room,2025-05-19,2025-05-23,1,580.00,confirmed,2025-04-02,Partner Platform
+EXT-000334,Arben Kaya,arben.kaya71@mail.example,Kosovo,Deluxe Serenity Room,2025-06-29,2025-07-01,2,390.00,confirmed,2025-05-14,Partner Platform
+EXT-000125,Daniel Gashi,daniel.gashi91@mail.example,Albania,Family Haven Suite,2025-12-09,2025-12-15,2,1680.00,confirmed,2025-12-02,Partner Platform
+EXT-000254,Nikola Rossi,nikola.rossi40@mail.example,Italy,Standard  Room,2026-02-07,2026-02-14,1,1015.00,confirmed,2026-01-23,Partner Platform
+EXT-000587,Nikola Bianchi,nikola.bianchi53@mail.example,United States,Mansio Presidential Suite,2026-02-03,2026-02-04,2,550.00,confirmed,2026-01-04,Partner Platform
+EXT-000261,Markus Kaya,markus.kaya44@mail.example,Switzerland,Mansio Presidential Suite,2025-06-22,2025-06-24,1,1100.00,confirmed,2025-05-08,Partner Platform
+EXT-000480,Emma Kaya,emma.kaya20@mail.example,Italy,Family Haven Suite,2026-07-19,2026-07-25,1,1680.00,confirmed,2026-06-22,Partner Platform
+EXT-000425,Mehmet Garcia,mehmet.garcia17@mail.example,United Kingdom,Family Haven Suite,2025-07-09,2025-07-11,4,560.00,confirmed,2025-05-26,Partner Platform
+EXT-000544,Elena Berisha,elena.berisha54@mail.example,France,Family Haven Suite,2026-10-16,2026-10-17,3,280.00,cancelled,2026-09-21,Partner Platform
+EXT-000308,Lukas Novak,lukas.novak91@mail.example,France,Deluxe Serenity Room,2026-04-22,2026-04-27,2,975.00,confirmed,2026-04-14,Partner Platform
+EXT-000159,Besa Yilmaz,besa.yilmaz1@mail.example,United States,Standard  Room,2025-09-10,2025-09-14,2,580.00,confirmed,2025-07-15,Partner Platform
+EXT-000303,Lukas Taylor,lukas.taylor60@mail.example,France,Family Haven Suite,2026-07-07,2026-07-09,2,560.00,confirmed,2026-06-11,Partner Platform
+EXT-000434,Daniel Taylor,daniel.taylor85@mail.example,Switzerland,Deluxe Serenity Room,2026-05-11,2026-05-12,1,195.00,confirmed,2026-05-03,Partner Platform
+EXT-000030,James Novak,james.novak93@mail.example,United States,Family Haven Suite,2026-12-25,2026-12-28,8,840.00,confirmed,2026-12-18,Partner Platform
+EXT-000042,Oliver Hoxha,oliver.hoxha39@mail.example,United Kingdom,Deluxe Serenity Room,2025-04-04,2025-04-05,1,195.00,cancelled,2025-04-03,Partner Platform
+EXT-000361,Anna Taylor,anna.taylor67@mail.example,Austria,Mansio Presidential Suite,2026-06-05,2026-06-08,2,1650.00,confirmed,2026-04-23,Partner Platform
+EXT-000347,Chloe Rossi,chloe.rossi86@mail.example,United Kingdom,Mansio Presidential Suite,2025-05-17,2025-05-21,2,2200.00,confirmed,2025-04-23,Partner Platform
+EXT-000581,Markus Bianchi,markus.bianchi37@mail.example,United Kingdom,Family Haven Suite,2026-01-30,2026-02-02,4,840.00,confirmed,2026-01-22,Partner Platform
+EXT-000454,Lukas Rossi,lukas.rossi3@mail.example,United States,Family Haven Suite,2025-07-03,2025-07-10,2,1960.00,confirmed,2025-07-01,Partner Platform
+EXT-000518,Nikola Weber,nikola.weber57@mail.example,Switzerland,Mansio Presidential Suite,2025-03-13,2025-03-18,2,2750.00,confirmed,2025-03-13,Partner Platform
+EXT-000342,Ayse Kaya,ayse.kaya80@mail.example,France,Mansio Presidential Suite,2026-02-08,2026-02-13,2,2750.00,confirmed,2026-02-04,Partner Platform
+EXT-000006,James Smith,james.smith86@mail.example,Switzerland,Deluxe Serenity Room,2025-05-01,2025-05-03,2,390.00,confirmed,2025-01-27,Partner Platform
+EXT-000148,Lukas Garcia,lukas.garcia25@mail.example,France,Standard  Room,2026-07-22,2026-07-25,1,435.00,cancelled,2026-07-10,Partner Platform
+EXT-000339,James Brown,james.brown7@mail.example,Kosovo,Deluxe Serenity Room,2026-12-28,2027-01-03,2,1170.00,confirmed,2026-10-27,Partner Platform
+EXT-000004,Lukas Berisha,lukas.berisha55@mail.example,United States,Mansio Presidential Suite,2025-04-10,2025-04-11,2,550.00,confirmed,2025-04-02,Partner Platform
+EXT-000504,Elena Yilmaz,elena.yilmaz74@mail.example,United States,Family Haven Suite,2026-08-10,2026-08-12,1,560.00,confirmed,2026-08-01,Partner Platform
+EXT-000048,Markus Berisha,markus.berisha8@mail.example,France,Family Haven Suite,2025-12-06,2025-12-11,3,1400.00,cancelled,2025-11-07,Partner Platform
+EXT-000051,Besa Gashi,besa.gashi47@mail.example,United Kingdom,Family Haven Suite,2026-06-21,2026-06-24,4,840.00,cancelled,2026-06-10,Partner Platform
+EXT-000563,Ayse Novak,ayse.novak30@mail.example,Italy,Standard  Room,2025-03-19,2025-03-20,1,145.00,cancelled,2025-02-23,Partner Platform
+EXT-000274,Oliver Yilmaz,oliver.yilmaz91@mail.example,Austria,Family Haven Suite,2026-08-01,2026-08-07,2,1680.00,cancelled,2026-07-31,Partner Platform
+EXT-000470,James Schmidt,james.schmidt60@mail.example,France,Standard  Room,2025-08-06,2025-08-12,1,870.00,confirmed,2025-06-20,Partner Platform
+EXT-000495,Elena Wagner,elena.wagner46@mail.example,Kosovo,Standard  Room,2026-08-03,2026-08-05,1,290.00,cancelled,2026-06-19,Partner Platform
+EXT-000020,Oliver Taylor,oliver.taylor82@mail.example,United States,Mansio Presidential Suite,2026-10-21,2026-10-25,1,2200.00,confirmed,2026-09-29,Partner Platform
+EXT-000100,Oliver Brown,oliver.brown42@mail.example,Austria,Family Haven Suite,2025-11-23,2025-11-25,2,560.00,confirmed,2025-10-19,Partner Platform
+EXT-000380,Arben Smith,arben.smith89@mail.example,Austria,Family Haven Suite,2026-10-19,2026-10-26,3,1960.00,confirmed,2026-09-12,Partner Platform
+EXT-000281,Ivana Smith,ivana.smith15@mail.example,Kosovo,Deluxe Serenity Room,2026-06-23,2026-06-25,2,390.00,confirmed,2026-05-19,Partner Platform
+EXT-000177,Mehmet Gashi,mehmet.gashi1@mail.example,Kosovo,Mansio Presidential Suite,2025-10-28,2025-11-01,2,2200.00,confirmed,2025-10-14,Partner Platform
+EXT-000390,Lukas Rossi,lukas.rossi28@mail.example,Albania,Standard  Room,2026-04-26,2026-04-29,2,435.00,confirmed,2026-04-02,Partner Platform
+EXT-000292,Mehmet Bianchi,mehmet.bianchi23@mail.example,Kosovo,Standard  Room,2026-11-10,2026-11-13,1,435.00,confirmed,2026-10-21,Partner Platform
+EXT-000336,Anna Schmidt,anna.schmidt16@mail.example,Kosovo,Deluxe Serenity Room,2026-11-02,2026-11-05,2,585.00,confirmed,2026-08-22,Partner Platform
+EXT-000084,Lukas Petrovic,lukas.petrovic77@mail.example,Albania,Deluxe Serenity Room,2025-08-25,2025-08-31,1,1170.00,cancelled,2025-08-16,Partner Platform
+EXT-000318,Daniel Bianchi,daniel.bianchi70@mail.example,Switzerland,Mansio Presidential Suite,2025-06-02,2025-06-04,2,1100.00,confirmed,2025-05-28,Partner Platform
+EXT-000391,Nikola Dubois,nikola.dubois34@mail.example,France,Deluxe Serenity Room,2026-06-22,2026-06-25,2,585.00,cancelled,2026-06-14,Partner Platform
+EXT-000565,Anna Bianchi,anna.bianchi63@mail.example,France,Standard  Room,2025-07-27,2025-08-03,2,1015.00,confirmed,2025-05-24,Partner Platform
+EXT-000465,Nikola Novak,nikola.novak83@mail.example,Turkey,Mansio Presidential Suite,2025-07-30,2025-08-06,2,3850.00,confirmed,2025-06-09,Partner Platform
+EXT-000412,Lukas Kaya,lukas.kaya43@mail.example,United States,Mansio Presidential Suite,2025-06-16,2025-06-17,2,550.00,confirmed,2025-06-12,Partner Platform
+EXT-000576,James Smith,james.smith88@mail.example,Austria,STANDARD  ROOM,2026-10-11,2026-10-16,1,725.00,CANCELLED,2026-07-15,Partner Platform
+EXT-000280,Chloe Bianchi,chloe.bianchi41@mail.example,Switzerland,Deluxe Serenity Room,2025-05-19,2025-05-21,1,390.00,cancelled,2025-04-04,Partner Platform
+EXT-000461,Besa Weber,besa.weber41@mail.example,Kosovo,Standard  Room,2025-07-15,2025-07-21,2,870.00,confirmed,2025-02-01,Partner Platform
+EXT-000424,Maria Kaya,maria.kaya93@mail.example,Austria,Deluxe Serenity Room,2025-09-06,2025-09-09,2,585.00,confirmed,2025-05-29,Partner Platform
+EXT-000499,Laura Krasniqi,laura.krasniqi5@mail.example,Austria,Standard  Room,2025-09-19,2025-09-23,2,580.00,confirmed,2025-09-17,Partner Platform
+EXT-000590,Oliver Smith,oliver.smith39@mail.example,United States,Mansio Presidential Suite,2025-06-26,2025-06-30,1,2200.00,confirmed,2025-03-31,Partner Platform
+EXT-000113,Oliver Berisha,oliver.berisha22@mail.example,Italy,Family Haven Suite,2026-08-08,2026-08-13,1,1400.00,confirmed,2026-07-09,Partner Platform
+EXT-000260,Elena Weber,elena.weber52@mail.example,France,Family Haven Suite,29/08/2025,2025-08-31,4,560.00,confirmed,2025-06-14,Partner Platform
+EXT-000154,Mehmet Brown,,Italy,Standard  Room,2025-01-19,2025-01-23,1,580.00,confirmed,2024-10-22,Partner Platform
+EXT-000428,James Yilmaz,james.yilmaz35@mail.example,United States,Deluxe Serenity Room,2025-09-18,2025-09-24,2,1170.00,confirmed,2025-07-14,Partner Platform
+EXT-000103,Anna Schmidt,anna.schmidt81@mail.example,Austria,Mansio Presidential Suite,2026-08-23,2026-08-22,2,3300.00,confirmed,2026-08-15,Partner Platform
+EXT-000482,Anna Yilmaz,anna.yilmaz12@mail.example,France,Family Haven Suite,2026-03-09,2026-03-15,4,1680.00,confirmed,2025-12-20,Partner Platform
+EXT-000453,Thomas Bianchi,thomas.bianchi12@mail.example,Italy,Mansio Presidential Suite,2025-08-22,2025-08-25,2,1650.00,confirmed,2025-05-12,Partner Platform
+EXT-000598,Emma Hoxha,emma.hoxha33@mail.example,Kosovo,Family Haven Suite,2025-06-27,2025-06-29,4,560.00,cancelled,2025-06-22,Partner Platform
+EXT-000491,Anna Brown,anna.brown6@mail.example,Switzerland,Family Haven Suite,2025-03-10,2025-03-12,1,560.00,confirmed,2025-02-08,Partner Platform
+EXT-000206,Nikola Taylor,nikola.taylor73@mail.example,Albania,Family Haven Suite,2026-06-21,2026-06-24,1,840.00,cancelled,2026-06-03,Partner Platform
+EXT-000184,Anna Weber,anna.weber25@mail.example,Turkey,Family Haven Suite,2025-04-16,2025-04-19,1,840.00,confirmed,2025-04-13,Partner Platform
+EXT-000488,Markus Martin,markus.martin86@mail.example,United States,Deluxe Serenity Room,2025-07-23,2025-07-26,1,585.00,confirmed,2025-07-09,Partner Platform
+EXT-000498,Markus Hoffmann,markus.hoffmann94@mail.example,United Kingdom,Standard  Room,2025-08-07,2025-08-13,1,870.00,confirmed,2025-07-23,Partner Platform
+EXT-000352,James Dubois,james.dubois72@mail.example,United Kingdom,deluxe serenity room,2026-05-11,2026-05-15,2,780.00,CANCELLED,2026-04-15,Partner Platform
+EXT-000072,Nikola Hoffmann,nikola.hoffmann49@mail.example,United States,Deluxe Serenity Room,2025-06-19,2025-06-21,2,390.00,confirmed,2025-06-18,Partner Platform
+EXT-000523,Emma Garcia,emma.garcia94@mail.example,Austria,Family Haven Suite,2025-12-23,2025-12-24,2,280.00,confirmed,2025-12-15,Partner Platform
+EXT-000557,Emma Hoxha,emma.hoxha16@mail.example,Albania,Family Haven Suite,2026-04-05,2026-04-12,1,1960.00,confirmed,2025-10-28,Partner Platform
+EXT-000324,Anna Wagner,anna.wagner43@mail.example,Switzerland,Family Haven Suite,2026-12-04,2026-12-11,1,1960.00,confirmed,2026-12-03,Partner Platform
+EXT-000494,Sophie Schmidt,sophie.schmidt40@mail.example,Albania,Deluxe Serenity Room,2026-01-25,2026-01-27,2,390.00,cancelled,2025-11-14,Partner Platform
+EXT-000097,Nikola Schmidt,nikola.schmidt94@mail.example,United States,Standard  Room,2026-01-10,2026-01-13,1,435.00,confirmed,2026-01-09,Partner Platform
+EXT-000190,Besa Bianchi,besa.bianchi56@mail.example,United Kingdom,Deluxe Serenity Room,2026-10-06,2026-10-12,1,1170.00,confirmed,2026-09-26,Partner Platform
+EXT-000435,Sophie Novak,sophie.novak38@mail.example,Kosovo,Standard  Room,2026-08-29,2026-08-30,2,145.00,cancelled,2026-01-08,Partner Platform
+EXT-000003,Thomas Hoxha,thomas.hoxha24@mail.example,Switzerland,Standard  Room,2025-05-17,2025-05-19,1,290.00,confirmed,2025-05-05,Partner Platform
+EXT-000058,Marco Brown,marco.brown64@mail.example,Kosovo,Mansio Presidential Suite,2026-05-10,2026-05-13,1,1650.00,confirmed,2026-05-08,Partner Platform
+EXT-000546,Chloe Weber,chloe.weber39@mail.example,Kosovo,Mansio Presidential Suite,2026-11-25,2026-11-27,2,1100.00,confirmed,2026-11-14,Partner Platform
+EXT-000545,Markus Berisha,markus.berisha55@mail.example,Switzerland,Family Haven Suite,2025-04-10,2025-04-14,2,1120.00,confirmed,2025-04-08,Partner Platform
+EXT-000001,Ivana Bianchi,ivana.bianchi65@mail.example,United Kingdom,Mansio Presidential Suite,2025-06-04,2025-06-05,1,550.00,cancelled,2025-05-20,Partner Platform
+EXT-000114,Emma Smith,emma.smith18@mail.example,Germany,Deluxe Serenity Room,2025-04-25,2025-05-01,1,1170.00,cancelled,2025-03-14,Partner Platform
+EXT-000325,Chloe Rossi,chloe.rossi75@mail.example,Italy,Family Haven Suite,2026-10-03,2026-10-06,4,840.00,confirmed,2026-08-28,Partner Platform
+EXT-000027,Mehmet Gashi,mehmet.gashi32@mail.example,Kosovo,Mansio Presidential Suite,2026-09-13,2026-09-17,2,2200.00,confirmed,2026-08-18,Partner Platform
+EXT-000420,Laura Gashi,laura.gashi62@mail.example,Austria,Deluxe Serenity Room,2026-10-01,2026-10-04,2,585.00,confirmed,2026-09-23,Partner Platform
+EXT-000277,Mehmet Brown,mehmet.brown39@mail.example,Germany,Penthouse,2026-01-05,2026-01-10,1,1400.00,confirmed,2025-12-17,Partner Platform
+EXT-000493,Ivana Novak,ivana.novak20@mail.example,Turkey,Standard  Room,2026-03-25,2026-03-27,1,290.00,confirmed,2026-01-14,Partner Platform
+EXT-000456,Ayse Weber,ayse.weber23@mail.example,Italy,Mansio Presidential Suite,2026-02-05,2026-02-08,1,1650.00,confirmed,2025-08-05,Partner Platform
+EXT-000568,Thomas Petrovic,thomas.petrovic7@mail.example,United States,Mansio Presidential Suite,2025-09-11,2025-09-14,2,1650.00,confirmed,2025-08-08,Partner Platform
+EXT-000399,Marco Yilmaz,marco.yilmaz58@mail.example,Austria,Family Haven Suite,2026-08-19,2026-08-24,3,1400.00,cancelled,2026-07-31,Partner Platform
+EXT-000384,Markus Kaya,markus.kaya13@mail.example,Germany,Family Haven Suite,2025-06-11,2025-06-15,4,1120.00,confirmed,2025-06-05,Partner Platform
+EXT-000139,James Smith,james.smith75@mail.example,Germany,Deluxe Serenity Room,2026-01-30,2026-02-04,1,975.00,confirmed,2026-01-04,Partner Platform
+EXT-000356,Anna Hoffmann,anna.hoffmann96@mail.example,United Kingdom,Mansio Presidential Suite,2025-07-18,2025-07-24,2,3300.00,confirmed,2025-05-27,Partner Platform
+EXT-000073,Maria Martin,maria.martin72@mail.example,United Kingdom,Standard  Room,2025-06-23,2025-06-24,2,145.00,confirmed,2025-06-04,Partner Platform
+EXT-000551,Emma Krasniqi,emma.krasniqi52@mail.example,Albania,Family Haven Suite,2026-02-06,2026-02-09,4,840.00,confirmed,2025-12-21,Partner Platform
+EXT-000160,Lukas Petrovic,lukas.petrovic74@mail.example,Italy,Mansio Presidential Suite,2026-03-09,2026-03-15,2,3300.00,confirmed,2026-01-06,Partner Platform
+EXT-000011,Daniel Weber,daniel.weber34@mail.example,Turkey,Family Haven Suite,2025-06-04,2025-06-06,1,560.00,confirmed,2025-05-12,Partner Platform
+EXT-000476,Thomas Taylor,thomas.taylor1@mail.example,Turkey,Deluxe Serenity Room,2025-08-31,2025-09-04,1,780.00,confirmed,2025-07-23,Partner Platform
+EXT-000050,Nikola Hoffmann,nikola.hoffmann27@mail.example,Switzerland,Mansio Presidential Suite,2025-01-18,2025-01-19,1,550.00,confirmed,2024-07-24,Partner Platform
+EXT-000272,Daniel Hoffmann,daniel.hoffmann82@mail.example,United States,Family Haven Suite,2025-06-15,2025-06-18,4,840.00,confirmed,2025-01-25,Partner Platform
+EXT-000421,,ivana.smith5@mail.example,Turkey,Standard  Room,2025-10-13,2025-10-18,1,725.00,confirmed,2025-10-11,Partner Platform
+EXT-000079,Daniel Novak,daniel.novak71@mail.example,Kosovo,Deluxe Serenity Room,2026-06-09,2026-06-14,2,975.00,cancelled,2026-06-07,Partner Platform
+EXT-000019,Ayse Taylor,ayse.taylor79@mail.example,Germany,Standard  Room,2026-01-09,2026-01-11,2,290.00,confirmed,2025-12-26,Partner Platform
+EXT-000348,Sophie Smith,sophie.smith31@mail.example,Kosovo,Standard  Room,2025-08-08,2025-08-10,1,290.00,confirmed,2025-07-31,Partner Platform
+EXT-000197,Besa Berisha,besa.berisha67@mail.example,Switzerland,Mansio Presidential Suite,2026-11-16,2026-11-20,2,2200.00,confirmed,2026-09-11,Partner Platform
+EXT-000116,Maria Petrovic,maria.petrovic97@mail.example,United Kingdom,Family Haven Suite,2025-07-30,2025-07-31,3,280.00,cancelled,2025-07-08,Partner Platform
+EXT-000541,Marco Novak,marco.novak31@mail.example,Switzerland,Standard  Room,2025-10-10,2025-10-14,5,580.00,confirmed,2025-10-05,Partner Platform
+EXT-000343,Ivana Wagner,ivana.wagner53@mail.example,Switzerland,Family Haven Suite,2025-11-19,2025-11-21,3,560.00,confirmed,2025-10-13,Partner Platform
+EXT-000143,Anna Brown,anna.brown73@mail.example,France,Standard  Room,2025-06-18,2025-06-24,2,870.00,confirmed,2025-04-15,Partner Platform
+EXT-000353,Nikola Kaya,nikola.kaya81@mail.example,Turkey,Deluxe Serenity Room,2025-08-17,2025-08-18,1,195.00,cancelled,2025-07-29,Partner Platform
+EXT-000408,Emma Petrovic,emma.petrovic9@mail.example,Albania,Family Haven Suite,2026-12-23,2026-12-28,4,1400.00,confirmed,2026-11-17,Partner Platform
+EXT-000239,Nikola Novak,nikola.novak8@mail.example,Kosovo,Mansio Presidential Suite,2025-01-03,2025-01-07,2,2200.00,cancelled,2024-12-29,Partner Platform
+EXT-000585,Chloe Weber,chloe.weber64@mail.example,United States,Family Haven Suite,2025-09-18,2025-09-24,2,1680.00,confirmed,2025-09-07,Partner Platform
+EXT-000365,Daniel Wagner,daniel.wagner19@mail.example,Switzerland,Standard  Room,2025-06-23,2025-06-27,2,580.00,confirmed,2025-05-13,Partner Platform
+EXT-000201,Daniel Dubois,daniel.dubois2@mail.example,Germany,Deluxe Serenity Room,2025-12-05,2025-12-10,1,975.00,confirmed,2025-11-28,Partner Platform
+EXT-000259,Oliver Dubois,oliver.dubois42@mail.example,France,Mansio Presidential Suite,2026-10-13,2026-10-19,2,3300.00,confirmed,2026-10-11,Partner Platform
+EXT-000208,Marco Wagner,marco.wagner83@mail.example,Kosovo,Mansio Presidential Suite,2026-08-24,2026-08-25,1,550.00,confirmed,2026-07-04,Partner Platform
+EXT-000396,Ayse Taylor,ayse.taylor35@mail.example,United Kingdom,Mansio Presidential Suite,2025-08-06,2025-08-08,2,1100.00,confirmed,2025-07-25,Partner Platform
+EXT-000182,Nikola Rossi,nikola.rossi42@mail.example,Austria,Deluxe Serenity Room,2025-12-31,2026-01-03,1,0,confirmed,2025-12-27,Partner Platform
+EXT-000213,Ayse Weber,ayse.weber23@mail.example,Italy,Standard  Room,2025-08-15,2025-08-18,2,435.00,confirmed,2025-06-21,Partner Platform
+EXT-000542,Markus Hoxha,markus.hoxha14@mail.example,Switzerland,Standard  Room,25/03/2025,2025-03-28,2,435.00,confirmed,2025-03-05,Partner Platform
+EXT-000087,Maria Taylor,maria.taylor62@mail.example,Switzerland,Standard  Room,2026-11-26,2026-11-30,2,580.00,confirmed,2026-11-25,Partner Platform
+EXT-000329,James Berisha,james.berisha40@mail.example,Germany,Standard  Room,2025-08-22,2025-08-27,2,725.00,confirmed,2025-06-01,Partner Platform
+EXT-000340,Marco Petrovic,marco.petrovic40@mail.example,Germany,Family Haven Suite,2025-07-25,2025-07-31,3,1680.00,cancelled,2025-06-09,Partner Platform
+EXT-000451,Laura Weber,laura.weber47@mail.example,Kosovo,Mansio Presidential Suite,2025-09-18,2025-09-22,1,2200.00,confirmed,2025-09-02,Partner Platform
+EXT-000231,Chloe Brown,chloe.brown60@mail.example,Austria,Family Haven Suite,2025-12-08,2025-12-10,2,560.00,cancelled,2025-10-30,Partner Platform
+EXT-000040,Marco Kaya,marco.kaya43@mail.example,Kosovo,Family Haven Suite,2026-12-11,2026-12-14,3,840.00,confirmed,2026-11-21,Partner Platform
+EXT-000446,Daniel Rossi,daniel.rossi9@mail.example,Austria,Standard  Room,2026-08-30,2026-09-02,1,435.00,confirmed,2026-08-15,Partner Platform
+EXT-000416,Nikola Petrovic,nikola.petrovic59@mail.example,Albania,Deluxe Serenity Room,2025-02-01,2025-02-02,1,195.00,confirmed,2025-01-24,Partner Platform
+EXT-000387,Daniel Garcia,daniel.garcia61@mail.example,Turkey,Standard  Room,2025-01-31,2025-02-02,1,290.00,confirmed,2024-11-25,Partner Platform
+EXT-000377,Chloe Dubois,chloe.dubois59@mail.example,Italy,Mansio Presidential Suite,2025-04-18,2025-04-23,1,2750.00,confirmed,2025-04-02,Partner Platform
+EXT-000032,Marco Kaya,marco.kaya87@mail.example,Turkey,Deluxe Serenity Room,2025-03-28,2025-03-29,2,195.00,confirmed,2025-02-07,Partner Platform
+EXT-000335,Besa Dubois,besa.dubois47@mail.example,Turkey,Family Haven Suite,2025-09-17,2025-09-18,4,280.00,confirmed,2025-08-28,Partner Platform
+EXT-000359,Emma Novak,emma.novak59@mail.example,Switzerland,Mansio Presidential Suite,2025-04-18,2025-04-20,2,1100.00,confirmed,2025-01-28,Partner Platform
+EXT-000195,Elena Petrovic,elena.petrovic71@mail.example,Switzerland,Family Haven Suite,2026-05-19,2026-05-25,3,1680.00,cancelled,2026-05-17,Partner Platform
+EXT-000492,Laura Martin,laura.martin53@mail.example,Turkey,Mansio Presidential Suite,2025-09-03,2025-09-07,1,2200.00,confirmed,2025-08-28,Partner Platform
+EXT-000521,Ivana Wagner,ivana.wagner19@mail.example,Austria,DELUXE SERENITY ROOM,2025-08-22,2025-08-29,2,1365.00,Confirmed,2025-07-20,Partner Platform
+EXT-000015,Besa Martin,besa.martin63@mail.example,France,Standard  Room,2025-06-02,2025-06-09,2,1015.00,cancelled,2025-05-11,Partner Platform
+EXT-000255,James Hoxha,james.hoxha41@mail.example,Germany,Family Haven Suite,2025-06-23,2025-06-27,3,1120.00,confirmed,2025-06-01,Partner Platform
+EXT-000464,Emma Bianchi,emma.bianchi39@mail.example,United Kingdom,Standard  Room,2025-09-20,2025-09-23,1,435.00,confirmed,2025-09-19,Partner Platform
+EXT-000108,Nikola Novak,nikola.novak40@mail.example,Switzerland,Family Haven Suite,2026-02-28,2026-03-04,3,1120.00,cancelled,2026-01-01,Partner Platform
+EXT-000310,Sophie Yilmaz,sophie.yilmaz49@mail.example,Italy,Mansio Presidential Suite,2025-09-22,2025-09-27,2,2750.00,cancelled,2025-09-05,Partner Platform
+EXT-000181,Daniel Brown,daniel.brown5@mail.example,Italy,Deluxe Serenity Room,2026-05-04,2026-05-08,2,780.00,confirmed,2026-04-06,Partner Platform
+EXT-000248,Chloe Rossi,chloe.rossi73@mail.example,Switzerland,Family Haven Suite,2026-04-16,2026-04-20,3,1120.00,confirmed,2026-03-14,Partner Platform
+EXT-000209,Thomas Weber,thomas.weber67@mail.example,France,Family Haven Suite,2025-05-29,2025-06-03,4,1400.00,confirmed,2025-05-26,Partner Platform
+EXT-000026,Lukas Bianchi,lukas.bianchi98@mail.example,Switzerland,Penthouse,2026-07-28,2026-07-30,2,390.00,confirmed,2026-07-04,Partner Platform
+EXT-000398,Sophie Kaya,sophie.kaya54@mail.example,Italy,Standard  Room,2026-05-02,2026-05-06,1,580.00,confirmed,2026-04-23,Partner Platform
+EXT-000595,James Wagner,james.wagner71@mail.example,Albania,Standard  Room,2026-12-11,2026-12-16,1,725.00,confirmed,2026-12-03,Partner Platform
+EXT-000105,Ayse Brown,,Italy,Family Haven Suite,2026-08-27,2026-08-30,4,840.00,confirmed,2026-08-22,Partner Platform
+EXT-000242,Nikola Weber,nikola.weber95@mail.example,France,Standard  Room,2026-10-25,2026-10-31,1,870.00,confirmed,2026-08-21,Partner Platform
+EXT-000315,Emma Brown,emma.brown9@mail.example,Kosovo,Mansio Presidential Suite,2026-04-06,2026-04-09,2,1650.00,confirmed,2026-04-02,Partner Platform
+EXT-000039,Laura Novak,laura.novak49@mail.example,Kosovo,Mansio Presidential Suite,2025-01-15,2025-01-20,2,2750.00,cancelled,2025-01-09,Partner Platform
+EXT-000466,Sophie Petrovic,sophie.petrovic70@mail.example,Italy,Mansio Presidential Suite,2026-12-16,2026-12-18,2,1100.00,confirmed,2026-12-15,Partner Platform
+EXT-000313,Elena Smith,elena.smith98@mail.example,United Kingdom,MANSIO PRESIDENTIAL SUITE,2026-09-05,2026-09-10,2,2750.00,Confirmed,2026-08-14,Partner Platform
+EXT-000363,James Dubois,james.dubois63@mail.example,United Kingdom,Family Haven Suite,2026-08-10,2026-08-11,1,280.00,confirmed,2026-07-07,Partner Platform
+EXT-000146,Lukas Petrovic,lukas.petrovic52@mail.example,United States,Mansio Presidential Suite,2026-03-22,2026-03-24,2,1100.00,confirmed,2026-03-10,Partner Platform
+EXT-000288,James Rossi,james.rossi29@mail.example,Albania,Standard  Room,2026-06-23,2026-06-27,2,580.00,confirmed,2026-05-20,Partner Platform
+EXT-000572,Emma Smith,emma.smith72@mail.example,Turkey,Deluxe Serenity Room,2025-09-11,2025-09-17,2,1170.00,cancelled,2025-07-17,Partner Platform
+EXT-000161,Ayse Garcia,ayse.garcia30@mail.example,Turkey,Standard  Room,2025-12-22,2025-12-25,1,435.00,confirmed,2025-12-15,Partner Platform
+EXT-000364,Thomas Bianchi,thomas.bianchi26@mail.example,France,Family Haven Suite,2025-07-29,2025-08-01,4,840.00,cancelled,2025-06-28,Partner Platform
+EXT-000501,Sophie Brown,sophie.brown8@mail.example,United Kingdom,Mansio Presidential Suite,2026-03-26,2026-03-28,2,1100.00,confirmed,2026-02-11,Partner Platform
+EXT-000291,Laura Garcia,laura.garcia67@mail.example,Kosovo,Standard  Room,2026-03-15,2026-03-17,2,290.00,confirmed,2026-03-12,Partner Platform
+EXT-000193,Markus Hoffmann,markus.hoffmann84@mail.example,Austria,Mansio Presidential Suite,2025-09-07,2025-09-12,1,abc,confirmed,2025-08-06,Partner Platform
+EXT-000296,Arben Martin,arben.martin10@mail.example,Switzerland,Standard  Room,2026-08-16,2026-08-20,2,580.00,confirmed,2026-08-14,Partner Platform
+EXT-000379,Marco Petrovic,marco.petrovic33@mail.example,Germany,Deluxe Serenity Room,2025-06-30,2025-07-04,1,780.00,confirmed,2025-05-13,Partner Platform
+EXT-000192,Thomas Gashi,thomas.gashi53@mail.example,Albania,Standard  Room,2026-08-28,2026-08-30,2,290.00,confirmed,2026-08-24,Partner Platform
+EXT-000389,Daniel Novak,daniel.novak9@mail.example,Turkey,Standard  Room,2025-05-01,2025-05-07,2,870.00,cancelled,2025-04-11,Partner Platform
+EXT-000528,Arben Bianchi,arben.bianchi40@mail.example,Albania,Family Haven Suite,2025-07-24,2025-07-30,2,1680.00,confirmed,2025-06-27,Partner Platform
+EXT-000575,Markus Yilmaz,markus.yilmaz34@mail.example,Switzerland,Standard  Room,2025-05-04,2025-05-10,1,870.00,cancelled,2025-02-12,Partner Platform
+EXT-000347,Chloe Rossi,chloe.rossi86@mail.example,United Kingdom,Mansio Presidential Suite,2025-05-17,2025-05-21,2,2200.00,confirmed,2025-04-23,Partner Platform
+EXT-000566,Oliver Kaya,oliver.kaya64@mail.example,Kosovo,Deluxe Serenity Room,2026-08-23,2026-08-25,2,390.00,confirmed,2026-08-05,Partner Platform
+EXT-000298,Daniel Taylor,daniel.taylor88@mail.example,Turkey,Standard  Room,2025-05-19,2025-05-24,2,725.00,cancelled,2025-05-02,Partner Platform
+EXT-000202,Ivana Petrovic,ivana.petrovic67@mail.example,Kosovo,Mansio Presidential Suite,2026-08-02,2026-08-04,2,1100.00,confirmed,2026-07-06,Partner Platform
+EXT-000205,Maria Petrovic,maria.petrovic38@mail.example,United States,Deluxe Serenity Room,2025-06-24,2025-06-27,2,585.00,cancelled,2025-05-30,Partner Platform
+EXT-000278,Nikola Martin,nikola.martin88@mail.example,Austria,Family Haven Suite,2025-01-10,2025-01-12,7,560.00,confirmed,2025-01-07,Partner Platform
+EXT-000249,Daniel Martin,daniel.martin46@mail.example,France,Family Haven Suite,2026-11-28,2026-11-30,1,560.00,confirmed,2026-11-03,Partner Platform
+EXT-000062,Markus Weber,markus.weber98@mail.example,France,Family Haven Suite,2026-01-29,2026-02-01,4,840.00,confirmed,2026-01-25,Partner Platform
+EXT-000481,Thomas Krasniqi,thomas.krasniqi97@mail.example,Germany,Deluxe Serenity Room,2025-06-13,2025-06-17,1,780.00,confirmed,2025-05-20,Partner Platform
+EXT-000083,Daniel Gashi,daniel.gashi13@mail.example,France,Family Haven Suite,2025-12-01,2025-12-03,1,560.00,confirmed,2025-11-05,Partner Platform
+EXT-000406,Arben Krasniqi,arben.krasniqi56@mail.example,United States,Deluxe Serenity Room,2026-04-26,2026-05-03,1,1365.00,confirmed,2026-04-11,Partner Platform
+EXT-000253,Nikola Wagner,nikola.wagner5@mail.example,Switzerland,Deluxe Serenity Room,2025-01-26,2025-01-28,1,390.00,confirmed,2024-11-15,Partner Platform
+EXT-000427,Elena Novak,elena.novak30@mail.example,Albania,Mansio Presidential Suite,2025-06-26,2025-07-01,2,2750.00,cancelled,2025-06-24,Partner Platform
+EXT-000078,Markus Smith,markus.smith41@mail.example,France,Family Haven Suite,2026-05-24,2026-05-29,3,1400.00,confirmed,2026-04-22,Partner Platform
+EXT-000033,James Rossi,james.rossi24@mail.example,Austria,Family Haven Suite,2026-07-04,2026-07-08,1,1120.00,confirmed,2026-06-23,Partner Platform
+EXT-000346,James Martin,james.martin19@mail.example,Kosovo,Standard  Room,2025-12-16,2025-12-16,2,435.00,confirmed,2025-10-07,Partner Platform
+EXT-000104,Lukas Weber,lukas.weber39@mail.example,Switzerland,Mansio Presidential Suite,2025-02-18,2025-02-20,2,1100.00,confirmed,2025-02-17,Partner Platform
+EXT-000252,Oliver Smith,oliver.smith89@mail.example,Turkey,Family Haven Suite,2025-06-03,2025-06-05,4,560.00,confirmed,2025-05-03,Partner Platform
+EXT-000043,Ayse Smith,ayse.smith19@mail.example,Germany,Family Haven Suite,2026-09-03,2026-09-06,6,840.00,confirmed,2026-08-23,Partner Platform
+EXT-000115,Ivana Rossi,ivana.rossi92@mail.example,Austria,Deluxe Serenity Room,2026-01-08,2026-01-15,1,1365.00,confirmed,2025-10-26,Partner Platform
+EXT-000035,Daniel Bianchi,daniel.bianchi24@mail.example,United Kingdom,Mansio Presidential Suite,2026-09-29,2026-10-02,2,1650.00,cancelled,2026-05-31,Partner Platform
+EXT-000485,James Bianchi,james.bianchi22@mail.example,Albania,Family Haven Suite,2026-12-04,2026-12-06,1,560.00,confirmed,2026-10-23,Partner Platform
+EXT-000082,Laura Taylor,laura.taylor31@mail.example,Italy,Mansio Presidential Suite,2026-08-04,2026-08-06,2,0,confirmed,2026-07-15,Partner Platform
+EXT-000286,Mehmet Krasniqi,mehmet.krasniqi74@mail.example,Germany,Deluxe Serenity Room,2025-02-20,2025-02-23,2,585.00,confirmed,2025-01-13,Partner Platform
+EXT-000534,Elena Hoffmann,elena.hoffmann72@mail.example,Kosovo,Family Haven Suite,2026-02-22,2026-02-23,1,280.00,confirmed,2025-11-08,Partner Platform
+EXT-000458,Nikola Smith,nikola.smith72@mail.example,Kosovo,Standard  Room,2026-09-08,2026-09-12,1,580.00,confirmed,2026-07-02,Partner Platform
+EXT-000081,Daniel Krasniqi,daniel.krasniqi16@mail.example,Turkey,Family Haven Suite,2026-03-03,2026-03-09,3,1680.00,confirmed,2025-12-28,Partner Platform
+EXT-000344,Lukas Krasniqi,lukas.krasniqi46@mail.example,Albania,Standard  Room,2025-05-05,2025-05-10,2,725.00,confirmed,2025-03-05,Partner Platform
+EXT-000468,Thomas Brown,thomas.brown22@mail.example,Italy,Standard  Room,2026-09-16,2026-09-18,1,290.00,confirmed,2026-07-15,Partner Platform
+EXT-000156,Ayse Berisha,ayse.berisha74@mail.example,France,Standard  Room,2025-11-15,2025-11-19,2,580.00,confirmed,2025-11-13,Partner Platform
+EXT-000484,Maria Dubois,maria.dubois40@mail.example,Switzerland,Family Haven Suite,2025-03-13,2025-03-18,4,1400.00,confirmed,2025-02-05,Partner Platform
+EXT-000579,Anna Rossi,anna.rossi17@mail.example,United Kingdom,Mansio Presidential Suite,2025-06-15,2025-06-21,2,3300.00,confirmed,2025-03-24,Partner Platform
+EXT-000479,Anna Weber,anna.weber80@mail.example,Kosovo,Standard  Room,2025-10-04,2025-10-07,2,435.00,confirmed,2025-04-09,Partner Platform
+EXT-000014,Sophie Krasniqi,sophie.krasniqi4@mail.example,Switzerland,Mansio Presidential Suite,2026-09-08,2026-09-09,1,550.00,confirmed,2026-09-05,Partner Platform
+EXT-000074,Elena Martin,elena.martin42@mail.example,United States,Mansio Presidential Suite,2026-03-19,2026-03-23,2,2200.00,confirmed,2026-02-20,Partner Platform
+EXT-000163,Nikola Dubois,nikola.dubois25@mail.example,United Kingdom,Standard  Room,2026-08-17,2026-08-19,1,290.00,confirmed,2026-07-26,Partner Platform
+EXT-000213,Ayse Weber,ayse.weber23@mail.example,Italy,Standard  Room,2025-08-15,2025-08-18,2,435.00,confirmed,2025-06-21,Partner Platform
+EXT-000322,Marco Petrovic,marco.petrovic60@mail.example,Albania,Family Haven Suite,2025-04-11,2025-04-15,2,1120.00,confirmed,2025-03-28,Partner Platform
+EXT-000191,Thomas Schmidt,thomas.schmidt66@mail.example,Turkey,Mansio Presidential Suite,2025-04-26,2025-04-30,1,2200.00,confirmed,2025-03-26,Partner Platform
+EXT-000022,Anna Bianchi,anna.bianchi56@mail.example,United Kingdom,Standard  Room,2025-06-09,2025-06-11,1,290.00,confirmed,2025-05-14,Partner Platform
+EXT-000289,Daniel Smith,daniel.smith47@mail.example,Kosovo,Mansio Presidential Suite,2025-12-23,2025-12-26,1,1650.00,confirmed,2025-12-21,Partner Platform
+EXT-000240,Marco Brown,marco.brown73@mail.example,United States,Mansio Presidential Suite,2025-03-06,2025-03-10,1,2200.00,cancelled,2025-02-18,Partner Platform
+EXT-000215,Ivana Yilmaz,ivana.yilmaz45@mail.example,United Kingdom,Deluxe Serenity Room,2025-05-07,2025-05-13,2,1170.00,confirmed,2025-04-20,Partner Platform
+EXT-000455,Besa Martin,besa.martin47@mail.example,Switzerland,Deluxe Serenity Room,2026-04-20,2026-04-22,2,390.00,confirmed,2026-03-12,Partner Platform
+EXT-000383,Thomas Taylor,thomas.taylor36@mail.example,Albania,Family Haven Suite,2025-02-01,2025-02-06,1,1400.00,confirmed,2024-12-07,Partner Platform
+EXT-000413,Lukas Smith,lukas.smith38@mail.example,Germany,Family Haven Suite,2025-07-12,2025-07-19,2,1960.00,confirmed,2025-05-10,Partner Platform
+EXT-000411,Markus Novak,markus.novak43@mail.example,Germany,Standard  Room,2025-12-10,2025-12-13,1,435.00,confirmed,2025-10-23,Partner Platform
+EXT-000189,Anna Yilmaz,anna.yilmaz59@mail.example,Germany,Family Haven Suite,2025-03-12,2025-03-14,1,560.00,confirmed,2025-03-07,Partner Platform
+EXT-000319,Nikola Kaya,nikola.kaya52@mail.example,Kosovo,Standard  Room,2025-09-09,2025-09-12,1,435.00,confirmed,2025-08-25,Partner Platform
+EXT-000519,James Berisha,james.berisha9@mail.example,Switzerland,Family Haven Suite,2025-07-06,2025-07-12,1,1680.00,confirmed,2025-07-06,Partner Platform
+EXT-000426,Laura Gashi,laura.gashi20@mail.example,Albania,Deluxe Serenity Room,2026-06-10,2026-06-12,2,390.00,confirmed,2026-05-19,Partner Platform
+EXT-000430,Laura Gashi,laura.gashi40@mail.example,Italy,Deluxe Serenity Room,2025-06-25,2025-06-30,1,975.00,confirmed,2025-05-19,Partner Platform
+EXT-000092,Oliver Rossi,oliver.rossi21@mail.example,United Kingdom,Deluxe Serenity Room,2026-05-10,2026-05-14,2,780.00,confirmed,2026-02-17,Partner Platform
+EXT-000510,Emma Gashi,emma.gashi13@mail.example,Kosovo,Standard  Room,2026-06-04,2026-06-10,2,870.00,confirmed,2026-05-19,Partner Platform
+EXT-000262,Mehmet Martin,mehmet.martin93@mail.example,Switzerland,Deluxe Serenity Room,2026-08-22,2026-08-26,2,780.00,confirmed,2026-04-21,Partner Platform
+EXT-000265,Elena Kaya,elena.kaya82@mail.example,United States,DELUXE SERENITY ROOM,2026-08-13,2026-08-15,1,390.00,CANCELLED,2026-07-18,Partner Platform
+EXT-000328,Ayse Hoxha,ayse.hoxha91@mail.example,Germany,Family Haven Suite,2026-08-25,2026-08-27,4,560.00,confirmed,2026-06-03,Partner Platform
+EXT-000599,Anna Yilmaz,anna.yilmaz26@mail.example,Austria,Mansio Presidential Suite,2026-07-29,2026-08-02,2,2200.00,confirmed,2026-07-15,Partner Platform
+EXT-000138,Laura Martin,laura.martin62@mail.example,France,standard  room,2026-11-27,2026-11-28,2,145.00, confirmed ,2026-11-18,Partner Platform
+EXT-000174,Sophie Weber,sophie.weber43@mail.example,Italy,Standard  Room,2025-06-02,2025-06-05,2,435.00,confirmed,2025-05-22,Partner Platform
+EXT-000224,Oliver Schmidt,oliver.schmidt23@mail.example,Albania,Family Haven Suite,2026-03-18,2026-03-20,2,560.00,confirmed,2026-02-18,Partner Platform
+EXT-000355,Besa Hoffmann,besa.hoffmann15@mail.example,Austria,Mansio Presidential Suite,2026-08-13,2026-08-16,1,1650.00,confirmed,2026-08-06,Partner Platform
+EXT-000597,Elena Petrovic,elena.petrovic38@mail.example,United States,Mansio Presidential Suite,2026-07-02,2026-07-04,1,1100.00,cancelled,2026-06-15,Partner Platform
+EXT-000370,Ivana Taylor,ivana.taylor59@mail.example,United Kingdom,Deluxe Serenity Room,2025-10-25,2025-10-29,1,780.00,confirmed,2025-10-25,Partner Platform
+EXT-000567,Ayse Novak,ayse.novak15@mail.example,Albania,Deluxe Serenity Room,2026-05-19,2026-05-23,2,780.00,confirmed,2026-03-24,Partner Platform
+EXT-000462,Laura Rossi,laura.rossi6@mail.example,Italy,Mansio Presidential Suite,2025-06-12,2025-06-15,2,1650.00,confirmed,2025-05-20,Partner Platform
+EXT-000497,Ivana Garcia,ivana.garcia91@mail.example,Germany,Standard  Room,2025-09-12,2025-09-18,2,870.00,confirmed,2025-08-16,Partner Platform
+EXT-000045,,thomas.garcia81@mail.example,Germany,Deluxe Serenity Room,2025-02-12,2025-02-15,1,585.00,confirmed,2024-12-11,Partner Platform
+EXT-000536,Elena Smith,elena.smith85@mail.example,Turkey,Family Haven Suite,2025-11-04,2025-11-08,1,1120.00,confirmed,2025-09-29,Partner Platform
+EXT-000591,Thomas Schmidt,thomas.schmidt95@mail.example,Austria,Family Haven Suite,2026-07-21,2026-07-24,3,840.00,confirmed,2026-07-19,Partner Platform
+EXT-000145,Sophie Dubois,sophie.dubois44@mail.example,France,Standard  Room,2025-05-28,2025-06-01,1,580.00,confirmed,2025-05-25,Partner Platform
+EXT-000166,Arben Berisha,arben.berisha5@mail.example,United States,Family Haven Suite,2025-10-14,2025-10-21,2,1960.00,cancelled,2025-06-21,Partner Platform
+EXT-000102,Daniel Brown,daniel.brown38@mail.example,Kosovo,Standard  Room,2026-01-04,2026-01-05,2,145.00,confirmed,2025-12-02,Partner Platform
+EXT-000502,Emma Gashi,emma.gashi57@mail.example,Kosovo,Deluxe Serenity Room,2026-03-14,2026-03-16,2,-120.00,confirmed,2026-03-10,Partner Platform
+EXT-000153,Anna Bianchi,anna.bianchi28@mail.example,Switzerland,Family Haven Suite,2025-06-05,2025-06-08,2,840.00,confirmed,2025-01-05,Partner Platform
+EXT-000284,Laura Garcia,laura.garcia50@mail.example,Italy,Mansio Presidential Suite,2026-12-08,2026-12-15,2,3850.00,confirmed,2026-11-19,Partner Platform
+EXT-000183,Ivana Smith,ivana.smith29@mail.example,Albania,Mansio Presidential Suite,2026-05-22,2026-05-23,1,550.00,confirmed,2026-05-22,Partner Platform
+EXT-000204,Elena Novak,elena.novak80@mail.example,Albania,Standard  Room,2026-10-27,2026-10-25,2,580.00,confirmed,2026-10-04,Partner Platform
+EXT-000061,Sophie Gashi,sophie.gashi28@mail.example,Switzerland,Deluxe Serenity Room,2026-05-26,2026-06-02,2,1365.00,confirmed,2026-04-30,Partner Platform
+EXT-000132,Marco Taylor,marco.taylor74@mail.example,France,Standard  Room,2025-04-19,2025-04-22,1,435.00,cancelled,2025-03-25,Partner Platform
+EXT-000385,Lukas Rossi,lukas.rossi17@mail.example,United States,Mansio Presidential Suite,2026-10-30,2026-11-03,2,2200.00,confirmed,2026-10-18,Partner Platform
+EXT-000024,Nikola Smith,nikola.smith3@mail.example,France,Standard  Room,2026-06-14,2026-06-20,1,870.00,confirmed,2026-05-19,Partner Platform
+EXT-000233,Arben Martin,arben.martin6@mail.example,Germany,Standard  Room,2025-04-26,2025-04-29,2,435.00,confirmed,2025-04-15,Partner Platform
+EXT-000175,Thomas Smith,thomas.smith86@mail.example,United Kingdom,Standard  Room,2025-04-22,2025-04-28,2,870.00,cancelled,2024-12-09,Partner Platform
+EXT-000354,Chloe Yilmaz,chloe.yilmaz8@mail.example,United States,Deluxe Serenity Room,2026-02-14,2026-02-21,2,1365.00,confirmed,2026-01-07,Partner Platform
+EXT-000251,Arben Hoffmann,arben.hoffmann15@mail.example,Switzerland,FAMILY HAVEN SUITE,2026-12-12,2026-12-17,3,1400.00,CANCELLED,2026-12-08,Partner Platform
+EXT-000509,Anna Rossi,anna.rossi48@mail.example,Germany,Deluxe Serenity Room,2025-11-15,2025-11-17,2,390.00,cancelled,2025-11-12,Partner Platform
+EXT-000393,Ivana Yilmaz,ivana.yilmaz18@mail.example,United States,Deluxe Serenity Room,2026-10-22,2026-10-27,1,975.00,confirmed,2026-09-01,Partner Platform
+EXT-000592,Mehmet Martin,mehmet.martin92@mail.example,Austria,Mansio Presidential Suite,2025-10-01,2025-10-03,1,1100.00,cancelled,2025-08-13,Partner Platform
+EXT-000503,Anna Martin,anna.martin17@mail.example,Germany,Mansio Presidential Suite,2025-01-21,2025-01-23,1,1100.00,confirmed,2025-01-17,Partner Platform
+EXT-000323,Nikola Brown,nikola.brown18@mail.example,United Kingdom,Deluxe Serenity Room,2025-02-03,2025-02-05,1,390.00,confirmed,2025-01-29,Partner Platform
+EXT-000041,James Garcia,james.garcia84@mail.example,United Kingdom,Family Haven Suite,2025-11-13,2025-11-15,2,560.00,confirmed,2025-11-10,Partner Platform
+EXT-000271,Nikola Taylor,nikola.taylor78@mail.example,United States,Standard  Room,2026-10-02,2026-10-03,1,145.00,confirmed,2026-09-04,Partner Platform
+EXT-000596,Laura Petrovic,laura.petrovic82@mail.example,France,Standard  Room,2025-08-12,2025-08-17,1,-120.00,confirmed,2025-07-05,Partner Platform
+EXT-000333,Nikola Berisha,nikola.berisha21@mail.example,Austria,Family Haven Suite,2026-02-08,2026-02-10,1,560.00,confirmed,2026-02-01,Partner Platform
+EXT-000395,Anna Brown,anna.brown30@mail.example,Switzerland,Standard  Room,2026-08-21,2026-08-22,2,145.00,confirmed,2026-08-21,Partner Platform
+EXT-000012,Nikola Berisha,nikola.berisha59@mail.example,Kosovo,Family Haven Suite,2026-09-17,2026-09-24,4,1960.00,confirmed,2026-08-11,Partner Platform
+EXT-000023,Arben Dubois,arben.dubois17@mail.example,Germany,Deluxe Serenity Room,2025-09-15,2025-09-18,2,585.00,confirmed,2025-09-05,Partner Platform
+EXT-000447,Oliver Smith,oliver.smith71@mail.example,Germany,Mansio Presidential Suite,2026-03-12,2026-03-16,1,2200.00,confirmed,2026-02-19,Partner Platform
+EXT-000489,Maria Smith,maria.smith25@mail.example,Turkey,Deluxe Serenity Room,2026-02-15,2026-02-20,1,975.00,cancelled,2026-02-12,Partner Platform
+EXT-000290,Mehmet Brown,mehmet.brown84@mail.example,Germany,Family Haven Suite,2026-01-10,2026-01-12,3,560.00,confirmed,2025-12-06,Partner Platform
+EXT-000028,Mehmet Dubois,mehmet.dubois10@mail.example,United Kingdom,Family Haven Suite,2026-04-04,2026-04-06,3,560.00,confirmed,2026-04-02,Partner Platform
+EXT-000178,Sophie Brown,sophie.brown23@mail.example,United Kingdom,Family Haven Suite,2026-02-23,2026-02-27,1,1120.00,confirmed,2026-01-29,Partner Platform
+EXT-000144,Anna Weber,anna.weber43@mail.example,Switzerland,Standard  Room,2026-11-24,2026-11-28,2,580.00,confirmed,2026-10-23,Partner Platform
+EXT-000150,Sophie Petrovic,sophie.petrovic39@mail.example,Italy,Family Haven Suite,2026-11-03,2026-11-09,4,1680.00,confirmed,2026-10-06,Partner Platform
+EXT-000467,Mehmet Wagner,mehmet.wagner5@mail.example,United Kingdom,Standard  Room,2025-09-13,2025-09-16,2,435.00,cancelled,2025-09-13,Partner Platform
+EXT-000307,Daniel Petrovic,daniel.petrovic21@mail.example,Italy,Deluxe Serenity Room,2026-07-29,2026-07-31,1,390.00,confirmed,2026-06-03,Partner Platform
+EXT-000441,Laura Yilmaz,laura.yilmaz78@mail.example,Italy,Mansio Presidential Suite,2025-06-19,2025-06-21,1,1100.00,confirmed,2025-05-25,Partner Platform
+EXT-000256,Besa Schmidt,besa.schmidt19@mail.example,Turkey,Standard  Room,2025-12-08,2025-12-10,2,290.00,confirmed,2025-11-04,Partner Platform
+EXT-000282,Daniel Rossi,daniel.rossi34@mail.example,Turkey,Standard  Room,2025-03-21,2025-03-23,5,290.00,confirmed,2025-03-10,Partner Platform
+EXT-000555,Chloe Yilmaz,chloe.yilmaz81@mail.example,Austria,Deluxe Serenity Room,2025-10-01,2025-10-07,1,1170.00,cancelled,2025-09-15,Partner Platform
+EXT-000056,Mehmet Berisha,mehmet.berisha37@mail.example,France,Family Haven Suite,2025-03-24,2025-03-28,1,1120.00,confirmed,2025-02-04,Partner Platform
+EXT-000397,Anna Hoxha,anna.hoxha1@mail.example,Italy,Deluxe Serenity Room,2026-02-21,2026-02-24,2,585.00,confirmed,2026-02-05,Partner Platform
+EXT-000445,Mehmet Hoxha,mehmet.hoxha61@mail.example,Kosovo,Deluxe Serenity Room,2026-06-01,2026-06-04,1,585.00,confirmed,2026-05-09,Partner Platform
+EXT-000134,Besa Martin,besa.martin49@mail.example,Austria,Standard  Room,2026-06-11,2026-06-13,1,290.00,confirmed,2026-05-07,Partner Platform
+EXT-000570,Anna Smith,anna.smith8@mail.example,United Kingdom,Standard  Room,2026-07-01,2026-07-03,1,290.00,confirmed,2026-06-18,Partner Platform
+EXT-000577,Emma Smith,emma.smith87@mail.example,Switzerland,Standard  Room,2026-09-12,2026-09-14,1,290.00,confirmed,2026-09-03,Partner Platform
+EXT-000222,Emma Novak,emma.novak60@mail.example,United Kingdom,Standard  Room,2025-06-30,2025-07-04,2,580.00,confirmed,2025-06-30,Partner Platform
+EXT-000345,Chloe Bianchi,chloe.bianchi23@mail.example,Switzerland,Mansio Presidential Suite,2026-07-16,2026-07-20,2,2200.00,cancelled,2026-04-14,Partner Platform
+EXT-000002,Ivana Novak,ivana.novak29@mail.example,Albania,Deluxe Serenity Room,2026-03-21,2026-03-23,1,390.00,confirmed,2026-03-19,Partner Platform
+EXT-000136,Maria Taylor,maria.taylor29@mail.example,Italy,Standard  Room,2026-04-19,2026-04-21,2,290.00,confirmed,2026-03-28,Partner Platform
+EXT-000279,Oliver Dubois,oliver.dubois31@mail.example,United Kingdom,Standard  Room,2025-12-14,2025-12-18,1,580.00,cancelled,2025-07-31,Partner Platform
+EXT-000349,Oliver Berisha,oliver.berisha99@mail.example,Albania,Mansio Presidential Suite,2026-10-27,2026-10-29,2,1100.00,confirmed,2026-08-09,Partner Platform
+EXT-000173,James Yilmaz,james.yilmaz58@mail.example,Kosovo,Standard  Room,2026-05-04,2026-05-07,1,435.00,confirmed,2026-03-19,Partner Platform
+EXT-000330,Ayse Novak,ayse.novak19@mail.example,United States,Standard  Room,2026-09-11,2026-09-13,1,290.00,confirmed,2026-08-24,Partner Platform
+EXT-000515,Nikola Smith,nikola.smith85@mail.example,Kosovo,Deluxe Serenity Room,2026-10-23,2026-10-20,2,390.00,confirmed,2026-09-11,Partner Platform
+EXT-000071,Chloe Schmidt,chloe.schmidt58@mail.example,United States,Deluxe Serenity Room,2025-08-07,2025-08-11,1,780.00,confirmed,2025-06-25,Partner Platform
+EXT-000474,Emma Wagner,emma.wagner70@mail.example,Italy,Economy Room,2026-07-31,2026-08-06,2,870.00,confirmed,2026-04-18,Partner Platform
+EXT-000306,Thomas Schmidt,thomas.schmidt77@mail.example,France,Family Haven Suite,2025-07-28,2025-07-31,2,840.00,confirmed,2025-07-23,Partner Platform
+EXT-000270,Ayse Bianchi,ayse.bianchi47@mail.example,Italy,Mansio Presidential Suite,2025-10-08,2025-10-09,1,550.00,confirmed,2025-09-01,Partner Platform
+EXT-000263,Anna Brown,anna.brown3@mail.example,United Kingdom,Mansio Presidential Suite,2025-06-29,2025-07-01,1,1100.00,confirmed,2025-05-26,Partner Platform
+EXT-000571,Daniel Gashi,daniel.gashi79@mail.example,Albania,Family Haven Suite,2025-09-26,2025-09-29,2,840.00,confirmed,2025-05-13,Partner Platform
+EXT-000505,Besa Rossi,besa.rossi28@mail.example,France,Deluxe Serenity Room,2026-08-09,2026-08-13,2,780.00,cancelled,2026-07-16,Partner Platform
+EXT-000185,Emma Bianchi,emma.bianchi16@mail.example,France,STANDARD  ROOM,2026-06-20,2026-06-23,2,435.00,Confirmed,2026-05-07,Partner Platform
+EXT-000066,Ivana Petrovic,ivana.petrovic41@mail.example,United Kingdom,Mansio Presidential Suite,2025-08-17,2025-08-18,2,-120.00,cancelled,2025-02-02,Partner Platform
+EXT-000070,Ayse Novak,ayse.novak77@mail.example,Italy,Mansio Presidential Suite,2026-05-23,2026-05-29,2,3300.00,cancelled,2026-02-28,Partner Platform
+EXT-000140,Daniel Brown,daniel.brown20@mail.example,United Kingdom,Family Haven Suite,2025-09-14,2025-09-18,4,1120.00,confirmed,2025-07-24,Partner Platform
+EXT-000196,Mehmet Martin,,Italy,Standard  Room,2026-11-05,2026-11-08,2,435.00,cancelled,2026-09-20,Partner Platform
+EXT-000442,Chloe Gashi,chloe.gashi57@mail.example,Switzerland,Deluxe Serenity Room,2026-12-29,2027-01-03,1,975.00,confirmed,2026-12-28,Partner Platform
+EXT-000350,Arben Rossi,arben.rossi10@mail.example,Switzerland,Family Haven Suite,2025-08-18,2025-08-21,3,840.00,confirmed,2025-08-03,Partner Platform
+EXT-000388,Mehmet Wagner,mehmet.wagner92@mail.example,France,Deluxe Serenity Room,2026-01-14,2026-01-15,1,195.00,confirmed,2026-01-10,Partner Platform
+EXT-000269,Laura Wagner,laura.wagner40@mail.example,Kosovo,  Family Haven Suite ,2026-08-12,2026-08-17,4,1400.00,CANCELLED,2026-06-23,Partner Platform
+EXT-000091,Maria Bianchi,maria.bianchi26@mail.example,Turkey,Family Haven Suite,2025-12-23,2025-12-26,2,840.00,confirmed,2025-12-07,Partner Platform
+EXT-000511,Daniel Garcia,daniel.garcia79@mail.example,Kosovo,  Deluxe Serenity Room ,2026-01-16,2026-01-19,2,585.00, confirmed ,2026-01-01,Partner Platform
+EXT-000331,Lukas Petrovic,lukas.petrovic24@mail.example,France,Deluxe Serenity Room,2025-12-29,2026-01-01,2,585.00,confirmed,2025-12-15,Partner Platform
+EXT-000478,Nikola Dubois,nikola.dubois90@mail.example,Germany,Deluxe Serenity Room,2025-08-04,2025-08-06,1,390.00,confirmed,2025-06-26,Partner Platform
+EXT-000025,Thomas Krasniqi,thomas.krasniqi68@mail.example,Kosovo,Deluxe Serenity Room,2025-06-03,2025-06-06,2,585.00,confirmed,2025-06-01,Partner Platform
+EXT-000187,Lukas Martin,lukas.martin43@mail.example,Austria,Standard  Room,2026-06-23,2026-06-30,2,1015.00,confirmed,2026-06-09,Partner Platform
+EXT-000402,Laura Yilmaz,laura.yilmaz33@mail.example,Switzerland,Standard  Room,2025-09-17,2025-09-19,1,290.00,confirmed,2025-08-30,Partner Platform
+EXT-000386,Emma Martin,emma.martin32@mail.example,Italy,Family Haven Suite,2025-05-22,2025-05-26,3,1120.00,confirmed,2025-05-16,Partner Platform
+EXT-000244,Laura Bianchi,laura.bianchi91@mail.example,France,Family Haven Suite,2026-07-16,2026-07-18,2,560.00,confirmed,2026-07-09,Partner Platform
+EXT-000207,Lukas Novak,lukas.novak91@mail.example,Kosovo,Mansio Presidential Suite,2026-08-07,2026-08-11,1,2200.00,cancelled,2026-08-07,Partner Platform
+EXT-000473,Oliver Hoxha,oliver.hoxha4@mail.example,United States,Family Haven Suite,2026-05-26,2026-06-02,2,1960.00,confirmed,2026-04-29,Partner Platform
+EXT-000203,Emma Hoffmann,emma.hoffmann68@mail.example,United Kingdom,Standard  Room,2026-04-21,2026-04-25,1,580.00,confirmed,2026-01-08,Partner Platform
+EXT-000089,Emma Taylor,emma.taylor1@mail.example,Austria,DELUXE SERENITY ROOM,2026-01-01,2026-01-02,1,195.00, confirmed ,2025-12-15,Partner Platform
+EXT-000171,Ayse Garcia,ayse.garcia19@mail.example,Germany,Mansio Presidential Suite,2026-01-16,2026-01-18,2,1100.00,confirmed,2026-01-10,Partner Platform
+EXT-000483,Lukas Hoffmann,lukas.hoffmann5@mail.example,Albania,Economy Room,2025-12-10,2025-12-11,1,145.00,cancelled,2025-07-09,Partner Platform
+EXT-000560,Laura Kaya,laura.kaya58@mail.example,France,Mansio Presidential Suite,2026-12-25,2027-01-01,2,3850.00,confirmed,2026-09-20,Partner Platform
+EXT-000068,Daniel Wagner,daniel.wagner54@mail.example,United States,Mansio Presidential Suite,2025-08-22,2025-08-28,2,3300.00,confirmed,2025-08-21,Partner Platform
+EXT-000472,Arben Dubois,arben.dubois48@mail.example,Austria,Mansio Presidential Suite,2026-07-31,2026-07-30,1,1650.00,confirmed,2026-07-25,Partner Platform
+EXT-000099,Mehmet Smith,mehmet.smith62@mail.example,United Kingdom,Family Haven Suite,2025-06-12,2025-06-16,3,1120.00,confirmed,2025-06-02,Partner Platform
+EXT-000593,Thomas Krasniqi,thomas.krasniqi41@mail.example,Germany,family haven suite,2026-11-20,2026-11-22,1,560.00,CANCELLED,2026-11-06,Partner Platform
+EXT-000085,Anna Bianchi,anna.bianchi45@mail.example,United Kingdom,Deluxe Serenity Room,02/07/2025,2025-07-04,1,390.00,confirmed,2025-05-28,Partner Platform
+EXT-000312,Anna Wagner,anna.wagner26@mail.example,France,Family Haven Suite,2026-06-23,2026-06-26,3,840.00,confirmed,2026-04-07,Partner Platform
+EXT-000109,Mehmet Rossi,mehmet.rossi29@mail.example,Switzerland,Deluxe Serenity Room,2025-01-07,2025-01-10,2,585.00,confirmed,2024-11-21,Partner Platform
+EXT-000225,Arben Martin,arben.martin98@mail.example,Turkey,Standard  Room,2026-06-18,2026-06-21,1,435.00,cancelled,2026-03-14,Partner Platform
+EXT-000360,Ayse Rossi,ayse.rossi61@mail.example,Italy,Deluxe Serenity Room,2025-06-07,2025-06-13,1,1170.00,confirmed,2025-03-15,Partner Platform
+EXT-000021,Marco Brown,marco.brown76@mail.example,France,Standard  Room,2026-04-20,2026-04-27,1,1015.00,cancelled,2025-10-28,Partner Platform
+EXT-000537,Sophie Schmidt,sophie.schmidt38@mail.example,Turkey,Standard  Room,2026-06-17,2026-06-20,1,435.00,confirmed,2026-05-10,Partner Platform
+EXT-000080,Thomas Novak,thomas.novak58@mail.example,Italy,Family Haven Suite,2025-03-15,2025-03-16,2,280.00,confirmed,2025-02-19,Partner Platform
+EXT-000372,Markus Smith,markus.smith43@mail.example,United Kingdom,Deluxe Serenity Room,2026-01-12,2026-01-14,1,390.00,confirmed,2025-12-20,Partner Platform
+EXT-000538,Emma Brown,emma.brown95@mail.example,Austria,Deluxe Serenity Room,2025-11-03,2025-11-07,1,780.00,confirmed,2025-10-01,Partner Platform
+EXT-000229,Maria Taylor,maria.taylor88@mail.example,France,Family Haven Suite,2025-03-02,2025-03-05,4,840.00,cancelled,2025-01-26,Partner Platform
+EXT-000142,Ayse Wagner,ayse.wagner19@mail.example,France,Deluxe Serenity Room,2025-09-28,2025-10-03,1,975.00,confirmed,2025-08-31,Partner Platform
+EXT-000351,Mehmet Hoxha,mehmet.hoxha6@mail.example,Kosovo,Garden Villa,2025-05-23,2025-05-26,4,840.00,confirmed,2025-04-25,Partner Platform
+EXT-000300,Lukas Krasniqi,lukas.krasniqi75@mail.example,Italy,Deluxe Serenity Room,2026-11-29,2026-12-02,2,585.00,confirmed,2026-10-19,Partner Platform
+EXT-000507,Markus Kaya,markus.kaya60@mail.example,Germany,Standard  Room,2026-10-11,2026-10-16,1,725.00,confirmed,2026-09-19,Partner Platform
+EXT-000137,Ayse Martin,ayse.martin91@mail.example,Austria,Standard  Room,2026-07-16,2026-07-21,2,725.00,confirmed,2026-05-24,Partner Platform
+EXT-000264,Nikola Bianchi,nikola.bianchi17@mail.example,Albania,Standard  Room,2026-04-04,2026-04-08,1,580.00,confirmed,2026-03-28,Partner Platform
+EXT-000077,Ayse Hoffmann,ayse.hoffmann33@mail.example,Austria,Deluxe Serenity Room,2025-03-08,2025-03-10,2,390.00,confirmed,2024-11-21,Partner Platform
+EXT-000317,Marco Martin,marco.martin43@mail.example,Germany,Family Haven Suite,2025-12-28,2026-01-01,4,1120.00,confirmed,2025-12-22,Partner Platform
+EXT-000275,Laura Petrovic,laura.petrovic73@mail.example,Italy,Family Haven Suite,2025-12-29,2026-01-03,4,1400.00,confirmed,2025-10-16,Partner Platform
+EXT-000157,Chloe Wagner,chloe.wagner35@mail.example,Albania,Family Haven Suite,2025-04-30,2025-05-04,3,1120.00,confirmed,2025-04-13,Partner Platform
+EXT-000491,Anna Brown,anna.brown6@mail.example,Switzerland,Family Haven Suite,2025-03-10,2025-03-12,1,560.00,confirmed,2025-02-08,Partner Platform
+EXT-000106,Emma Berisha,emma.berisha67@mail.example,France,Deluxe Serenity Room,2025-01-12,2025-01-17,1,975.00,confirmed,2024-12-07,Partner Platform
+EXT-000287,Oliver Yilmaz,oliver.yilmaz49@mail.example,United States,Standard  Room,2026-06-07,2026-06-10,1,435.00,confirmed,2026-04-07,Partner Platform
+EXT-000165,Emma Kaya,emma.kaya5@mail.example,United Kingdom,Standard  Room,2025-03-25,2025-03-29,2,580.00,cancelled,2025-02-28,Partner Platform
+EXT-000064,Mehmet Rossi,mehmet.rossi17@mail.example,United Kingdom,Family Haven Suite,2026-12-19,2026-12-24,1,1400.00,cancelled,2026-11-21,Partner Platform
+EXT-000526,Chloe Taylor,chloe.taylor23@mail.example,Kosovo,Family Haven Suite,2026-11-26,2026-11-29,2,840.00,cancelled,2026-09-22,Partner Platform
+EXT-000539,Mehmet Garcia,mehmet.garcia49@mail.example,United Kingdom,DELUXE SERENITY ROOM,2026-06-20,2026-06-23,2,585.00,CANCELLED,2026-06-17,Partner Platform
+EXT-000449,James Brown,james.brown24@mail.example,Turkey,Mansio Presidential Suite,2025-12-01,2025-12-05,1,2200.00,confirmed,2025-11-04,Partner Platform
+EXT-000257,Arben Smith,arben.smith72@mail.example,Switzerland,mansio presidential suite,2025-09-26,2025-09-30,1,2200.00,Confirmed,2025-04-10,Partner Platform
+EXT-000327,Ivana Bianchi,ivana.bianchi33@mail.example,United Kingdom,Standard  Room,2026-06-10,2026-06-17,1,1015.00,confirmed,2026-06-08,Partner Platform
+EXT-000090,Sophie Garcia,sophie.garcia48@mail.example,Kosovo,Standard  Room,2025-06-16,2025-06-17,1,145.00,confirmed,2025-06-13,Partner Platform
+EXT-000320,Daniel Bianchi,daniel.bianchi63@mail.example,Albania,Family Haven Suite,2025-09-03,2025-09-06,2,840.00,confirmed,2025-09-03,Partner Platform
+EXT-000211,Arben Schmidt,arben.schmidt32@mail.example,United Kingdom,Family Haven Suite,2025-01-21,2025-01-27,1,1680.00,confirmed,2025-01-01,Partner Platform
+EXT-000129,Daniel Hoxha,daniel.hoxha83@mail.example,Switzerland,Standard  Room,2026-08-25,2026-08-28,2,435.00,confirmed,2026-06-20,Partner Platform
+EXT-000057,Markus Kaya,markus.kaya34@mail.example,Austria,Family Haven Suite,2025-06-24,2025-06-27,2,840.00,confirmed,2025-05-08,Partner Platform
+EXT-000010,Sophie Novak,sophie.novak54@mail.example,United States,Family Haven Suite,2026-04-05,2026-04-07,4,560.00,confirmed,2026-01-26,Partner Platform
+EXT-000311,Marco Novak,marco.novak5@mail.example,United States,Family Haven Suite,2025-04-06,2025-04-08,1,560.00,confirmed,2025-03-23,Partner Platform
+EXT-000168,Maria Gashi,maria.gashi21@mail.example,United States,Deluxe Serenity Room,2025-09-21,2025-09-23,1,390.00,confirmed,2025-09-04,Partner Platform
+EXT-000034,Maria Kaya,maria.kaya44@mail.example,Kosovo,Mansio Presidential Suite,2025-09-24,2025-09-29,2,2750.00,confirmed,2025-07-17,Partner Platform
+EXT-000439,Elena Gashi,elena.gashi28@mail.example,Italy,Deluxe Serenity Room,2025-08-01,2025-08-07,1,1170.00,confirmed,2025-07-11,Partner Platform
+EXT-000170,Elena Petrovic,elena.petrovic84@mail.example,Switzerland,Deluxe Serenity Room,2025-04-14,2025-04-19,2,975.00,confirmed,2025-03-14,Partner Platform
+EXT-000266,Ayse Garcia,ayse.garcia23@mail.example,Germany,Family Haven Suite,2025-11-26,2025-12-01,4,1400.00,confirmed,2025-10-25,Partner Platform
+EXT-000369,Anna Rossi,anna.rossi11@mail.example,Kosovo,Deluxe Serenity Room,2026-06-07,2026-06-13,1,1170.00,confirmed,2026-04-02,Partner Platform
+EXT-000600,Laura Smith,laura.smith48@mail.example,United States,Mansio Presidential Suite,2026-10-25,2026-10-26,1,550.00,confirmed,2026-10-17,Partner Platform
+EXT-000094,James Bianchi,james.bianchi81@mail.example,Turkey,Deluxe Serenity Room,2026-07-30,2026-08-03,2,780.00,confirmed,2026-07-13,Partner Platform
+EXT-000433,Arben Wagner,arben.wagner40@mail.example,United States,Family Haven Suite,2026-01-23,2026-01-27,1,1120.00,confirmed,2026-01-10,Partner Platform
+EXT-000417,Laura Smith,laura.smith99@mail.example,United States,Family Haven Suite,2025-07-29,2025-08-05,3,1960.00,confirmed,2025-07-24,Partner Platform
+EXT-000314,Emma Taylor,emma.taylor7@mail.example,Italy,Deluxe Serenity Room,2026-08-18,2026-08-25,2,1365.00,confirmed,2026-05-09,Partner Platform
+EXT-000450,Nikola Weber,nikola.weber42@mail.example,France,Family Haven Suite,07/05/2026,2026-05-09,1,560.00,confirmed,2026-04-22,Partner Platform
+EXT-000047,Daniel Hoffmann,daniel.hoffmann62@mail.example,Turkey,Deluxe Serenity Room,2025-09-29,2025-10-04,1,975.00,confirmed,2025-09-06,Partner Platform
+EXT-000167,Ivana Martin,ivana.martin9@mail.example,Albania,Family Haven Suite,2026-01-23,2026-01-24,4,280.00,confirmed,2025-11-13,Partner Platform
+EXT-000294,Maria Gashi,maria.gashi26@mail.example,Italy,Family Haven Suite,2025-09-19,2025-09-24,4,1400.00,confirmed,2025-08-15,Partner Platform
+EXT-000112,Ivana Wagner,ivana.wagner1@mail.example,Germany,Family Haven Suite,2026-02-03,2026-02-05,4,560.00,confirmed,2026-01-12,Partner Platform
+EXT-000176,Emma Novak,emma.novak31@mail.example,Switzerland,Mansio Presidential Suite,2025-05-03,2025-05-05,2,1100.00,confirmed,2024-11-20,Partner Platform
+EXT-000226,James Taylor,james.taylor12@mail.example,Austria,Deluxe Serenity Room,2025-09-08,2025-09-09,2,195.00,confirmed,2025-07-18,Partner Platform
+EXT-000118,Anna Novak,anna.novak61@mail.example,Germany,Mansio Presidential Suite,2026-09-26,2026-10-01,1,2750.00,cancelled,2026-09-01,Partner Platform
+EXT-000301,Nikola Weber,nikola.weber67@mail.example,Turkey,Deluxe Serenity Room,2026-10-04,2026-10-07,1,585.00,confirmed,2026-09-27,Partner Platform
+EXT-000063,Nikola Hoffmann,nikola.hoffmann14@mail.example,United Kingdom,Deluxe Serenity Room,2025-03-16,2025-03-22,1,1170.00,cancelled,2024-11-11,Partner Platform
+EXT-000374,Mehmet Kaya,mehmet.kaya39@mail.example,United States,Deluxe Serenity Room,2025-02-26,2025-03-05,1,1365.00,confirmed,2025-01-15,Partner Platform
+EXT-000368,Thomas Bianchi,thomas.bianchi21@mail.example,Albania,Family Haven Suite,2026-04-25,2026-04-30,3,1400.00,confirmed,2026-04-18,Partner Platform
+EXT-000258,Markus Yilmaz,markus.yilmaz88@mail.example,Switzerland,Standard  Room,2026-10-11,2026-10-12,2,145.00,confirmed,2026-07-31,Partner Platform
+EXT-000128,Daniel Gashi,daniel.gashi3@mail.example,Italy,Family Haven Suite,2025-01-13,2025-01-18,3,1400.00,cancelled,2024-08-28,Partner Platform
+EXT-000210,Laura Brown,laura.brown75@mail.example,Switzerland,Standard  Room,2025-11-27,2025-11-29,2,-120.00,confirmed,2025-11-26,Partner Platform
+EXT-000562,James Hoffmann,james.hoffmann23@mail.example,Germany,Family Haven Suite,2025-08-03,2025-08-06,2,840.00,cancelled,2025-07-11,Partner Platform
+EXT-000005,Daniel Rossi,daniel.rossi44@mail.example,France,Standard  Room,2026-01-06,2026-01-11,2,725.00,confirmed,2025-12-08,Partner Platform
+EXT-000302,Ivana Garcia,ivana.garcia7@mail.example,Turkey,Mansio Presidential Suite,2026-01-28,2026-02-02,2,2750.00,confirmed,2026-01-03,Partner Platform
+EXT-000357,Markus Weber,markus.weber93@mail.example,Germany,Family Haven Suite,2026-07-28,2026-08-02,1,1400.00,confirmed,2026-05-01,Partner Platform
+EXT-000052,Ayse Hoffmann,ayse.hoffmann54@mail.example,United States,Standard  Room,2026-02-08,2026-02-09,2,145.00,confirmed,2026-01-21,Partner Platform
+EXT-000067,Markus Schmidt,markus.schmidt87@mail.example,Austria,Family Haven Suite,2026-07-15,2026-07-22,1,1960.00,confirmed,2026-07-15,Partner Platform
+EXT-000316,Oliver Hoffmann,oliver.hoffmann75@mail.example,Switzerland,Deluxe Serenity Room,2026-07-19,2026-07-21,2,390.00,cancelled,2026-07-18,Partner Platform
+EXT-000392,Emma Rossi,emma.rossi62@mail.example,Turkey,Family Haven Suite,2026-10-09,2026-10-11,2,560.00,confirmed,2026-10-05,Partner Platform
+EXT-000457,Mehmet Gashi,mehmet.gashi57@mail.example,Kosovo,  Family Haven Suite ,2025-12-26,2025-12-30,1,1120.00,CANCELLED,2025-11-22,Partner Platform
+EXT-000404,Elena Krasniqi,elena.krasniqi96@mail.example,United Kingdom,Mansio Presidential Suite,2025-08-27,2025-08-28,2,550.00,confirmed,2025-08-09,Partner Platform
+EXT-000243,Nikola Yilmaz,nikola.yilmaz15@mail.example,United Kingdom,Family Haven Suite,2026-07-23,2026-07-26,2,840.00,confirmed,2026-06-24,Partner Platform
+EXT-000297,Mehmet Novak,mehmet.novak9@mail.example,France,Standard  Room,2025-01-27,2025-01-31,2,580.00,confirmed,2025-01-09,Partner Platform
+EXT-000341,Ayse Taylor,ayse.taylor52@mail.example,Switzerland,Standard  Room,2025-07-11,2025-07-17,2,870.00,confirmed,2025-06-08,Partner Platform
+EXT-000500,Marco Wagner,marco.wagner63@mail.example,Germany,Family Haven Suite,15/12/2025,2025-12-17,2,560.00,confirmed,2025-12-12,Partner Platform
+EXT-000415,Thomas Hoffmann,thomas.hoffmann55@mail.example,Kosovo,Family Haven Suite,2025-01-14,2025-01-18,3,1120.00,confirmed,2025-01-05,Partner Platform
+EXT-000540,Laura Bianchi,laura.bianchi34@mail.example,United Kingdom,Standard  Room,23/01/2026,2026-01-28,1,725.00,confirmed,2025-12-24,Partner Platform
+EXT-000580,Daniel Hoxha,daniel.hoxha59@mail.example,Kosovo,Deluxe Serenity Room,2025-04-30,2025-05-03,4,585.00,confirmed,2025-03-07,Partner Platform
+EXT-000111,Marco Kaya,marco.kaya26@mail.example,Italy,Mansio Presidential Suite,2025-08-11,2025-08-14,2,1650.00,confirmed,2025-05-21,Partner Platform
+EXT-000375,Ayse Berisha,ayse.berisha97@mail.example,United States,mansio presidential suite,2026-01-27,2026-01-30,2,1650.00, confirmed ,2025-11-25,Partner Platform
+EXT-000218,Laura Berisha,laura.berisha48@mail.example,Kosovo,Standard  Room,2026-11-23,2026-11-27,1,580.00,confirmed,2026-09-04,Partner Platform
+EXT-000031,Oliver Dubois,oliver.dubois9@mail.example,Switzerland,Mansio Presidential Suite,2026-07-22,2026-07-26,1,2200.00,confirmed,2026-06-27,Partner Platform
+EXT-000075,Oliver Schmidt,oliver.schmidt8@mail.example,Turkey,Deluxe Serenity Room,2026-10-09,2026-10-14,1,975.00,confirmed,2026-09-23,Partner Platform
+EXT-000469,Daniel Brown,daniel.brown99@mail.example,Switzerland,Standard  Room,2025-08-18,2025-08-24,2,870.00,confirmed,2025-05-28,Partner Platform
+EXT-000236,Emma Dubois,emma.dubois48@mail.example,Turkey,Family Haven Suite,2025-12-01,2025-12-05,2,1120.00,confirmed,2025-11-22,Partner Platform
+EXT-000403,Anna Hoffmann,anna.hoffmann91@mail.example,Italy,Standard  Room,2025-08-06,2025-08-11,2,725.00,confirmed,2025-07-15,Partner Platform
+EXT-000367,Daniel Schmidt,daniel.schmidt53@mail.example,Turkey,Standard  Room,2025-02-19,2025-02-26,1,1015.00,confirmed,2024-11-18,Partner Platform
+EXT-000362,Elena Hoxha,elena.hoxha12@mail.example,France,Family Haven Suite,2026-03-24,2026-03-25,1,280.00,cancelled,2026-02-26,Partner Platform
+EXT-000419,Nikola Gashi,nikola.gashi61@mail.example,Kosovo,Standard  Room,2025-01-31,2025-02-02,2,290.00,confirmed,2024-11-21,Partner Platform
+EXT-000304,Ivana Schmidt,ivana.schmidt9@mail.example,Austria,Mansio Presidential Suite,2025-12-16,2025-12-22,2,3300.00,cancelled,2025-11-01,Partner Platform
+EXT-000179,Marco Taylor,marco.taylor81@mail.example,United Kingdom,Deluxe Serenity Room,2026-09-16,2026-09-21,2,975.00,confirmed,2026-09-11,Partner Platform
+EXT-000059,Daniel Rossi,daniel.rossi41@mail.example,United Kingdom,Standard  Room,2026-04-06,2026-04-09,2,435.00,confirmed,2026-03-31,Partner Platform
+EXT-000594,Daniel Petrovic,daniel.petrovic72@mail.example,France,Standard  Room,2025-11-05,2025-11-09,2,580.00,confirmed,2025-10-28,Partner Platform
+EXT-000440,Daniel Novak,daniel.novak7@mail.example,Switzerland,Standard  Room,2026-09-09,2026-09-13,1,580.00,confirmed,2026-09-01,Partner Platform
+EXT-000527,Laura Smith,laura.smith25@mail.example,Italy,Mansio Presidential Suite,2025-08-15,2025-08-18,2,1650.00,confirmed,2025-08-12,Partner Platform
+EXT-000543,Oliver Martin,oliver.martin3@mail.example,Germany,Mansio Presidential Suite,2026-06-03,2026-06-04,1,550.00,confirmed,2026-05-30,Partner Platform
+EXT-000504,Elena Yilmaz,elena.yilmaz74@mail.example,United States,Family Haven Suite,2026-08-10,2026-08-12,1,560.00,confirmed,2026-08-01,Partner Platform
+EXT-000409,Chloe Krasniqi,chloe.krasniqi1@mail.example,Italy,Deluxe Serenity Room,2025-07-23,2025-07-27,1,780.00,cancelled,2025-07-12,Partner Platform
+EXT-000096,Mehmet Brown,mehmet.brown9@mail.example,Italy,Standard  Room,2025-08-29,2025-09-02,2,580.00,confirmed,2025-07-02,Partner Platform
+EXT-000120,Marco Wagner,marco.wagner66@mail.example,Turkey,Standard  Room,2025-04-08,2025-04-13,1,725.00,confirmed,2025-03-08,Partner Platform
+EXT-000513,Oliver Kaya,oliver.kaya59@mail.example,Italy,Deluxe Serenity Room,2025-07-22,2025-07-25,2,585.00,confirmed,2025-07-13,Partner Platform
+EXT-000199,Mehmet Petrovic,mehmet.petrovic51@mail.example,Kosovo,Standard  Room,2026-09-14,2026-09-19,2,725.00,confirmed,2026-08-01,Partner Platform
+EXT-000228,Ivana Kaya,ivana.kaya82@mail.example,United Kingdom,Family Haven Suite,2025-05-11,2025-05-13,3,560.00,confirmed,2025-05-05,Partner Platform
+EXT-000512,Thomas Dubois,thomas.dubois47@mail.example,United Kingdom,Mansio Presidential Suite,2026-06-29,2026-07-01,2,1100.00,cancelled,2026-06-23,Partner Platform
+EXT-000463,Nikola Novak,nikola.novak76@mail.example,Italy,Deluxe Serenity Room,2026-08-11,2026-08-13,1,390.00,cancelled,2026-06-30,Partner Platform
+EXT-000408,Emma Petrovic,emma.petrovic9@mail.example,Albania,Family Haven Suite,2026-12-23,2026-12-28,4,1400.00,confirmed,2026-11-17,Partner Platform
+EXT-000448,Oliver Novak,oliver.novak84@mail.example,Germany,Standard  Room,2025-12-29,2026-01-02,1,580.00,confirmed,2025-11-26,Partner Platform
+EXT-000358,Ivana Kaya,ivana.kaya73@mail.example,United States,Mansio Presidential Suite,2025-07-30,2025-08-04,2,2750.00,confirmed,2025-07-02,Partner Platform
+EXT-000423,Chloe Brown,chloe.brown55@mail.example,United States,Deluxe Serenity Room,2025-11-20,2025-11-23,2,585.00,confirmed,2025-11-11,Partner Platform
+EXT-000131,Chloe Gashi,chloe.gashi24@mail.example,United States,Standard  Room,2026-05-10,2026-05-14,1,580.00,confirmed,2026-04-01,Partner Platform
+EXT-000230,Mehmet Smith,mehmet.smith39@mail.example,Italy,Family Haven Suite,2026-12-24,2026-12-23,2,840.00,confirmed,2026-09-19,Partner Platform
+EXT-000124,Mehmet Krasniqi,mehmet.krasniqi57@mail.example,Turkey,Mansio Presidential Suite,2026-08-19,2026-08-21,1,1100.00,cancelled,2026-07-03,Partner Platform
+EXT-000558,Ivana Hoffmann,ivana.hoffmann25@mail.example,Switzerland,Standard  Room,2026-07-17,2026-07-20,2,435.00,confirmed,2026-07-07,Partner Platform
+EXT-000582,Chloe Kaya,chloe.kaya30@mail.example,Kosovo,Mansio Presidential Suite,2026-04-06,2026-04-09,1,1650.00,confirmed,2026-03-14,Partner Platform
+EXT-000241,Sophie Garcia,sophie.garcia8@mail.example,United States,Standard  Room,2026-06-14,2026-06-21,2,1015.00,confirmed,2026-02-20,Partner Platform
+EXT-000060,Chloe Garcia,chloe.garcia49@mail.example,Turkey,Mansio Presidential Suite,2026-08-07,2026-08-08,2,550.00,confirmed,2026-07-20,Partner Platform
+EXT-000556,Arben Bianchi,arben.bianchi86@mail.example,Kosovo,Deluxe Serenity Room,2025-08-22,2025-08-24,1,390.00,confirmed,2025-08-01,Partner Platform
+EXT-000477,Arben Krasniqi,arben.krasniqi26@mail.example,Italy,Standard  Room,2026-12-11,2026-12-14,1,435.00,cancelled,2026-10-12,Partner Platform
+EXT-000293,Daniel Berisha,daniel.berisha49@mail.example,Turkey,Deluxe Serenity Room,2026-11-28,2026-12-01,1,585.00,confirmed,2026-11-12,Partner Platform
+EXT-000053,Oliver Bianchi,oliver.bianchi2@mail.example,Turkey,Mansio Presidential Suite,2025-01-02,2025-01-05,2,1650.00,cancelled,2024-09-26,Partner Platform
+EXT-000155,Laura Schmidt,laura.schmidt2@mail.example,Albania,Mansio Presidential Suite,2026-10-06,2026-10-09,1,1650.00,cancelled,2026-08-23,Partner Platform
+EXT-000016,James Kaya,james.kaya67@mail.example,Germany,Standard  Room,2025-11-16,2025-11-18,1,290.00,confirmed,2025-10-25,Partner Platform
+EXT-000081,Daniel Krasniqi,daniel.krasniqi16@mail.example,Turkey,Family Haven Suite,2026-03-03,2026-03-09,3,1680.00,confirmed,2025-12-28,Partner Platform
+EXT-000038,Daniel Dubois,daniel.dubois94@mail.example,Italy,Standard  Room,2026-06-03,2026-06-05,2,290.00,confirmed,2026-05-27,Partner Platform
+EXT-000376,Daniel Krasniqi,daniel.krasniqi43@mail.example,Germany,Family Haven Suite,2025-01-14,2025-01-15,2,280.00,confirmed,2024-10-30,Partner Platform
+EXT-000123,Daniel Hoffmann,daniel.hoffmann89@mail.example,Albania,Standard  Room,2026-07-13,2026-07-16,1,435.00,confirmed,2026-07-09,Partner Platform
+EXT-000180,Chloe Schmidt,chloe.schmidt37@mail.example,France,Family Haven Suite,2025-01-11,2025-01-15,1,1120.00,confirmed,2024-12-17,Partner Platform
+EXT-000460,Chloe Dubois,chloe.dubois79@mail.example,Italy,Standard  Room,2026-12-24,2026-12-28,2,580.00,confirmed,2026-09-03,Partner Platform
+EXT-000508,Besa Wagner,besa.wagner14@mail.example,Turkey,Standard  Room,2026-04-19,2026-04-23,2,580.00,confirmed,2026-03-23,Partner Platform
+EXT-000405,Elena Kaya,elena.kaya52@mail.example,Albania,Mansio Presidential Suite,2026-01-09,2026-01-11,2,1100.00,confirmed,2026-01-05,Partner Platform
+EXT-000117,Laura Petrovic,laura.petrovic42@mail.example,Albania,Mansio Presidential Suite,2025-12-11,2025-12-12,2,550.00,confirmed,2025-12-10,Partner Platform
+EXT-000332,Oliver Brown,oliver.brown20@mail.example,United States,Family Haven Suite,2025-05-04,2025-05-08,2,1120.00,confirmed,2025-04-17,Partner Platform
+EXT-000018,Anna Weber,anna.weber25@mail.example,Albania,Family Haven Suite,2025-08-21,2025-08-24,3,840.00,confirmed,2025-06-28,Partner Platform
+EXT-000561,Besa Brown,besa.brown88@mail.example,Italy,Standard  Room,2026-08-04,2026-08-06,1,290.00,confirmed,2026-06-08,Partner Platform
+EXT-000093,Oliver Gashi,oliver.gashi20@mail.example,United Kingdom,Family Haven Suite,2026-04-30,2026-05-02,2,560.00,confirmed,2026-04-25,Partner Platform
+EXT-000305,Elena Taylor,elena.taylor59@mail.example,Austria,Economy Room,2025-10-08,2025-10-11,2,585.00,confirmed,2025-08-13,Partner Platform
+EXT-000381,Sophie Krasniqi,sophie.krasniqi66@mail.example,Turkey,Deluxe Serenity Room,2026-07-03,2026-07-06,2,585.00,confirmed,2026-06-29,Partner Platform
+EXT-000268,Sophie Gashi,sophie.gashi47@mail.example,Austria,Mansio Presidential Suite,2025-06-10,2025-06-12,2,1100.00,cancelled,2025-04-20,Partner Platform
+EXT-000438,Anna Krasniqi,anna.krasniqi73@mail.example,United States,FAMILY HAVEN SUITE,2026-07-29,2026-07-31,1,560.00, confirmed ,2026-05-17,Partner Platform
+EXT-000151,Arben Schmidt,arben.schmidt16@mail.example,Austria,Deluxe Serenity Room,2025-11-23,2025-11-27,2,780.00,confirmed,2025-10-30,Partner Platform
+EXT-000401,Nikola Hoxha,nikola.hoxha67@mail.example,Kosovo,Standard  Room,2026-08-21,2026-08-23,1,290.00,confirmed,2026-07-13,Partner Platform
+EXT-000530,Laura Rossi,laura.rossi1@mail.example,Turkey,deluxe serenity room,2025-07-22,2025-07-23,2,195.00,CANCELLED,2025-07-12,Partner Platform
+EXT-000371,Maria Krasniqi,,United Kingdom,Family Haven Suite,2026-11-19,2026-11-21,1,560.00,confirmed,2026-10-25,Partner Platform
+EXT-000532,Daniel Taylor,daniel.taylor50@mail.example,Austria,Standard  Room,2026-12-15,2026-12-16,2,145.00,confirmed,2026-11-30,Partner Platform
+EXT-000246,Thomas Gashi,thomas.gashi51@mail.example,Kosovo,Family Haven Suite,2026-05-31,2026-06-04,2,1120.00,confirmed,2026-05-28,Partner Platform
+EXT-000443,Elena Krasniqi,elena.krasniqi32@mail.example,United Kingdom,Standard  Room,2025-05-26,2025-05-28,1,290.00,confirmed,2025-05-12,Partner Platform
+EXT-000069,Elena Petrovic,elena.petrovic60@mail.example,United Kingdom,Family Haven Suite,2026-06-01,2026-06-04,3,840.00,confirmed,2026-04-12,Partner Platform
+EXT-000550,Thomas Brown,thomas.brown88@mail.example,Austria,Family Haven Suite,2026-10-29,2026-11-02,1,1120.00,confirmed,2026-10-07,Partner Platform
+EXT-000437,James Gashi,james.gashi70@mail.example,Kosovo,Standard  Room,2026-03-03,2026-03-05,1,290.00,confirmed,2026-01-16,Partner Platform
+EXT-000338,Laura Yilmaz,laura.yilmaz54@mail.example,Kosovo,deluxe serenity room,2026-02-06,2026-02-10,2,780.00,Confirmed,2026-01-25,Partner Platform
+EXT-000133,Emma Gashi,emma.gashi59@mail.example,United Kingdom,Standard  Room,2026-06-09,2026-06-14,1,725.00,confirmed,2026-05-26,Partner Platform
+EXT-000055,Nikola Dubois,nikola.dubois55@mail.example,Germany,Deluxe Serenity Room,2025-06-02,2025-06-04,2,390.00,confirmed,2025-05-26,Partner Platform
+EXT-000432,Anna Weber,anna.weber9@mail.example,France,Family Haven Suite,2025-03-07,2025-03-10,1,840.00,cancelled,2025-02-26,Partner Platform
+EXT-000506,James Garcia,james.garcia32@mail.example,United States,Standard  Room,2026-01-07,2026-01-09,1,290.00,confirmed,2025-12-29,Partner Platform
+EXT-000008,Mehmet Petrovic,mehmet.petrovic45@mail.example,Germany,Mansio Presidential Suite,2026-10-25,2026-10-29,2,2200.00,confirmed,2026-09-11,Partner Platform
+EXT-000276,Daniel Brown,daniel.brown58@mail.example,United Kingdom,Mansio Presidential Suite,2025-10-17,2025-10-18,1,550.00,confirmed,2025-10-04,Partner Platform
+EXT-000583,Oliver Dubois,oliver.dubois82@mail.example,Switzerland,Standard  Room,2025-07-15,2025-07-18,2,435.00,cancelled,2025-06-29,Partner Platform
+EXT-000152,Arben Smith,arben.smith14@mail.example,Switzerland,Standard  Room,2025-03-10,2025-03-13,2,435.00,confirmed,2025-02-16,Partner Platform
+EXT-000529,Maria Brown,maria.brown71@mail.example,Switzerland,Family Haven Suite,2026-10-26,2026-10-28,1,560.00,cancelled,2026-09-15,Partner Platform
+EXT-000533,Nikola Hoffmann,nikola.hoffmann68@mail.example,France,Family Haven Suite,2025-11-16,2025-11-20,3,1120.00,confirmed,2025-10-08,Partner Platform
+EXT-000564,Chloe Garcia,chloe.garcia2@mail.example,United States,Standard  Room,2025-09-01,2025-09-05,1,580.00,confirmed,2025-08-30,Partner Platform
+EXT-000121,Marco Bianchi,marco.bianchi63@mail.example,Kosovo,Mansio Presidential Suite,2025-08-08,2025-08-07,1,1100.00,confirmed,2025-05-03,Partner Platform
+EXT-000110,Laura Schmidt,laura.schmidt56@mail.example,Kosovo,Family Haven Suite,2026-10-22,2026-10-25,3,840.00,confirmed,2026-10-12,Partner Platform
+EXT-000452,Oliver Weber,oliver.weber95@mail.example,Italy,Mansio Presidential Suite,2025-12-07,2025-12-10,1,1650.00,confirmed,2025-12-05,Partner Platform
+EXT-000216,Laura Krasniqi,laura.krasniqi57@mail.example,France,Deluxe Serenity Room,2025-09-05,2025-09-06,1,195.00,cancelled,2025-07-04,Partner Platform
+EXT-000122,Maria Novak,maria.novak27@mail.example,Turkey,Mansio Presidential Suite,2025-12-31,2026-01-06,2,3300.00,cancelled,2025-10-16,Partner Platform
+EXT-000343,Ivana Wagner,ivana.wagner53@mail.example,Switzerland,Family Haven Suite,2025-11-19,2025-11-21,3,560.00,confirmed,2025-10-13,Partner Platform
+EXT-000214,Oliver Krasniqi,oliver.krasniqi50@mail.example,United States,Standard  Room,2025-07-11,2025-07-17,2,870.00,confirmed,2025-06-26,Partner Platform
+EXT-000353,Nikola Kaya,nikola.kaya81@mail.example,Turkey,Deluxe Serenity Room,2025-08-17,2025-08-18,1,195.00,cancelled,2025-07-29,Partner Platform
+EXT-000044,Anna Hoxha,anna.hoxha89@mail.example,United Kingdom,FAMILY HAVEN SUITE,2026-06-21,2026-06-25,1,1120.00,Confirmed,2026-04-27,Partner Platform
+EXT-000172,Maria Berisha,maria.berisha18@mail.example,France,Family Haven Suite,2025-02-06,2025-02-11,1,1400.00,confirmed,2024-11-28,Partner Platform
+EXT-000482,Anna Yilmaz,anna.yilmaz12@mail.example,France,Family Haven Suite,2026-03-09,2026-03-15,4,1680.00,confirmed,2025-12-20,Partner Platform
+EXT-000475,Daniel Hoxha,daniel.hoxha71@mail.example,Switzerland,Family Haven Suite,2026-09-12,2026-09-14,2,560.00,cancelled,2026-09-10,Partner Platform
+EXT-000569,Anna Novak,anna.novak94@mail.example,Albania,Family Haven Suite,2026-08-04,2026-08-10,2,1680.00,confirmed,2026-07-14,Partner Platform
+EXT-000147,James Taylor,james.taylor76@mail.example,Switzerland,Mansio Presidential Suite,2025-07-28,2025-08-02,1,2750.00,confirmed,2025-07-15,Partner Platform
+EXT-000212,Mehmet Petrovic,mehmet.petrovic64@mail.example,Switzerland,Family Haven Suite,2026-08-25,2026-08-27,2,560.00,confirmed,2026-08-07,Partner Platform
+EXT-000309,Markus Yilmaz,markus.yilmaz91@mail.example,Kosovo,Penthouse,2025-05-17,2025-05-22,2,1400.00,confirmed,2025-03-06,Partner Platform
+EXT-000418,Maria Petrovic,maria.petrovic20@mail.example,Italy,Standard  Room,2025-11-10,2025-11-14,1,580.00,confirmed,2025-11-09,Partner Platform
+EXT-000217,Oliver Hoxha,oliver.hoxha65@mail.example,United Kingdom,Family Haven Suite,2026-01-12,2026-01-16,2,1120.00,confirmed,2026-01-04,Partner Platform
+EXT-000496,Besa Brown,besa.brown16@mail.example,France,Mansio Presidential Suite,2026-05-31,2026-06-03,2,1650.00,confirmed,2026-05-30,Partner Platform
+EXT-000490,Ayse Hoxha,ayse.hoxha76@mail.example,France,Standard  Room,2025-09-17,2025-09-21,1,580.00,confirmed,2025-07-22,Partner Platform
+EXT-000589,Marco Schmidt,marco.schmidt28@mail.example,United Kingdom,Standard  Room,2026-07-31,2026-08-04,2,580.00,confirmed,2026-07-17,Partner Platform
+EXT-000036,Nikola Brown,nikola.brown33@mail.example,Germany,Mansio Presidential Suite,2026-06-28,2026-06-30,1,1100.00,confirmed,2026-06-17,Partner Platform
+EXT-000186,Sophie Krasniqi,sophie.krasniqi19@mail.example,Albania,MANSIO PRESIDENTIAL SUITE,2025-04-23,2025-04-26,2,1650.00, confirmed ,2025-03-23,Partner Platform
+EXT-000429,Thomas Yilmaz,thomas.yilmaz97@mail.example,Albania,Mansio Presidential Suite,2026-09-25,2026-09-28,1,1650.00,confirmed,2026-09-25,Partner Platform
+EXT-000049,Nikola Petrovic,nikola.petrovic16@mail.example,Kosovo,Deluxe Serenity Room,2026-12-10,2026-12-13,1,585.00,confirmed,2026-11-19,Partner Platform
+EXT-000127,Markus Petrovic,markus.petrovic82@mail.example,Switzerland,Deluxe Serenity Room,2025-07-20,2025-07-27,2,1365.00,confirmed,2025-07-01,Partner Platform
+EXT-000234,Chloe Wagner,chloe.wagner2@mail.example,United States,Standard  Room,2026-08-01,2026-08-05,1,580.00,confirmed,2026-07-25,Partner Platform
+EXT-000321,Thomas Rossi,thomas.rossi32@mail.example,Albania,Family Haven Suite,2026-10-02,2026-10-04,1,560.00,confirmed,2026-08-25,Partner Platform
+EXT-000237,Oliver Schmidt,oliver.schmidt64@mail.example,Italy,Deluxe Serenity Room,2025-02-12,2025-02-17,2,975.00,confirmed,2024-11-03,Partner Platform
+EXT-000337,Lukas Dubois,lukas.dubois35@mail.example,Italy,Standard  Room,2025-06-05,2025-06-10,1,725.00,cancelled,2025-05-13,Partner Platform
+EXT-000095,Emma Hoffmann,emma.hoffmann1@mail.example,Albania,Mansio Presidential Suite,2026-08-20,2026-08-23,2,1650.00,confirmed,2026-07-27,Partner Platform
+EXT-000017,Emma Yilmaz,emma.yilmaz43@mail.example,United Kingdom,Mansio Presidential Suite,25/09/2025,2025-10-01,1,3300.00,confirmed,2025-08-30,Partner Platform
+EXT-000141,Elena Wagner,elena.wagner95@mail.example,France,Family Haven Suite,2026-07-16,2026-07-21,1,1400.00,confirmed,2026-06-05,Partner Platform
+EXT-000221,Daniel Petrovic,daniel.petrovic37@mail.example,United States,Mansio Presidential Suite,2025-07-17,2025-07-19,2,1100.00,confirmed,2025-07-13,Partner Platform
+EXT-000531,Chloe Bianchi,chloe.bianchi15@mail.example,United States,Family Haven Suite,2026-01-16,2026-01-22,1,1680.00,confirmed,2025-11-28,Partner Platform
+EXT-000188,Emma Yilmaz,emma.yilmaz2@mail.example,United States,Standard  Room,2026-07-29,2026-08-01,1,435.00,confirmed,2026-05-19,Partner Platform
+EXT-000501,Sophie Brown,sophie.brown8@mail.example,United Kingdom,Mansio Presidential Suite,2026-03-26,2026-03-28,2,1100.00,confirmed,2026-02-11,Partner Platform
+EXT-000548,Daniel Novak,daniel.novak79@mail.example,United Kingdom,Standard  Room,2026-06-10,2026-06-17,1,1015.00,cancelled,2026-03-02,Partner Platform
+EXT-000524,Daniel Martin,daniel.martin34@mail.example,Turkey,Family Haven Suite,2025-08-03,2025-08-05,3,560.00,confirmed,2025-07-05,Partner Platform
+EXT-000101,Thomas Kaya,thomas.kaya51@mail.example,United States,MANSIO PRESIDENTIAL SUITE,2026-04-09,2026-04-13,2,2200.00, confirmed ,2025-10-18,Partner Platform
+EXT-000584,James Hoffmann,james.hoffmann76@mail.example,France,Family Haven Suite,2025-11-12,2025-11-14,2,560.00,confirmed,2025-09-11,Partner Platform
+EXT-000373,Besa Taylor,besa.taylor53@mail.example,Albania,Deluxe Serenity Room,2025-03-18,2025-03-22,1,780.00,confirmed,2025-02-21,Partner Platform
+EXT-000471,James Garcia,james.garcia61@mail.example,France,Mansio Presidential Suite,2025-06-14,2025-06-16,2,1100.00,confirmed,2025-03-29,Partner Platform
+EXT-000119,Anna Gashi,anna.gashi7@mail.example,Germany,Deluxe Serenity Room,2026-08-12,2026-08-14,2,390.00,confirmed,2026-08-05,Partner Platform
+EXT-000245,Nikola Hoxha,nikola.hoxha87@mail.example,Switzerland,Standard  Room,2025-08-20,2025-08-24,2,580.00,confirmed,2025-07-22,Partner Platform
+EXT-000088,Marco Garcia,marco.garcia37@mail.example,Turkey,Deluxe Serenity Room,2025-06-08,2025-06-09,2,195.00,confirmed,2025-04-28,Partner Platform
+EXT-000273,Thomas Weber,thomas.weber52@mail.example,United States,Standard  Room,2025-08-06,2025-08-12,1,870.00,confirmed,2025-08-04,Partner Platform
+EXT-000285,Laura Berisha,laura.berisha26@mail.example,Switzerland,Standard  Room,2026-10-13,2026-10-17,1,580.00,confirmed,2026-08-29,Partner Platform
+EXT-000431,Ayse Hoffmann,ayse.hoffmann28@mail.example,United States,MANSIO PRESIDENTIAL SUITE,2026-07-15,2026-07-22,2,3850.00,Confirmed,2026-05-23,Partner Platform
+EXT-000516,Besa Bianchi,besa.bianchi87@mail.example,United Kingdom,Mansio Presidential Suite,2026-07-18,2026-07-22,1,2200.00,confirmed,2026-07-13,Partner Platform
+EXT-000135,Emma Hoxha,emma.hoxha95@mail.example,Austria,Deluxe Serenity Room,2025-03-18,2025-03-21,1,585.00,confirmed,2025-03-08,Partner Platform
+EXT-000414,Mehmet Hoffmann,mehmet.hoffmann12@mail.example,France,Mansio Presidential Suite,2025-04-07,2025-04-09,2,1100.00,confirmed,2025-02-12,Partner Platform
+EXT-000525,Elena Dubois,elena.dubois39@mail.example,Turkey,Deluxe Serenity Room,2026-05-09,2026-05-13,1,780.00,cancelled,2026-04-19,Partner Platform
+EXT-000149,Besa Rossi,besa.rossi59@mail.example,Italy,Standard  Room,2026-09-24,2026-09-28,1,580.00,confirmed,2026-09-16,Partner Platform
