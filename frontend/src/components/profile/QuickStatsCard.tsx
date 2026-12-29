@@ -1,4 +1,4 @@
-import { Clock, Globe, BedDouble } from 'lucide-react'
+import { Clock, BedDouble } from 'lucide-react'
 
 interface QuickStatsCardProps {
   memberSince: string

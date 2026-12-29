@@ -1,5 +1,5 @@
 import { Prisma } from "../generated/prisma/client";
-import { Request } from "express";
+import type { Request } from "express";
 
 export type AuthUser = Prisma.UserGetPayload<{
   include: {

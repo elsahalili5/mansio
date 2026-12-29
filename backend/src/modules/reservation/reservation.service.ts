@@ -1,5 +1,5 @@
 import { prisma } from "@lib/prisma.ts";
-import {
+import type {
   AvailabilityQuery,
   CreatePaymentIntentInput,
   CreateReservationInput,

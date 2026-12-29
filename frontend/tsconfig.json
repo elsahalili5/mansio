@@ -8,7 +8,11 @@
     "baseUrl": ".",
     "paths": {
       "#/*": ["./src/*"],
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@generated/*": ["../backend/src/generated/*"],
+      "@lib/*": ["../backend/src/lib/*"],
+      "@modules/*": ["../backend/src/modules/*"],
+      "@shared/*": ["../backend/src/shared/*"]
     },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client"],

@@ -1,6 +1,6 @@
 import { prisma } from "@lib/prisma.ts";
 import { HttpError } from "@lib/http-error.ts";
-import { CreatePaymentTxParams } from "./payment.types.ts";
+import type { CreatePaymentTxParams } from "./payment.types.ts";
 import { PaymentStatus } from "@generated/prisma/enums.ts";
 
 const ERRORS = {

@@ -1,5 +1,5 @@
 import { prisma } from "@lib/prisma.ts";
-import { CreateInvoiceTxParams } from "./invoice.types.ts";
+import type { CreateInvoiceTxParams } from "./invoice.types.ts";
 import { InvoiceStatus } from "@generated/prisma/enums.ts";
 
 const ERRORS = {

@@ -5,7 +5,7 @@ import {
   refreshTokenSchema,
   logoutSchema,
 } from "./auth.schema";
-import { AuthUser } from "@lib/types.ts";
+import type { AuthUser } from "@lib/types.ts";
 import type { Prisma } from "@generated/prisma/client.ts";
 
 export type RegisterUserInput = z.infer<typeof userRegisterSchema>;

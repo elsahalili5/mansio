@@ -8,7 +8,6 @@ import { updateGuestSchema } from '@mansio/shared/guest'
 import { formatDate } from '#/lib/dates'
 import { useUpdateGuest } from '#/modules/guest/hooks/use-guests'
 import { useAuth } from '#/modules/auth/hooks/use-auth'
-import { getFieldError } from '#/lib/error-message'
 
 const inputClass =
   'w-full bg-white border border-mansio-linen/60 rounded-sm px-4 py-3 text-sm text-mansio-espresso placeholder-mansio-linen focus:outline-none focus:border-mansio-gold transition-colors'

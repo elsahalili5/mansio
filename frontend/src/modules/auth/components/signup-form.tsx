@@ -1,7 +1,6 @@
-import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { UserPlus } from 'lucide-react'
-import { userRegisterSchema, type RegisterUserInput } from '@mansio/shared/auth'
+import type { RegisterUserInput } from '@mansio/shared/auth'
 import { useRegister } from '../hooks/use-register'
 import { Input } from '#/components/Input'
 import { useRegisterForm } from '../hooks/use-register-from'
