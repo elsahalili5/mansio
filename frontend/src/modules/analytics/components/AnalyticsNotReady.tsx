@@ -4,7 +4,7 @@ export function AnalyticsNotReady() {
   return (
     <DashboardCard className="p-8 text-center">
       <h2 className="font-serif text-base text-mansio-ink mb-2">
-        No analytics yet
+        No results yet
       </h2>
       <p className="text-sm text-mansio-mocha mb-4">
         Run the ETL and then the Spark job from the project folder:
