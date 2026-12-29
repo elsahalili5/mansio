@@ -1,7 +1,8 @@
-"""Payments and rooms: extracted from `mansio`, validated and loaded into `mansio_dw`.
+"""Payments, service orders and rooms: extracted from `mansio`, validated and loaded into `mansio_dw`.
 
-  fact_payments  one row per payment, with the reservation it belongs to
-  dim_rooms      one row per room, with its type and guest capacity
+  fact_payments        one row per payment, with the reservation it belongs to
+  fact_service_orders  one row per ordered hotel service
+  dim_rooms            one row per room, with its type and guest capacity
 """
 import json
 from collections.abc import Callable
@@ -14,6 +15,7 @@ from common import source_engine, warehouse_engine
 
 PAYMENT_STATUSES = ["COMPLETED", "REFUNDED"]
 PAYMENT_METHODS = ["CASH", "CARD"]
+ORDER_STATUSES = ["PENDING", "IN_PROGRESS", "DELIVERED", "CANCELLED"]
 ROOM_STATUSES = ["AVAILABLE", "OCCUPIED", "DIRTY", "CLEANING"]
 
 
@@ -44,6 +46,18 @@ def clean_payments(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     })
 
 
+def clean_service_orders(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    df = raw.copy()
+    df["unit_price"] = pd.to_numeric(df["unit_price"], errors="coerce").astype(float)
+    df["total"] = (df["quantity"] * df["unit_price"]).round(2)
+    return split_rejected(df, "service_orders", "order_id", {
+        "bad_quantity": df["quantity"] < 1,
+        "bad_price": df["unit_price"].isna() | (df["unit_price"] < 0),
+        "missing_order_date": df["ordered_at"].isna(),
+        "unknown_status": ~df["status"].isin(ORDER_STATUSES),
+    })
+
+
 def clean_rooms(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     return split_rejected(raw.copy(), "rooms", "room_id", {
         "bad_capacity": raw["max_occupancy"] < 1,
@@ -71,6 +85,19 @@ OPERATIONS = [
         """,
         types={"payment_id": Integer(), "reservation_key": String(32), "amount": Numeric(10, 2),
                "method": String(8), "status": String(16), "paid_at": DateTime()},
+    ),
+    Operation(
+        name="service_orders", table="fact_service_orders", primary_key="order_id", clean=clean_service_orders,
+        sql="""
+        SELECT o.id AS order_id, CONCAT('mansio-', o.reservation_id) AS reservation_key,
+               s.name AS service, c.name AS category, o.quantity, o.unit_price, o.status, o.ordered_at
+        FROM ServiceOrders o
+        JOIN ExtraService s ON s.id = o.service_id
+        JOIN ServiceCategory c ON c.id = s.category_id
+        """,
+        types={"order_id": Integer(), "reservation_key": String(32), "service": String(191), "category": String(191),
+               "quantity": Integer(), "unit_price": Numeric(10, 2), "status": String(16), "ordered_at": DateTime(),
+               "total": Numeric(12, 2)},
     ),
     Operation(
         name="rooms", table="dim_rooms", primary_key="room_id", clean=clean_rooms,

@@ -1,20 +1,23 @@
 """Mansio Spark job: reads the warehouse filled by the ETL and writes the analytics back to it.
 
-INPUT   mansio_dw: fact_reservations, fact_payments, dim_rooms
-OUTPUT  mansio_dw: spark_monthly_metrics, spark_room_type_occupancy, spark_peak_weeks (replaced on every run)
+INPUT   mansio_dw: fact_reservations, fact_payments, fact_service_orders, dim_rooms
+OUTPUT  mansio_dw, replaced on every run:
+          metrics.py: spark_monthly_metrics, spark_room_type_occupancy, spark_peak_weeks
+          mining.py:  spark_guest_groups, spark_service_pairs, spark_service_demand, spark_booking_patterns
         mansio_dw: spark_runs (one row added per run)
 
 Run:    docker compose run --rm spark      (after the ETL)
 """
 import os
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from urllib.parse import unquote, urlsplit
 
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from metrics import monthly_metrics, peak_weeks, room_type_occupancy
+from mining import booking_patterns, guest_groups, service_demand, service_pairs
 
 WAREHOUSE_DB = "mansio_dw"
 MYSQL_JAR = "/opt/jars/mysql-connector-j.jar"
@@ -65,11 +68,16 @@ def main() -> None:
     )
     payments = read("fact_payments").cache()
     rooms = read("dim_rooms").cache()
+    orders = read("fact_service_orders").cache()
 
     results = {
         "spark_monthly_metrics": monthly_metrics(reservations, payments, rooms),
         "spark_room_type_occupancy": room_type_occupancy(reservations, rooms),
         "spark_peak_weeks": peak_weeks(reservations),
+        "spark_guest_groups": guest_groups(reservations, orders),
+        "spark_service_pairs": service_pairs(orders),
+        "spark_service_demand": service_demand(reservations, orders),
+        "spark_booking_patterns": booking_patterns(reservations, date.today()),
     }
     for table, df in results.items():
         df.cache()

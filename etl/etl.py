@@ -1,13 +1,14 @@
 """Mansio ETL: Extract -> Validate/Transform -> Load.
 
 SOURCES
-  1. MySQL database `mansio` (the application database): reservations, invoices, services,
-     payments, rooms.
+  1. MySQL database `mansio` (the application database): reservations, invoices, payments,
+     service orders, rooms.
   2. CSV file etl/data/external_bookings.csv (export of an external booking platform).
 TARGET
   MySQL database `mansio_dw` (analytical database), rebuilt on every run:
     fact_reservations  one clean row per reservation, from both sources
     fact_payments      one clean row per payment (see operations.py)
+    fact_service_orders  one clean row per ordered service (see operations.py)
     dim_rooms          one row per room, with type and capacity (see operations.py)
     monthly_summary    bookings, nights, occupancy, revenue, cancellations per month and source
     etl_rejected_rows  every rejected row with the reason
@@ -45,7 +46,7 @@ def norm(value: object) -> str:
 # --------------------------------------------------------------------------- EXTRACT
 def extract_mansio() -> tuple[pd.DataFrame, int, pd.DataFrame]:
     sql = """
-    SELECT r.id AS source_id, r.status, r.check_in_date AS check_in, r.check_out_date AS check_out,
+    SELECT r.id AS source_id, r.guest_id, r.status, r.check_in_date AS check_in, r.check_out_date AS check_out,
            r.adults, r.children, r.created_at AS booked_at, g.country AS guest_country,
            rt.name AS room_type, rt.max_occupancy, mp.name AS meal_plan,
            i.total AS booked_value,
@@ -150,6 +151,7 @@ def clean_csv(raw: pd.DataFrame, room_types: pd.DataFrame) -> tuple[pd.DataFrame
     df["adults"] = df["guests"]
     df["children"] = 0
     df["meal_plan"] = None
+    df["guest_id"] = None  # partner guests have no account in the app
     for col in ["room_revenue", "meal_revenue", "services_revenue", "discount"]:
         df[col] = 0.0
     df["room_revenue"] = df["booked_value"]
@@ -209,13 +211,13 @@ def monthly_summary(fact: pd.DataFrame, rooms: int) -> pd.DataFrame:
 
 # --------------------------------------------------------------------------- LOAD
 FACT_COLUMNS = [
-    "reservation_key", "source", "source_ref", "status", "guest_country", "room_type", "meal_plan",
+    "reservation_key", "source", "source_ref", "guest_id", "status", "guest_country", "room_type", "meal_plan",
     "check_in", "check_out", "nights", "guests", "children", "booked_at", "lead_days",
     "booked_value", "room_revenue", "meal_revenue", "services_revenue", "discount", "revenue",
     "checkin_year", "checkin_month", "checkin_dow", "is_weekend_checkin", "season", "is_cancelled",
 ]
 FACT_TYPES = {
-    "reservation_key": String(32), "source": String(16), "source_ref": String(32), "status": String(16),
+    "reservation_key": String(32), "source": String(16), "source_ref": String(32), "guest_id": Integer(), "status": String(16),
     "guest_country": String(40), "room_type": String(60), "meal_plan": String(40),
     "check_in": Date(), "check_out": Date(), "nights": Integer(), "guests": Integer(), "children": Integer(),
     "booked_at": DateTime(), "lead_days": Integer(),
@@ -283,7 +285,7 @@ def main() -> None:
         rejected_parts.append(rej)
         runs.append({"run_at": run_time, "source": operation.name, "rows_read": len(raw), "rows_rejected": len(rej),
                      "rows_repaired": 0, "rows_loaded": len(accepted)})
-        print(f"VALIDATE  {operation.name:<8} read {len(raw):>6} | rejected {len(rej):>4} | accepted {len(accepted):>6}")
+        print(f"VALIDATE  {operation.name:<14} read {len(raw):>6} | rejected {len(rej):>4} | accepted {len(accepted):>6}")
 
     fact = pd.concat(parts, ignore_index=True)
     rejected = pd.concat(rejected_parts, ignore_index=True)

@@ -2,21 +2,8 @@ from datetime import date, datetime
 from decimal import Decimal
 
 import pytest
-from pyspark.sql import SparkSession
 
 from metrics import monthly_metrics, peak_weeks, room_type_occupancy
-
-
-@pytest.fixture(scope="module")
-def spark():
-    session = (
-        SparkSession.builder.master("local[2]")
-        .config("spark.sql.session.timeZone", "UTC")
-        .config("spark.sql.shuffle.partitions", "2")
-        .getOrCreate()
-    )
-    yield session
-    session.stop()
 
 
 @pytest.fixture(scope="module")
