@@ -1,16 +1,19 @@
 """Mansio ETL: Extract -> Validate/Transform -> Load.
 
 SOURCES
-  1. MySQL database `mansio` (the application database): reservations, invoices, services.
+  1. MySQL database `mansio` (the application database): reservations, invoices, services,
+     payments, rooms.
   2. CSV file etl/data/external_bookings.csv (export of an external booking platform).
 TARGET
   MySQL database `mansio_dw` (analytical database), rebuilt on every run:
     fact_reservations  one clean row per reservation, from both sources
+    fact_payments      one clean row per payment (see operations.py)
+    dim_rooms          one row per room, with type and capacity (see operations.py)
     monthly_summary    bookings, nights, occupancy, revenue, cancellations per month and source
     etl_rejected_rows  every rejected row with the reason
     etl_runs           what each run read, rejected, repaired and loaded
 
-Run:  etl/.venv/Scripts/python etl/etl.py
+Run:  docker compose run --rm etl      (or: etl/.venv/Scripts/python etl/etl.py)
 """
 import json
 import time
@@ -20,6 +23,7 @@ import pandas as pd
 from sqlalchemy import Date, DateTime, Integer, Numeric, String, text
 
 from common import DATA_DIR, OUTPUT_DIR, WAREHOUSE_DB, server_engine, source_engine, warehouse_engine
+from operations import OPERATIONS, extract_operation, load_operation
 
 CSV_FILE = DATA_DIR / "external_bookings.csv"
 MAX_NIGHTS = 60
@@ -271,6 +275,16 @@ def main() -> None:
             for code, count in reason[bad].value_counts().items():
                 print(f"            - {code:<36}{count:>4}")
 
+    operations = []
+    for operation in OPERATIONS:
+        raw = extract_operation(operation)
+        accepted, rej = operation.clean(raw)
+        operations.append((operation, accepted))
+        rejected_parts.append(rej)
+        runs.append({"run_at": run_time, "source": operation.name, "rows_read": len(raw), "rows_rejected": len(rej),
+                     "rows_repaired": 0, "rows_loaded": len(accepted)})
+        print(f"VALIDATE  {operation.name:<8} read {len(raw):>6} | rejected {len(rej):>4} | accepted {len(accepted):>6}")
+
     fact = pd.concat(parts, ignore_index=True)
     rejected = pd.concat(rejected_parts, ignore_index=True)
     summary = monthly_summary(fact, rooms)
@@ -278,6 +292,9 @@ def main() -> None:
 
     # 3. Load
     load(fact, summary, rejected, runs_df)
+    for operation, accepted in operations:
+        load_operation(operation, accepted)
+        print(f"LOAD      {WAREHOUSE_DB}.{operation.table}: {len(accepted)} rows")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     rejected.to_csv(OUTPUT_DIR / "rejected_rows.csv", index=False, encoding="utf-8")
     print(f"LOAD      {WAREHOUSE_DB}.fact_reservations: {len(fact)} rows | monthly_summary: {len(summary)} rows "

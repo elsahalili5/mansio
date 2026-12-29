@@ -16,5 +16,28 @@ services:
       timeout: 5s
       retries: 20
 
+  # Data jobs: run on demand, not started by `docker compose up`.
+  etl:
+    build: ./etl
+    image: mansio-etl
+    profiles: [data]
+    environment:
+      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-secret}@db:3306/mansio
+    volumes:
+      - ./etl/output:/app/output
+    depends_on:
+      db:
+        condition: service_healthy
+
+  spark:
+    build: ./spark
+    image: mansio-spark
+    profiles: [data]
+    environment:
+      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-secret}@db:3306/mansio
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   mansio-db-data:

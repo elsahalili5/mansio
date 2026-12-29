@@ -1,8 +1,9 @@
 """Shared helpers for the ETL scripts: database connection settings.
 
-The connection string is read from backend/.env (DATABASE_URL), so no password
-is stored in this folder.
+The connection string comes from the DATABASE_URL variable (set by docker compose) or,
+without it, from backend/.env, so no password is stored in this folder.
 """
+import os
 import re
 from pathlib import Path
 
@@ -19,11 +20,14 @@ WAREHOUSE_DB = "mansio_dw"
 
 
 def _read_database_url() -> URL:
-    text = ENV_FILE.read_text(encoding="utf-8")
-    match = re.search(r'^DATABASE_URL\s*=\s*"?([^"\r\n]+)"?', text, re.MULTILINE)
-    if not match:
-        raise RuntimeError(f"DATABASE_URL not found in {ENV_FILE}")
-    url = make_url(match.group(1).strip())
+    raw = os.environ.get("DATABASE_URL")
+    if not raw:
+        text = ENV_FILE.read_text(encoding="utf-8")
+        match = re.search(r'^DATABASE_URL\s*=\s*"?([^"\r\n]+)"?', text, re.MULTILINE)
+        if not match:
+            raise RuntimeError(f"DATABASE_URL not found in {ENV_FILE}")
+        raw = match.group(1)
+    url = make_url(raw.strip())
     return url.set(drivername="mysql+pymysql", query={})
 
 
