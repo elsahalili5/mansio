@@ -8,7 +8,7 @@ Full-stack app: React + Tailwind frontend, Node (Express) + Prisma backend.
 - `backend/`: Express 5, Prisma 7 (MariaDB/MySQL)
 - `shared/`: types shared by frontend and backend (`@mansio/shared`)
 - `etl/`: cleans the app data and a partner CSV, and loads them into the `mansio_dw` database (Python, pandas)
-- `spark/`: calculates revenue, occupancy and busiest weeks from `mansio_dw`, and finds guest groups and booking patterns (PySpark)
+- `spark/`: calculates revenue, occupancy and busiest weeks from `mansio_dw`, finds guest groups and booking patterns, and predicts cancellations (PySpark)
 
 ## Setup
 

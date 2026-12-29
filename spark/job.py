@@ -4,6 +4,7 @@ INPUT   mansio_dw: fact_reservations, fact_payments, fact_service_orders, dim_ro
 OUTPUT  mansio_dw, replaced on every run:
           metrics.py: spark_monthly_metrics, spark_room_type_occupancy, spark_peak_weeks
           mining.py:  spark_guest_groups, spark_service_pairs, spark_service_demand, spark_booking_patterns
+          model.py:   spark_model_report, spark_model_risk_levels, spark_model_factors, spark_cancellation_risk
         mansio_dw: spark_runs (one row added per run)
 
 Run:    docker compose run --rm spark      (after the ETL)
@@ -18,6 +19,7 @@ from pyspark.sql import functions as F
 
 from metrics import monthly_metrics, peak_weeks, room_type_occupancy
 from mining import booking_patterns, guest_groups, service_demand, service_pairs
+from model import cancellation_model
 
 WAREHOUSE_DB = "mansio_dw"
 MYSQL_JAR = "/opt/jars/mysql-connector-j.jar"
@@ -70,6 +72,7 @@ def main() -> None:
     rooms = read("dim_rooms").cache()
     orders = read("fact_service_orders").cache()
 
+    today = date.today()
     results = {
         "spark_monthly_metrics": monthly_metrics(reservations, payments, rooms),
         "spark_room_type_occupancy": room_type_occupancy(reservations, rooms),
@@ -77,8 +80,13 @@ def main() -> None:
         "spark_guest_groups": guest_groups(reservations, orders),
         "spark_service_pairs": service_pairs(orders),
         "spark_service_demand": service_demand(reservations, orders),
-        "spark_booking_patterns": booking_patterns(reservations, date.today()),
+        "spark_booking_patterns": booking_patterns(reservations, today),
     }
+    model_results = cancellation_model(reservations, today)
+    if model_results is None:
+        print("MODEL     skipped: too few past cancellations to learn from")
+    else:
+        results |= model_results
     for table, df in results.items():
         df.cache()
         write(df, table)
