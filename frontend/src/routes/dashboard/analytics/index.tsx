@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { requireRole } from '#/lib/route-guard'
 import { Select } from '#/components/Select'
 import { AnalyticsNotReady } from '#/modules/analytics/components/AnalyticsNotReady'
+import { CancellationModel } from '#/modules/analytics/components/CancellationModel'
 import { GuestInsights } from '#/modules/analytics/components/GuestInsights'
 import { YearAnalytics } from '#/modules/analytics/components/YearAnalytics'
 import { useYearAnalytics } from '#/modules/analytics/hooks/use-year-analytics'
@@ -73,6 +74,7 @@ function AnalyticsPage() {
       </div>
 
       <GuestInsights />
+      <CancellationModel />
     </>
   )
 }

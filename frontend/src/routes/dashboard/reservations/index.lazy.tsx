@@ -1,6 +1,6 @@
 import { createLazyFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
-import { CalendarCheck, LogOut, List, Search } from 'lucide-react'
+import { CalendarCheck, LogOut, List, Search, TriangleAlert } from 'lucide-react'
 import { DataTable } from '#/modules/admin/components/DataTable'
 import { Button } from '#/components/Button'
 import type { Column } from '#/modules/admin/components/DataTable'
@@ -10,13 +10,15 @@ import {
   useTodaysCheckIns,
   useTodaysCheckOuts,
 } from '#/modules/reservation/hooks/use-reservations'
+import { RiskBadge } from '#/modules/analytics/components/RiskBadge'
+import { useCancellationRisks } from '#/modules/analytics/hooks/use-cancellation-risks'
 import { ReservationModal } from '#/modules/reservation/components/ReservationModal'
 
 export const Route = createLazyFileRoute('/dashboard/reservations/')({
   component: ReservationsPage,
 })
 
-type Tab = 'arrivals' | 'departures' | 'all'
+type Tab = 'arrivals' | 'departures' | 'all' | 'high-risk'
 
 const statusColors: Record<string, string> = {
   CONFIRMED:   'bg-blue-100 text-blue-700',
@@ -37,10 +39,20 @@ function ReservationsPage() {
   const { data: allReservations,       isLoading: loadingAll }        = useReservations()
   const { data: arrivalReservations,   isLoading: loadingArrivals }   = useTodaysCheckIns()
   const { data: departureReservations, isLoading: loadingDepartures } = useTodaysCheckOuts()
+  const { data: risks } = useCancellationRisks()
+
+  // Predictions are only for upcoming stays, and can be older than the reservation status.
+  const getRisk = (r: ReservationResponse) =>
+    r.status === 'CONFIRMED' ? risks?.get(r.id) : undefined
+
+  const highRiskReservations = (allReservations ?? [])
+    .filter((r) => getRisk(r)?.risk === 'high')
+    .sort((a, b) => new Date(a.check_in_date).getTime() - new Date(b.check_in_date).getTime())
 
   const baseRows =
     tab === 'arrivals'   ? (arrivalReservations   ?? []) :
     tab === 'departures' ? (departureReservations ?? []) :
+    tab === 'high-risk'  ? highRiskReservations :
                            (allReservations        ?? [])
 
   const rows = searchQuery
@@ -58,6 +70,7 @@ function ReservationsPage() {
   const tableTitle =
     tab === 'arrivals'   ? "Today's Arrivals" :
     tab === 'departures' ? "Today's Departures" :
+    tab === 'high-risk'  ? 'High Cancellation Risk' :
                            'All Reservations'
 
   const columns: Column<ReservationResponse>[] = [
@@ -119,11 +132,20 @@ function ReservationsPage() {
         </span>
       ),
     },
+    {
+      key: 'risk',
+      header: 'Cancel Risk',
+      render: (r) => {
+        const risk = getRisk(r)
+        if (!risk) return <span className="text-xs text-mansio-mocha">—</span>
+        return <RiskBadge risk={risk.risk} probability={risk.cancel_probability} />
+      },
+    },
   ]
 
   return (
     <>
-      <div className="flex gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-6">
         <Button
           variant={tab === 'arrivals' ? 'primary' : 'outline'}
           startIcon={<CalendarCheck size={14} />}
@@ -144,6 +166,13 @@ function ReservationsPage() {
           onClick={() => setTab('all')}
         >
           All Reservations
+        </Button>
+        <Button
+          variant={tab === 'high-risk' ? 'primary' : 'outline'}
+          startIcon={<TriangleAlert size={14} />}
+          onClick={() => setTab('high-risk')}
+        >
+          High Risk
         </Button>
       </div>
 
