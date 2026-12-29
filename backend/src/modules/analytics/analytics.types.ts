@@ -78,6 +78,35 @@ export type InsightsResponse =
       booking_patterns: BookingPattern[];
     };
 
+export type RiskLevel = "low" | "medium" | "high";
+
+export type CancellationRisk = {
+  reservation_id: number;
+  cancel_probability: number;
+  risk: RiskLevel;
+};
+
+export type RiskLevelResult = {
+  risk: RiskLevel;
+  tested: number;
+  cancelled: number;
+  cancel_rate: number;
+  upcoming: number;
+};
+
+export type CancellationModelResponse =
+  | { status: "not_ready" }
+  | {
+      status: "ready";
+      train_bookings: number;
+      test_bookings: number;
+      test_from: string;
+      cancel_rate: number;
+      auc: number;
+      levels: RiskLevelResult[];
+      factors: { factor: string; odds_ratio: number }[];
+    };
+
 export type AnalyticsResponse =
   | { status: "not_ready" }
   | {

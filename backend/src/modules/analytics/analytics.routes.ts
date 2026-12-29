@@ -23,4 +23,18 @@ router.get(
   AnalyticsController.getInsights,
 );
 
+router.get(
+  "/cancellation-model",
+  authMiddleware,
+  roleMiddleware([ROLES.ADMIN, ROLES.MANAGER]),
+  AnalyticsController.getCancellationModel,
+);
+
+router.get(
+  "/cancellation-risks",
+  authMiddleware,
+  roleMiddleware([ROLES.ADMIN, ROLES.MANAGER, ROLES.RECEPTIONIST]),
+  AnalyticsController.getCancellationRisks,
+);
+
 export default router;

@@ -3,8 +3,11 @@ import { Prisma } from "@generated/prisma/client.ts";
 import type {
   AnalyticsResponse,
   BookingPatternKind,
+  CancellationModelResponse,
+  CancellationRisk,
   DemandDimension,
   InsightsResponse,
+  RiskLevel,
 } from "./analytics.types.ts";
 
 const MONTHS_IN_YEAR = 12;
@@ -21,6 +24,15 @@ const INSIGHT_TABLES = [
   "spark_booking_patterns",
 ];
 const MS_IN_SECOND = 1000;
+
+const RISK_TABLE = "spark_cancellation_risk";
+const MODEL_TABLES = [
+  "spark_model_report",
+  "spark_model_risk_levels",
+  "spark_model_factors",
+  RISK_TABLE,
+];
+const RISK_LEVELS: RiskLevel[] = ["high", "medium", "low"];
 
 type MonthRow = {
   month: number;
@@ -79,6 +91,16 @@ type BookingPatternRow = {
   cancelled: bigint;
   cancel_pct: number;
 };
+
+type ModelReportRow = {
+  train_bookings: number | bigint;
+  test_bookings: bigint;
+  test_from: Date;
+  cancel_pct: number;
+  auc: number;
+};
+
+type RiskLevelRow = { risk: RiskLevel; bookings: bigint; cancelled: number; cancel_pct: number };
 
 // The Spark job creates these tables, so they are missing until it has run once.
 const hasTables = async (tables: string[]) => {
@@ -191,5 +213,48 @@ export const AnalyticsService = {
         cancel_rate: row.cancel_pct,
       })),
     };
+  },
+  getCancellationModel: async (): Promise<CancellationModelResponse> => {
+    if (!(await hasTables(MODEL_TABLES))) return { status: "not_ready" };
+
+    const [[report], levels, factors, upcoming] = await Promise.all([
+      prisma.$queryRaw<ModelReportRow[]>`
+        SELECT train_bookings, test_bookings, test_from, cancel_pct, auc FROM mansio_dw.spark_model_report`,
+      prisma.$queryRaw<RiskLevelRow[]>`
+        SELECT risk, bookings, cancelled, cancel_pct FROM mansio_dw.spark_model_risk_levels`,
+      prisma.$queryRaw<{ factor: string; odds_ratio: number }[]>`
+        SELECT factor, odds_ratio FROM mansio_dw.spark_model_factors ORDER BY ABS(LN(odds_ratio)) DESC`,
+      prisma.$queryRaw<{ risk: RiskLevel; bookings: bigint }[]>`
+        SELECT risk, COUNT(*) AS bookings FROM mansio_dw.spark_cancellation_risk GROUP BY risk`,
+    ]);
+    if (!report) return { status: "not_ready" };
+
+    return {
+      status: "ready",
+      train_bookings: Number(report.train_bookings),
+      test_bookings: Number(report.test_bookings),
+      test_from: report.test_from.toISOString().slice(0, 10),
+      cancel_rate: report.cancel_pct,
+      auc: report.auc,
+      levels: RISK_LEVELS.map((risk) => {
+        const level = levels.find((row) => row.risk === risk);
+        return {
+          risk,
+          tested: Number(level?.bookings ?? 0),
+          cancelled: Number(level?.cancelled ?? 0),
+          cancel_rate: level?.cancel_pct ?? 0,
+          upcoming: Number(upcoming.find((row) => row.risk === risk)?.bookings ?? 0),
+        };
+      }),
+      factors,
+    };
+  },
+
+  // Empty until the Spark job has run: the reservations page then shows no risk.
+  getCancellationRisks: async (): Promise<CancellationRisk[]> => {
+    if (!(await hasTables([RISK_TABLE]))) return [];
+
+    return prisma.$queryRaw<CancellationRisk[]>`
+      SELECT reservation_id, cancel_probability, risk FROM mansio_dw.spark_cancellation_risk`;
   },
 };
