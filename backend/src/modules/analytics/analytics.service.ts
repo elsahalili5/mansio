@@ -1,9 +1,25 @@
 import { prisma } from "@lib/prisma.ts";
-import type { Prisma } from "@generated/prisma/client.ts";
-import type { AnalyticsResponse } from "./analytics.types.ts";
+import { Prisma } from "@generated/prisma/client.ts";
+import type {
+  AnalyticsResponse,
+  BookingPatternKind,
+  DemandDimension,
+  InsightsResponse,
+} from "./analytics.types.ts";
 
 const MONTHS_IN_YEAR = 12;
-const SPARK_TABLE_COUNT = 4;
+const YEAR_TABLES = [
+  "spark_monthly_metrics",
+  "spark_room_type_occupancy",
+  "spark_peak_weeks",
+  "spark_runs",
+];
+const INSIGHT_TABLES = [
+  "spark_guest_groups",
+  "spark_service_pairs",
+  "spark_service_demand",
+  "spark_booking_patterns",
+];
 const MS_IN_SECOND = 1000;
 
 type MonthRow = {
@@ -34,18 +50,47 @@ type RunRow = {
   payments_read: bigint;
 };
 
+type GuestGroupRow = {
+  group_rank: number;
+  traits: string;
+  guests: bigint;
+  stays: number;
+  spend_per_night: number;
+  avg_nights: number;
+  avg_lead_days: number;
+  avg_guests: number;
+  services_per_stay: number;
+  silhouette: number;
+};
+
+type ServicePairRow = { service_a: string; service_b: string; stays: bigint; lift: number };
+
+type ServiceDemandRow = {
+  dimension: DemandDimension;
+  segment: string;
+  service: string;
+  orders_per_100_stays: number;
+};
+
+type BookingPatternRow = {
+  pattern: BookingPatternKind;
+  label: string;
+  bookings: bigint;
+  cancelled: bigint;
+  cancel_pct: number;
+};
+
 // The Spark job creates these tables, so they are missing until it has run once.
-const hasSparkResults = async () => {
+const hasTables = async (tables: string[]) => {
   const [row] = await prisma.$queryRaw<{ found: bigint }[]>`
     SELECT COUNT(*) AS found FROM information_schema.tables
-    WHERE table_schema = 'mansio_dw' AND table_name IN
-      ('spark_monthly_metrics', 'spark_room_type_occupancy', 'spark_peak_weeks', 'spark_runs')`;
-  return Number(row?.found) === SPARK_TABLE_COUNT;
+    WHERE table_schema = 'mansio_dw' AND table_name IN (${Prisma.join(tables)})`;
+  return Number(row?.found) === tables.length;
 };
 
 export const AnalyticsService = {
   getYearAnalytics: async (year: number): Promise<AnalyticsResponse> => {
-    if (!(await hasSparkResults())) return { status: "not_ready" };
+    if (!(await hasTables(YEAR_TABLES))) return { status: "not_ready" };
 
     const [years, months, roomTypes, peakWeeks, [lastRun]] = await Promise.all([
       prisma.$queryRaw<{ year: number }[]>`
@@ -100,6 +145,50 @@ export const AnalyticsService = {
         rank: row.week_rank,
         week_start: row.week_start.toISOString().slice(0, 10),
         arrivals: Number(row.arrivals),
+      })),
+    };
+  },
+  getInsights: async (): Promise<InsightsResponse> => {
+    if (!(await hasTables(INSIGHT_TABLES))) return { status: "not_ready" };
+
+    const [groups, pairs, demand, patterns] = await Promise.all([
+      prisma.$queryRaw<GuestGroupRow[]>`
+        SELECT group_rank, traits, guests, stays, spend_per_night, avg_nights, avg_lead_days, avg_guests,
+               services_per_stay, silhouette
+        FROM mansio_dw.spark_guest_groups ORDER BY group_rank`,
+      prisma.$queryRaw<ServicePairRow[]>`
+        SELECT service_a, service_b, stays, lift
+        FROM mansio_dw.spark_service_pairs ORDER BY lift DESC, stays DESC`,
+      prisma.$queryRaw<ServiceDemandRow[]>`
+        SELECT dimension, segment, service, orders_per_100_stays
+        FROM mansio_dw.spark_service_demand ORDER BY dimension, segment, service`,
+      prisma.$queryRaw<BookingPatternRow[]>`
+        SELECT pattern, label, bookings, cancelled, cancel_pct
+        FROM mansio_dw.spark_booking_patterns ORDER BY pattern, sort_order, bookings DESC`,
+    ]);
+
+    return {
+      status: "ready",
+      silhouette: groups[0]?.silhouette ?? 0,
+      guest_groups: groups.map((row) => ({
+        rank: row.group_rank,
+        traits: row.traits,
+        guests: Number(row.guests),
+        stays: row.stays,
+        spend_per_night: row.spend_per_night,
+        nights: row.avg_nights,
+        lead_days: row.avg_lead_days,
+        party_size: row.avg_guests,
+        services_per_stay: row.services_per_stay,
+      })),
+      service_pairs: pairs.map((row) => ({ ...row, stays: Number(row.stays) })),
+      service_demand: demand,
+      booking_patterns: patterns.map((row) => ({
+        pattern: row.pattern,
+        label: row.label,
+        bookings: Number(row.bookings),
+        cancelled: Number(row.cancelled),
+        cancel_rate: row.cancel_pct,
       })),
     };
   },

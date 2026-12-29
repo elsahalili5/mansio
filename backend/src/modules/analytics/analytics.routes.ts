@@ -16,4 +16,11 @@ router.get(
   AnalyticsController.getYearAnalytics,
 );
 
+router.get(
+  "/insights",
+  authMiddleware,
+  roleMiddleware([ROLES.ADMIN, ROLES.MANAGER]),
+  AnalyticsController.getInsights,
+);
+
 export default router;

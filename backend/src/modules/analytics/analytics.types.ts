@@ -29,6 +29,55 @@ export type SparkRun = {
   payments_read: number;
 };
 
+export type GuestGroup = {
+  rank: number;
+  traits: string;
+  guests: number;
+  stays: number;
+  spend_per_night: number;
+  nights: number;
+  lead_days: number;
+  party_size: number;
+  services_per_stay: number;
+};
+
+export type ServicePair = {
+  service_a: string;
+  service_b: string;
+  stays: number;
+  lift: number;
+};
+
+export type DemandDimension = "season" | "room_type" | "country";
+
+export type ServiceDemand = {
+  dimension: DemandDimension;
+  segment: string;
+  service: string;
+  orders_per_100_stays: number;
+};
+
+export type BookingPatternKind = "lead_time" | "stay_length" | "country";
+
+export type BookingPattern = {
+  pattern: BookingPatternKind;
+  label: string;
+  bookings: number;
+  cancelled: number;
+  cancel_rate: number;
+};
+
+export type InsightsResponse =
+  | { status: "not_ready" }
+  | {
+      status: "ready";
+      silhouette: number;
+      guest_groups: GuestGroup[];
+      service_pairs: ServicePair[];
+      service_demand: ServiceDemand[];
+      booking_patterns: BookingPattern[];
+    };
+
 export type AnalyticsResponse =
   | { status: "not_ready" }
   | {
