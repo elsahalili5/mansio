@@ -6,6 +6,8 @@ import {
   UpdateRoomInput,
   UpdateRoomStatusInput,
 } from "./room.types.ts";
+import { EventsService } from "@modules/events/events.service.ts";
+import { getRoomStatusEvent } from "@modules/events/utils/get-room-status-event.ts";
 import { roomSelect } from "@lib/constants.ts";
 
 const ROOM_ERRORS = {
@@ -57,7 +59,7 @@ export const RoomService = {
   },
 
   update: async (id: number, data: UpdateRoomInput) => {
-    await RoomService.getById(id);
+    const room = await RoomService.getById(id);
 
     if (data.room_number) {
       const conflict = await prisma.room.findFirst({
@@ -66,21 +68,31 @@ export const RoomService = {
       if (conflict) throw ROOM_ERRORS.DUPLICATE_NUMBER(data.room_number);
     }
 
-    return await prisma.room.update({
+    const updated = await prisma.room.update({
       where: { id },
       data,
       select: roomSelect,
     });
+
+    if (updated.status !== room.status) {
+      EventsService.publish(getRoomStatusEvent({ room: updated, status: updated.status }));
+    }
+    return updated;
   },
 
   updateStatus: async (id: number, data: UpdateRoomStatusInput) => {
-    await RoomService.getById(id);
+    const room = await RoomService.getById(id);
 
-    return await prisma.room.update({
+    const updated = await prisma.room.update({
       where: { id },
       data: { status: data.status },
       select: roomSelect,
     });
+
+    if (updated.status !== room.status) {
+      EventsService.publish(getRoomStatusEvent({ room: updated, status: updated.status }));
+    }
+    return updated;
   },
 
   delete: async (id: number) => {

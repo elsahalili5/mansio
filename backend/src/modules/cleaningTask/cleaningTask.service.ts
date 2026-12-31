@@ -1,5 +1,7 @@
 import { prisma } from "@lib/prisma.ts";
 import { TaskStatus, RoomStatus } from "@generated/prisma/enums.ts";
+import { EventsService } from "@modules/events/events.service.ts";
+import { getRoomStatusEvent } from "@modules/events/utils/get-room-status-event.ts";
 import { CreateCleaningTaskInput, UpdateCleaningTaskStatusInput } from "./cleaningTask.types.ts";
 
 const ERRORS = {
@@ -95,6 +97,7 @@ export const CleaningTaskService = {
       }),
     ]);
 
+    EventsService.publish(getRoomStatusEvent({ room, status: RoomStatus.CLEANING }));
     return task;
   },
 
@@ -136,6 +139,9 @@ export const CleaningTaskService = {
         : []),
     ]);
 
+    if (isCompleted) {
+      EventsService.publish(getRoomStatusEvent({ room: updated.room, status: RoomStatus.AVAILABLE }));
+    }
     return updated;
   },
 
@@ -152,5 +158,9 @@ export const CleaningTaskService = {
         ? [prisma.room.update({ where: { id: task.room_id }, data: { status: RoomStatus.DIRTY } })]
         : []),
     ]);
+
+    if (task.room.status === RoomStatus.CLEANING) {
+      EventsService.publish(getRoomStatusEvent({ room: task.room, status: RoomStatus.DIRTY }));
+    }
   },
 };

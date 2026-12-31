@@ -8,6 +8,8 @@ import type {
 } from "./reservation.types.ts";
 import { InvoiceService } from "@modules/invoice/invoice.service.ts";
 import { PaymentService } from "@modules/payment/payment.service.ts";
+import { EventsService } from "@modules/events/events.service.ts";
+import { getRoomStatusEvent } from "@modules/events/utils/get-room-status-event.ts";
 import { reservationSelect } from "@lib/constants.ts";
 import {
   PaymentMethod,
@@ -158,6 +160,18 @@ const releasePayment = async (intentId: string, isCaptured: boolean) => {
   }
 };
 
+const getEventData = (reservation: {
+  id: number;
+  check_in_date: Date;
+  check_out_date: Date;
+  room: { room_number: string };
+}) => ({
+  reservation_id: reservation.id,
+  room_number: reservation.room.room_number,
+  check_in_date: reservation.check_in_date.toISOString(),
+  check_out_date: reservation.check_out_date.toISOString(),
+});
+
 const runBookingTransaction = async ({
   guest,
   availability,
@@ -176,7 +190,7 @@ const runBookingTransaction = async ({
 }: BookingTxParams) => {
   const { nights, base_price, total_price: roomCost } = availability;
 
-  return prisma.$transaction(async (tx) => {
+  const booking = await prisma.$transaction(async (tx) => {
     // Bookings of one room type go one at a time, so two guests can't get the same room.
     const { room_type_id } = availability;
     await tx.$queryRaw`SELECT id FROM RoomType WHERE id = ${room_type_id} FOR UPDATE`;
@@ -234,6 +248,17 @@ const runBookingTransaction = async ({
     await capturePayment();
     return savedReservation;
   }, { timeout: BOOKING_TX_TIMEOUT_MS });
+
+  if (booking) {
+    EventsService.publish(
+      { type: "reservation.created", data: getEventData(booking) },
+      {
+        type: "payment.completed",
+        data: { reservation_id: booking.id, amount: prepaidAmount, method: paymentMethod },
+      },
+    );
+  }
+  return booking;
 };
 
 export const ReservationService = {
@@ -390,7 +415,7 @@ export const ReservationService = {
     if (reservation.status !== ReservationStatus.CONFIRMED)
       throw ERRORS.NOT_CONFIRMED;
 
-    return prisma.$transaction(async (tx) => {
+    const checkedIn = await prisma.$transaction(async (tx) => {
       await tx.room.update({
         where: { id: reservation.room_id },
         data: { status: RoomStatus.OCCUPIED },
@@ -406,6 +431,12 @@ export const ReservationService = {
         select: reservationSelect,
       });
     });
+
+    EventsService.publish(
+      { type: "reservation.checked_in", data: getEventData(checkedIn) },
+      getRoomStatusEvent({ room: checkedIn.room, status: RoomStatus.OCCUPIED }),
+    );
+    return checkedIn;
   },
 
   checkout: async (
@@ -436,7 +467,7 @@ export const ReservationService = {
     const remaining =
       Math.round((Number(invoice.total) - totalPaid) * 100) / 100;
 
-    return prisma.$transaction(async (tx) => {
+    const checkedOut = await prisma.$transaction(async (tx) => {
       if (remaining > 0) {
         await PaymentService.createPaymentInTx({
           tx,
@@ -466,6 +497,18 @@ export const ReservationService = {
         select: reservationSelect,
       });
     });
+
+    EventsService.publish(
+      { type: "reservation.checked_out", data: getEventData(checkedOut) },
+      getRoomStatusEvent({ room: checkedOut.room, status: RoomStatus.DIRTY }),
+    );
+    if (remaining > 0) {
+      EventsService.publish({
+        type: "payment.completed",
+        data: { reservation_id: reservationId, amount: remaining, method: payment_method },
+      });
+    }
+    return checkedOut;
   },
 
   getById: async (reservationId: number) => {
@@ -522,7 +565,7 @@ export const ReservationService = {
     if (reservation.status !== ReservationStatus.CONFIRMED)
       throw ERRORS.CANNOT_NO_SHOW;
 
-    return prisma.$transaction(async (tx) => {
+    const noShow = await prisma.$transaction(async (tx) => {
       await tx.room.update({
         where: { id: reservation.room_id },
         data: { status: RoomStatus.AVAILABLE },
@@ -534,6 +577,12 @@ export const ReservationService = {
         select: reservationSelect,
       });
     });
+
+    EventsService.publish(
+      { type: "reservation.no_show", data: getEventData(noShow) },
+      getRoomStatusEvent({ room: noShow.room, status: RoomStatus.AVAILABLE }),
+    );
+    return noShow;
   },
 
   getTodaysCheckOuts: async () => {
@@ -610,7 +659,7 @@ export const ReservationService = {
       });
     }
 
-    return prisma.$transaction(async (tx) => {
+    const cancelled = await prisma.$transaction(async (tx) => {
       if (invoice) {
         if (stripePayment) {
           await tx.payment.update({
@@ -631,5 +680,18 @@ export const ReservationService = {
         select: reservationSelect,
       });
     });
+
+    EventsService.publish({ type: "reservation.cancelled", data: getEventData(cancelled) });
+    if (stripePayment) {
+      EventsService.publish({
+        type: "payment.refunded",
+        data: {
+          reservation_id: reservationId,
+          amount: Number(stripePayment.amount),
+          method: stripePayment.method,
+        },
+      });
+    }
+    return cancelled;
   },
 };
