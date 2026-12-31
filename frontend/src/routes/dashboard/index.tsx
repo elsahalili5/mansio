@@ -3,6 +3,7 @@ import { BedDouble, CalendarCheck, LogOut, Users } from 'lucide-react'
 import { DashboardCard } from '#/modules/admin/components/DashboardCard'
 import { DataTable } from '#/modules/admin/components/DataTable'
 import type { Column } from '#/modules/admin/components/DataTable'
+import { LiveEventsCard } from '#/modules/events/components/LiveEventsCard'
 import { StatCard } from '#/modules/admin/components/StatCard'
 import {
   useReservations,
@@ -113,13 +114,14 @@ function RouteComponent() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 flex flex-col gap-5">
           <DataTable
             title="Recent Reservations"
             columns={recentColumns}
             rows={recentBookings}
             getRowKey={(r) => String(r.id)}
           />
+          <LiveEventsCard />
         </div>
 
         <div className="flex flex-col gap-5">
