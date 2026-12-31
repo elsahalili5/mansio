@@ -13,7 +13,7 @@ Full-stack app: React + Tailwind frontend, Node (Express) + Prisma backend.
 ## Setup
 
 ```bash
-# database (MySQL 8 in Docker, port 3308)
+# database (MySQL 8, port 3308) and Kafka (port 9092) in Docker
 docker compose up -d
 
 # backend
@@ -29,6 +29,17 @@ cd frontend
 cp .env.example .env.local
 npm install
 npm run dev            # http://localhost:3000
+```
+
+## Live events
+
+The backend sends an event to the Kafka topic `hotel-events` when a reservation, payment or room status changes. It also reads the topic and streams the events to the dashboard home.
+
+This needs `KAFKA_BROKERS="localhost:9092"` in `backend/.env`. Without it, or when Kafka is down, everything else works the same.
+
+```bash
+# see the raw events
+docker exec mansio-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic hotel-events --from-beginning
 ```
 
 ## Data jobs

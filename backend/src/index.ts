@@ -21,6 +21,8 @@ import cleaningTaskRoutes from "@modules/cleaningTask/cleaningTask.routes.ts";
 import maintenanceRoutes from "@modules/maintenance/maintenance.routes.ts";
 import reportsRoutes from "@modules/reports/reports.routes.ts";
 import analyticsRoutes from "@modules/analytics/analytics.routes.ts";
+import eventsRoutes from "@modules/events/events.routes.ts";
+import { EventsService } from "@modules/events/events.service.ts";
 import reviewRoutes from "@modules/review/review.routes.ts";
 import mealPlanRoutes from "@modules/mealPlan/mealPlan.routes.ts";
 
@@ -53,6 +55,7 @@ app.use("/api/cleaning-tasks", cleaningTaskRoutes);
 app.use("/api/maintenance-requests", maintenanceRoutes);
 app.use("/api/reports", reportsRoutes);
 app.use("/api/analytics", analyticsRoutes);
+app.use("/api/events", eventsRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/meal-plans", mealPlanRoutes);
 
@@ -60,4 +63,5 @@ const PORT = Number(process.env.PORT) || DEFAULT_PORT;
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
+  void EventsService.start();
 });
