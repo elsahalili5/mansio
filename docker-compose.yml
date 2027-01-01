@@ -45,6 +45,43 @@ services:
       timeout: 10s
       retries: 10
 
+  # The app: started with `docker compose --profile app up -d --build`.
+  # Without the profile, only db and kafka start, for running the app with npm.
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: mansio-backend
+    profiles: [app]
+    restart: unless-stopped
+    # JWT and Stripe secrets come from backend/.env; the addresses below point to the containers.
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      DATABASE_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-secret}@db:3306/mansio?allowPublicKeyRetrieval=true
+      KAFKA_BROKERS: kafka:19092
+    depends_on:
+      db:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
+    image: mansio-frontend
+    profiles: [app]
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
   # Data jobs: run on demand, not started by `docker compose up`.
   etl:
     build: ./etl

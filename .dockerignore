@@ -1,0 +1,12 @@
+# Build context of the backend and frontend images (the repository root, because both need shared/).
+**/node_modules
+**/.env
+**/.env.local
+**/.DS_Store
+.git
+.claude
+.impeccable
+etl
+spark
+backend/src/generated
+frontend/dist

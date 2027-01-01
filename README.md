@@ -31,6 +31,20 @@ npm install
 npm run dev            # http://localhost:3000
 ```
 
+## Run everything in Docker
+
+```bash
+cp backend/.env.example backend/.env   # set JWT secrets (DATABASE_URL and KAFKA_BROKERS are set by compose)
+docker compose --profile app up -d --build
+docker compose exec backend npm run db:seed        # roles + admin@mansio.com / admin123
+docker compose exec backend npm run db:seed-demo   # optional: demo guests and bookings
+# http://localhost:8080
+```
+
+The backend applies the migrations when it starts. nginx serves the frontend and passes `/api` to the backend, so the backend has no public port. For card payments, set `VITE_STRIPE_PUBLISHABLE_KEY` in your shell or in a root `.env` before building.
+
+`docker compose up -d` without the profile still starts only the database and Kafka, for running the app with npm.
+
 ## Live events
 
 The backend sends an event to the Kafka topic `hotel-events` when a reservation, payment or room status changes. It also reads the topic and streams the events to the dashboard home.
