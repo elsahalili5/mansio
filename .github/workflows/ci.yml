@@ -1,0 +1,63 @@
+# CI: every push to main is type-checked, tested and built.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # `prisma generate` runs on install and needs a DATABASE_URL. It does not connect.
+  DATABASE_URL: mysql://ci@localhost:3306/ci
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            frontend/package-lock.json
+      # The frontend imports types and enums from backend/src, so it needs the backend packages too.
+      - run: npm ci
+        working-directory: backend
+      - run: npm ci
+        working-directory: frontend
+      # Builds and type-checks.
+      - run: npm run build
+        working-directory: frontend
+
+  data-jobs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        job: [etl, spark]
+    steps:
+      - uses: actions/checkout@v4
+      # Same command as in the README, so the tests run in the image that runs the job.
+      - run: docker compose run --rm --build --no-deps ${{ matrix.job }} pytest
+
