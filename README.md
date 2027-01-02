@@ -45,6 +45,15 @@ The backend applies the migrations when it starts. nginx serves the frontend and
 
 `docker compose up -d` without the profile still starts only the database and Kafka, for running the app with npm.
 
+## CI/CD
+
+`.github/workflows/ci.yml` runs on every push to `main` (GitHub Actions):
+
+1. Backend typecheck and tests, frontend build, ETL and Spark tests.
+2. When all pass, it builds the backend, frontend, ETL and Spark images and pushes them to `ghcr.io/elsahalili5/mansio-*`, tagged `latest` and with the commit SHA.
+
+Results are in the repository's Actions tab.
+
 ## Live events
 
 The backend sends an event to the Kafka topic `hotel-events` when a reservation, payment or room status changes. It also reads the topic and streams the events to the dashboard home.
